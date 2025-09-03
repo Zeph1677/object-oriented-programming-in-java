@@ -6,13 +6,21 @@
     <copyLibs>true</copyLibs>
     <option name="thirdPartyClasspath" />
     <option name="activeLocationIds">
+<<<<<<< HEAD
       <option value="a81972bd-d0e3-49b5-a8ea-91f6f8f5fde3" />
+=======
+      <option value="0a4be820-3a2f-4f0e-b304-3fa7012c5d85" />
+>>>>>>> 2efb2124c0011f208df66ba0fabce93fa1cb0573
     </option>
     <option name="locations">
       <list>
         <ConfigurationLocation id="bundled-sun-checks" type="BUNDLED" scope="All" description="Sun Checks">(bundled)</ConfigurationLocation>
         <ConfigurationLocation id="bundled-google-checks" type="BUNDLED" scope="All" description="Google Checks">(bundled)</ConfigurationLocation>
+<<<<<<< HEAD
         <ConfigurationLocation id="a81972bd-d0e3-49b5-a8ea-91f6f8f5fde3" type="HTTP_URL" scope="All" description="CSSE2002-stylecheck">https://csse2002.uqcloud.net/checkstyle.xml</ConfigurationLocation>
+=======
+        <ConfigurationLocation id="0a4be820-3a2f-4f0e-b304-3fa7012c5d85" type="HTTP_URL" scope="All" description="CSSE2002">https://csse2002.uqcloud.net/checkstyle.xml</ConfigurationLocation>
+>>>>>>> 2efb2124c0011f208df66ba0fabce93fa1cb0573
       </list>
     </option>
   </component>
