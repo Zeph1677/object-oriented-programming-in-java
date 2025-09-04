@@ -3,6 +3,7 @@ package builder;
 import builder.inventory.*;
 import builder.inventory.ui.InventoryOverlay;
 import builder.inventory.ui.ResourceOverlay;
+import builder.player.PlayerManager;
 import builder.world.WorldLoadException;
 import builder.entities.Brutus;
 
@@ -15,6 +16,8 @@ import engine.game.Entity;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+
+import static builder.ui.SpriteGallery.inventory;
 
 /**
  * JavaBeans, a farming game.
@@ -91,7 +94,8 @@ public class JavaBeanFarm implements Game {
         this.brutus.tick(state);
 
         // Stage 1: Uncomment these lines to progress the player.
-         GameState game = new JavaBeanGameState(world, playerManager.getPlayer(), inventory);
+//         GameState game = new JavaBeanGameState(world, playerManager.getPlayer(), inventory);
+        GameState game = new JavaBeanGameState(playerManager.getPlayer());
          this.playerManager.tick(state, game);
 
         // Stage 2: Uncomment this line to progress the world.
