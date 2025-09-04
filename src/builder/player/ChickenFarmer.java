@@ -1,36 +1,26 @@
 package builder.player;
 
-import builder.entities.Entity;
-import builder.world.Direction;
-import builder.inventory.Item;
-import builder.world.EngineState;
+import engine.EngineState;
+import engine.game.Entity;
 
 public class ChickenFarmer extends Entity implements Player {
-    private int x, y;
     private static final int DAMAGE = 2;
 
     public ChickenFarmer(int x, int y) {
-        this.x = x;
-        this.y = y;
+        super(x, y);
     }
 
     @Override
-    public int getX() { return x; }
+    public int getX() { return super.getX(); }
 
     @Override
-    public int getY() { return y; }
+    public int getY() { return super.getY(); }
 
     @Override
     public int getDamage() { return DAMAGE; }
 
-    public void move(Direction direction, int amount) {
-        // Update x/y and sprite based on direction
+    @Override
+    public void tick(EngineState engineState) {
+        // Stage 1: No additional logic required
     }
-
-    public void tick(EngineState state) {
-        // Progress animations and set sprite
-    }
-
-    public void use(Item item) {
-        // Animate use if item is present
-    }
+}
