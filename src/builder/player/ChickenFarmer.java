@@ -69,26 +69,22 @@ public class ChickenFarmer extends Entity implements Player {
     }
 
     public void move(Direction direction, int amount){
-        Direction actualDirection = direction;
-        switch (actualDirection){
-            case NORTH -> {
-                setY(getY() - amount);
-                setSprite(art.getSprite("up"));
-            }
-            case SOUTH -> {
-                setY(getY() + amount);
-                setSprite(downWalking);
-            }
-            case EAST -> {
-                setX(getX() + amount);
-                setSprite(rightWalking);
-            }
-            case WEST  -> {
-                setX(getX() - amount);
-                setSprite(leftWalking);
-            }
+        if(direction==Direction.NORTH){
+            setY(getY() - amount);
+            setSprite(art.getSprite("up"));
         }
-
+        else if(direction==Direction.SOUTH){
+            setY(getY() + amount);
+            setSprite(downWalking);
+        }
+        else if(direction==Direction.EAST){
+            setX(getX() + amount);
+            setSprite(rightWalking);
+        }
+        else if(direction==Direction.WEST){
+            setX(getX() - amount);
+            setSprite(leftWalking);
+        }
     }
 
 //    public void use(Item item){}
