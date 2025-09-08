@@ -16,6 +16,7 @@ public class ChickenFarmer extends Entity implements Player {
 
     @Override
     public int getX() { return x; }
+    //test comment
 
     @Override
     public int getY() { return y; }
