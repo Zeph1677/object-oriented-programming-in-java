@@ -1,11 +1,8 @@
 package builder.player;
 
-import builder.entities.Entity;
-import builder.world.Direction;
-import builder.inventory.Item;
-import builder.world.EngineState;
+import engine.EngineState;
 
-public class ChickenFarmer extends Entity implements Player {
+public class ChickenFarmer implements Player {
     private int x, y;
     private static final int DAMAGE = 2;
 
@@ -14,12 +11,9 @@ public class ChickenFarmer extends Entity implements Player {
         this.y = y;
     }
 
-    @Override
-    public int getX() { return x; }
-    //test comment
+    public void tick(EngineState state) {
 
-    @Override
-    public int getY() { return y; }
+    }
 
     @Override
     public int getDamage() { return DAMAGE; }

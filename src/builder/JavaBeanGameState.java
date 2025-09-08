@@ -5,7 +5,8 @@ import builder.player.Player;
 
 public class JavaBeanGameState implements GameState {
     private final Player player;
-    //private final Inventory inventory;
+//    private final Inventory inventory;
+//    private final World world;
 
     public Player getPlayer() {
         return this.player;
@@ -17,4 +18,5 @@ public class JavaBeanGameState implements GameState {
     public JavaBeanGameState(Player player) {
         this.player = player;
     }
+
 }
