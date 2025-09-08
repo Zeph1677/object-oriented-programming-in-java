@@ -22,15 +22,4 @@ public class ChickenFarmer extends Entity implements Player {
 
     @Override
     public int getDamage() { return DAMAGE; }
-
-    public void move(Direction direction, int amount) {
-        // Update x/y and sprite based on direction
-    }
-
-    public void tick(EngineState state) {
-        // Progress animations and set sprite
-    }
-
-    public void use(Item item) {
-        // Animate use if item is present
-    }
+}
