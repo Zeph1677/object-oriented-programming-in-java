@@ -32,19 +32,16 @@ public class ChickenFarmer extends Entity implements Player {
                     new Sprite[] {
                             art.getSprite("right"), art.getSprite("right1"), art.getSprite("right2")
                     });
-    private final Animation upWalking =
-            new Animation(
-                    AnimationDuration.SLOW,
-                    new Sprite[] {art.getSprite("up"), art.getSprite("up1"), art.getSprite("up2")});
+//    private final Animation upWalking =
+//            new Animation(
+//                    AnimationDuration.SLOW,
+//                    new Sprite[] {art.getSprite("up"), art.getSprite("up1"), art.getSprite("up2")});
     private final Animation downWalking =
             new Animation(
                     AnimationDuration.SLOW,
                     new Sprite[] {
                             art.getSprite("down"), art.getSprite("down1"), art.getSprite("down2")
                     });
-
-    private Direction travelling = Direction.SOUTH;
-    private TickTimer timer = new RepeatingTimer(TimerDuration.SHORT);
 
     /**
      * Construct a new Brutus at the given x, y position.
@@ -60,12 +57,11 @@ public class ChickenFarmer extends Entity implements Player {
 
     @Override
     public void tick(EngineState state) {
-        setSprite(SpriteGallery.chickenFarmer.getSprite("down"));
+        setSprite(art.getSprite("down")); // default sprite
         // always progress animation
         leftWalking.tick(state);
         rightWalking.tick(state);
         downWalking.tick(state);
-        upWalking.tick(state);
     }
 
     public int getDamage(){
@@ -73,6 +69,27 @@ public class ChickenFarmer extends Entity implements Player {
     }
 
     public void move(Direction direction, int amount){
+        Direction actualDirection = direction;
+        switch (actualDirection){
+            case NORTH -> {
+                setY(getY() - amount);
+                setSprite(art.getSprite("up"));
+            }
+            case SOUTH -> {
+                setY(getY() + amount);
+                setSprite(downWalking);
+            }
+            case EAST -> {
+                setX(getX() + amount);
+                setSprite(rightWalking);
+            }
+            case WEST  -> {
+                setX(getX() - amount);
+                setSprite(leftWalking);
+            }
+        }
 
     }
+
+//    public void use(Item item){}
 }
