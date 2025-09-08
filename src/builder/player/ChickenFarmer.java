@@ -71,4 +71,8 @@ public class ChickenFarmer extends Entity implements Player {
     public int getDamage(){
         return 2;
     }
+
+    public void move(Direction direction, int amount){
+
+    }
 }
