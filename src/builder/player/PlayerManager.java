@@ -1,10 +1,7 @@
 package builder.player;
 
 import builder.GameState;
-import builder.ui.SpriteGallery;
 import engine.EngineState;
-import engine.art.sprites.Sprite;
-import engine.art.sprites.SpriteGroup;
 import engine.game.Direction;
 import engine.input.KeyState;
 import engine.renderer.Renderable;
@@ -12,7 +9,6 @@ import engine.timing.*;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 public class PlayerManager {
     private ChickenFarmer player;
@@ -26,6 +22,7 @@ public class PlayerManager {
     }
 
     public void tick(EngineState state, GameState game) {
+        player.tick(state);
         KeyState style = state.getKeys();
         Direction direction = null;
 
@@ -44,7 +41,7 @@ public class PlayerManager {
             player.move(direction, 1);
         }
     }
-//test
+
     public List<Renderable> render(){
         List<Renderable> renderables = new ArrayList<>();
         renderables.add(player);

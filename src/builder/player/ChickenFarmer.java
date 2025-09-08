@@ -9,8 +9,6 @@ import engine.game.Direction;
 import engine.game.Entity;
 import engine.timing.*;
 
-import java.util.Random;
-
 /**
  * Brutus is a character that runs randomly around the world. He is useful for testing that the game
  * can be run. Brutus is rendered using the {@link builder.ui.SpriteGallery#brutus} sprites.
@@ -19,7 +17,9 @@ import java.util.Random;
  * that direction until the next change of direction.
  */
 public class ChickenFarmer extends Entity implements Player {
+    private final int DAMAGE = 2;
     private final SpriteGroup art = SpriteGallery.chickenFarmer;
+
     private final Animation leftWalking =
             new Animation(
                     AnimationDuration.SLOW,
@@ -51,12 +51,30 @@ public class ChickenFarmer extends Entity implements Player {
      * @param x The x-axis (horizontal) coordinate.
      * @param y The y-axis (vertical) coordinate.
      */
-    public ChickenFarmer(int x, int y) {
-        super(x, y);
+    public ChickenFarmer(int x, int y) {super(x, y);}
+
+    public void move(Direction direction, int amount){
+        if(direction==Direction.NORTH){
+            setSprite(art.getSprite("up"));
+            setY(getY() - amount);
+        }
+        else if(direction==Direction.SOUTH){
+            setSprite(downWalking);
+            setY(getY() + amount);
+        }
+        else if(direction==Direction.EAST){
+            setSprite(rightWalking);
+            setX(getX() + amount);
+        }
+        else if(direction==Direction.WEST){
+            setSprite(leftWalking);
+            setX(getX() - amount);
+        }
     }
 
     @Override
     public void tick(EngineState state) {
+//        System.out.println("tick 1");
         setSprite(art.getSprite("down")); // default sprite
         // always progress animation
         leftWalking.tick(state);
@@ -65,27 +83,10 @@ public class ChickenFarmer extends Entity implements Player {
     }
 
     public int getDamage(){
-        return 2;
+        return DAMAGE;
     }
 
-    public void move(Direction direction, int amount){
-        if(direction==Direction.NORTH){
-            setY(getY() - amount);
-            setSprite(art.getSprite("up"));
-        }
-        else if(direction==Direction.SOUTH){
-            setY(getY() + amount);
-            setSprite(downWalking);
-        }
-        else if(direction==Direction.EAST){
-            setX(getX() + amount);
-            setSprite(rightWalking);
-        }
-        else if(direction==Direction.WEST){
-            setX(getX() - amount);
-            setSprite(leftWalking);
-        }
-    }
+
 
 //    public void use(Item item){}
 }
