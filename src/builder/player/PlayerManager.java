@@ -44,7 +44,7 @@ public class PlayerManager {
             player.move(direction, 1);
         }
     }
-
+//test
     public List<Renderable> render(){
         List<Renderable> renderables = new ArrayList<>();
         renderables.add(player);
