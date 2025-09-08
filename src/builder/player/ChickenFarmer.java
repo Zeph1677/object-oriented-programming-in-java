@@ -1,20 +1,74 @@
 package builder.player;
 
+import builder.ui.SpriteGallery;
+
 import engine.EngineState;
+import engine.art.sprites.Sprite;
+import engine.art.sprites.SpriteGroup;
+import engine.game.Direction;
+import engine.game.Entity;
+import engine.timing.*;
 
-public class ChickenFarmer implements Player {
-    private int x, y;
-    private static final int DAMAGE = 2;
+import java.util.Random;
 
+/**
+ * Brutus is a character that runs randomly around the world. He is useful for testing that the game
+ * can be run. Brutus is rendered using the {@link builder.ui.SpriteGallery#brutus} sprites.
+ *
+ * <p>Every 100 ticks, Brutus will pick a new direction to move in randomly and continue moving in
+ * that direction until the next change of direction.
+ */
+public class ChickenFarmer extends Entity implements Player {
+    private final SpriteGroup art = SpriteGallery.chickenFarmer;
+    private final Animation leftWalking =
+            new Animation(
+                    AnimationDuration.SLOW,
+                    new Sprite[] {
+                            art.getSprite("left"), art.getSprite("left1"), art.getSprite("left2")
+                    });
+    private final Animation rightWalking =
+            new Animation(
+                    AnimationDuration.SLOW,
+                    new Sprite[] {
+                            art.getSprite("right"), art.getSprite("right1"), art.getSprite("right2")
+                    });
+    private final Animation upWalking =
+            new Animation(
+                    AnimationDuration.SLOW,
+                    new Sprite[] {art.getSprite("up"), art.getSprite("up1"), art.getSprite("up2")});
+    private final Animation downWalking =
+            new Animation(
+                    AnimationDuration.SLOW,
+                    new Sprite[] {
+                            art.getSprite("down"), art.getSprite("down1"), art.getSprite("down2")
+                    });
+
+    private Direction travelling = Direction.SOUTH;
+    private TickTimer timer = new RepeatingTimer(TimerDuration.SHORT);
+
+    /**
+     * Construct a new Brutus at the given x, y position.
+     *
+     * @requires x >= 0, x is less than the window width
+     * @requires y >= 0, y is less than the window height
+     * @param x The x-axis (horizontal) coordinate.
+     * @param y The y-axis (vertical) coordinate.
+     */
     public ChickenFarmer(int x, int y) {
-        this.x = x;
-        this.y = y;
-    }
-
-    public void tick(EngineState state) {
-
+        super(x, y);
     }
 
     @Override
-    public int getDamage() { return DAMAGE; }
+    public void tick(EngineState state) {
+        setSprite(SpriteGallery.chickenFarmer.getSprite("down"));
+        // always progress animation
+        leftWalking.tick(state);
+        rightWalking.tick(state);
+        downWalking.tick(state);
+        upWalking.tick(state);
+    }
+
+    public int getDamage(){
+        return 2;
+    }
 }
