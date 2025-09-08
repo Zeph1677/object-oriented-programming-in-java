@@ -9,6 +9,7 @@ public class PlayerManager {
 
     public PlayerManager(int x, int y) {
         player = new ChickenFarmer(x, y);
+
     }
 
     public Player getPlayer() {
