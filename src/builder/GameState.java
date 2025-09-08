@@ -21,5 +21,5 @@ public interface GameState {
      */
     Inventory getInventory();
     Player getPlayer();
-//    World getWorld();
+    //World getWorld();
 }

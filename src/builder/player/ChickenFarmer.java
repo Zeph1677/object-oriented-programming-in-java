@@ -17,7 +17,7 @@ import engine.timing.*;
  * that direction until the next change of direction.
  */
 public class ChickenFarmer extends Entity implements Player {
-    private final int DAMAGE = 2;
+    private final int damage = 2;
     private final SpriteGroup art = SpriteGallery.chickenFarmer;
 
     private final Animation leftWalking =
@@ -51,22 +51,24 @@ public class ChickenFarmer extends Entity implements Player {
      * @param x The x-axis (horizontal) coordinate.
      * @param y The y-axis (vertical) coordinate.
      */
-    public ChickenFarmer(int x, int y) {super(x, y);}
+    public ChickenFarmer(int x, int y) {
+        super(x, y);
+    }
 
-    public void move(Direction direction, int amount){
-        if(direction==Direction.NORTH){
+    public void move(Direction direction, int amount) {
+        if (direction == Direction.NORTH){
             setSprite(art.getSprite("up"));
             setY(getY() - amount);
         }
-        else if(direction==Direction.SOUTH){
+        else if(direction == Direction.SOUTH) {
             setSprite(downWalking);
             setY(getY() + amount);
         }
-        else if(direction==Direction.EAST){
+        else if(direction == Direction.EAST) {
             setSprite(rightWalking);
             setX(getX() + amount);
         }
-        else if(direction==Direction.WEST){
+        else if(direction == Direction.WEST) {
             setSprite(leftWalking);
             setX(getX() - amount);
         }
@@ -83,7 +85,7 @@ public class ChickenFarmer extends Entity implements Player {
     }
 
     public int getDamage(){
-        return DAMAGE;
+        return damage;
     }
 
 
