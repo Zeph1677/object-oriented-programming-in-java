@@ -32,10 +32,6 @@ public class ChickenFarmer extends Entity implements Player {
                     new Sprite[] {
                             art.getSprite("right"), art.getSprite("right1"), art.getSprite("right2")
                     });
-//    private final Animation upWalking =
-//            new Animation(
-//                    AnimationDuration.SLOW,
-//                    new Sprite[] {art.getSprite("up"), art.getSprite("up1"), art.getSprite("up2")});
     private final Animation downWalking =
             new Animation(
                     AnimationDuration.SLOW,
@@ -56,19 +52,16 @@ public class ChickenFarmer extends Entity implements Player {
     }
 
     public void move(Direction direction, int amount) {
-        if (direction == Direction.NORTH){
+        if (direction == Direction.NORTH) {
             setSprite(art.getSprite("up"));
             setY(getY() - amount);
-        }
-        else if(direction == Direction.SOUTH) {
+        } else if (direction == Direction.SOUTH) {
             setSprite(downWalking);
             setY(getY() + amount);
-        }
-        else if(direction == Direction.EAST) {
+        } else if (direction == Direction.EAST) {
             setSprite(rightWalking);
             setX(getX() + amount);
-        }
-        else if(direction == Direction.WEST) {
+        } else if (direction == Direction.WEST) {
             setSprite(leftWalking);
             setX(getX() - amount);
         }
@@ -76,7 +69,7 @@ public class ChickenFarmer extends Entity implements Player {
 
     @Override
     public void tick(EngineState state) {
-//        System.out.println("tick 1");
+        //System.out.println("tick 1");
         setSprite(art.getSprite("down")); // default sprite
         // always progress animation
         leftWalking.tick(state);
@@ -84,11 +77,7 @@ public class ChickenFarmer extends Entity implements Player {
         downWalking.tick(state);
     }
 
-    public int getDamage(){
+    public int getDamage() {
         return damage;
     }
-
-
-
-//    public void use(Item item){}
 }
