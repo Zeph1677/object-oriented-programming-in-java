@@ -4,6 +4,6 @@ import engine.renderer.Dimensions;
 
 public interface World {
     List<Tile> tilesAtPosition(int x, int y, Dimensions dimensions)
-    void place(Tile);
+    public void place(Tile);
     List<Tile>allTiles();
 }
