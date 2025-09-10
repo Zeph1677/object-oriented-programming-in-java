@@ -100,8 +100,8 @@ public class JavaBeanFarm implements Game {
         this.brutus.tick(state);
 
         // Stage 1: Uncomment these lines to progress the player.
-        GameState game = new JavaBeanGameState(world, playerManager.getPlayer(), inventory);
-       //GameState game = new JavaBeanGameState(playerManager.getPlayer());
+//        GameState game = new JavaBeanGameState(world, playerManager.getPlayer(), inventory);
+       GameState game = new JavaBeanGameState(world, playerManager.getPlayer());
         this.playerManager.tick(state, game);
 
         // Stage 2: Uncomment this line to progress the world.

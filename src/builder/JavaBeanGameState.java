@@ -6,13 +6,13 @@ import builder.world.World;
 
 public class JavaBeanGameState implements GameState {
     private final Player player;
-    private final Inventory inventory;
+//    private final Inventory inventory;
     private final World world;
 
-    public JavaBeanGameState(World world, Player player, Inventory inventory) {
+    public JavaBeanGameState(World world, Player player) {
         this.player = player;
         this.world = world;
-        this.inventory = inventory;
+//        this.inventory = inventory;
     }
 
     public Player getPlayer() {
@@ -20,7 +20,8 @@ public class JavaBeanGameState implements GameState {
     }
 
     public Inventory getInventory() {
-        return this.inventory;
+//        return this.inventory;
+        return null;
     }
     public World getWorld(){
         return this.world;
