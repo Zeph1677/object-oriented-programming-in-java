@@ -1,8 +1,7 @@
 package builder.entities.tiles;
 
 import builder.ui.SpriteGallery;
-
-public class Water{
+public class Water extends Tile{
     public Water(int x, int y){
         super(x, y, SpriteGallery.water);
         updateSprite("default");
@@ -12,5 +11,4 @@ public class Water{
     public boolean canWalkThrough(){
         return false;
     }
-
 }

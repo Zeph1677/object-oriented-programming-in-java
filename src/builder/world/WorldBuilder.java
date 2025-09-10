@@ -1,11 +1,16 @@
 package builder.world;
 
+import builder.entities.tiles.Tile;
+import builder.entities.tiles.TileFactory;
 import engine.renderer.Dimensions;
 
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.List;
 
-public class WorldBuilder {
+public class WorldBuilder extends Object{
     public static List<Tile> fromString(Dimensions dimensions, String text) throws WorldLoadException{
         List<Tile> tiles = new ArrayList<>();
         int size = dimensions.windowSize() / dimensions.tileSize();
@@ -35,10 +40,20 @@ public class WorldBuilder {
     }
 
     public static BeanWorld fromFile(Dimensions dimensions, String filepath) throws IOException, WorldLoadException{
+        String text = Files.readString(Path.of(filepath)); //get path of world
+        List<Tile> tiles = fromString(dimensions, text);
+        return WorldBuilder.fromTiles(tiles);
+    }
+
+    public static BeanWorld empty(){
         return new BeanWorld();
     }
 
-    public void place(Tile tile){
-
+    public static BeanWorld fromTiles(List<Tile> tiles){
+        BeanWorld world = new BeanWorld();
+        for (int i = 0; i < tiles.size(); i++){
+            world.place(tiles.get(i));
+        }
+        return world;
     }
 }
