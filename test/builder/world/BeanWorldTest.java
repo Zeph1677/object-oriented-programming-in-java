@@ -41,18 +41,18 @@ public class BeanWorldTest {
         world.place(null);
     }
 
-    // @Test
-    // public void testTilesAtPosition() {
-    //     BeanWorld world = new BeanWorld();
-    //     Dirt tile1 = new Dirt(10, 20);
-    //     Dirt tile2 = new Dirt(10, 20);
-    //     world.place(tile1);
-    //     world.place(tile2);
-    //     // Cannot run this test without a concrete Dimensions implementation
-    //     // java.util.List<builder.entities.tiles.Tile> found = world.tilesAtPosition(10, 20, null);
-    //     // assertEquals("Should find one tile at position", 1, found.size());
-    //     // assertTrue("Found tile should be tile2", found.contains(tile2));
-    // }
+    @Test
+    public void testTilesAtPosition() {
+        BeanWorld world = new BeanWorld();
+        Dirt tile1 = new Dirt(10, 20);
+        Dirt tile2 = new Dirt(10, 20);
+        world.place(tile1);
+        world.place(tile2);
+        // If you have a real Dimensions implementation, use it here. Otherwise, pass null if allowed.
+        java.util.List<builder.entities.tiles.Tile> found = world.tilesAtPosition(10, 20, null);
+        assertEquals("Should find one tile at position", 1, found.size());
+        assertTrue("Found tile should be tile2", found.contains(tile2));
+    }
 
     @Test
     public void testTickRemovesMarkedTiles() {
