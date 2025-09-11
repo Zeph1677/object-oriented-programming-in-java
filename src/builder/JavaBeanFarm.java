@@ -1,11 +1,11 @@
 package builder;
 
+import builder.entities.Brutus;
 import builder.inventory.*;
 import builder.player.PlayerManager;
 import builder.world.BeanWorld;
 import builder.world.WorldBuilder;
 import builder.world.WorldLoadException;
-import builder.entities.Brutus;
 
 import engine.EngineState;
 import engine.game.Game;
