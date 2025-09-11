@@ -139,7 +139,6 @@ public class JavaBeanFarm implements Game {
          for (Overlay overlay : overlays) {
             renderables.addAll(overlay.render());
          }
-
         return renderables;
     }
 }
