@@ -33,13 +33,12 @@ public class Ore extends Entity implements Usable {
             setSprite(sprite.getSprite("depleted"));
         }
     }
-
     @Override
     public void use(EngineState state, GameState game) {
         Player player = game.getPlayer();
 
         Item heldItem = game.getInventory().getHolding();
-        if (! (heldItem instanceof Jackhammer)) {
+        if (!(heldItem instanceof Jackhammer)) {
             return;
         }
 
@@ -50,8 +49,13 @@ public class Ore extends Entity implements Usable {
 
         int damage = player.getDamage();
         int harvested = Math.min(damage, this.value);
-        this.value += harvested;
-        game.getInventory().addCoins(harvested);
+        this.value -= harvested;
+
+        int currentCoins = game.getInventory().getCoins();
+        int coinsToAdd = Math.min(harvested, 10 - currentCoins);
+        if (coinsToAdd > 0) {
+            game.getInventory().addCoins(coinsToAdd);
+        }
         if (this.value <= 0) {
             this.markForRemoval();
         }
