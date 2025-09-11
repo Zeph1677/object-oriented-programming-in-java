@@ -39,16 +39,16 @@ import java.util.List;
  */
 public class JavaBeanFarm implements Game {
 
-    // Stage 0: Uncomment this line to store brutus
+    //Stage 0: Uncomment this line to store brutus
     private final Entity brutus;
 
-    // Stage 1: Uncomment this line to manage the player.
+    //Stage 1: Uncomment this line to manage the player.
      private final PlayerManager playerManager;
 
-    // Stage 2: Uncomment this line to manage the world.
+    //Stage 2: Uncomment this line to manage the world.
      private final BeanWorld world;
 
-    // Stage 3: Uncomment these lines to include the inventory.
+    //Stage 3: Uncomment these lines to include the inventory.
      private final Inventory inventory;
      private final List<Overlay> overlays = new ArrayList<>();
 

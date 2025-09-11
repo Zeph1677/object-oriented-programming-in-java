@@ -22,7 +22,8 @@ public class JavaBeanGameState implements GameState {
     public Inventory getInventory() {
         return this.inventory;
     }
-    public World getWorld(){
+
+    public World getWorld() {
         return this.world;
     }
 }

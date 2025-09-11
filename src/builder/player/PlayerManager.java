@@ -21,9 +21,14 @@ public class PlayerManager {
         World world = game.getWorld();
         Dimensions dimensions = new Dimensions() {
             @Override
-            public int tileSize() { return 32; }
+            public int tileSize() {
+                return 32;
+            }
+
             @Override
-            public int windowSize() { return 32; }
+            public int windowSize() {
+                return 32;
+            }
         };
         return world.tilesAtPosition(x, y, dimensions).stream()
                 .allMatch(tile -> tile.canWalkThrough());

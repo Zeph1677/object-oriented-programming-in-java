@@ -21,6 +21,7 @@ public class Ore extends Entity implements Usable {
         super(x, y);
         setSprite(sprite.getSprite("default"));
     }
+
     @Override
     public void tick(EngineState state) {
         this.percentage = this.remain / this.original * 100;
@@ -43,7 +44,7 @@ public class Ore extends Entity implements Usable {
         }
 
         int tick = state.currentTick();
-        if (tick % 5!= 0) {
+        if (tick % 5 != 0) {
             return;
         }
 
@@ -53,7 +54,7 @@ public class Ore extends Entity implements Usable {
         this.remain += harvested;
         game.getInventory().addCoins(harvested);
 
-        if (this.remain <= 0){
+        if (this.remain <= 0) {
             this.markForRemoval();
         }
     }

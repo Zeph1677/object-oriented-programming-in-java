@@ -84,12 +84,12 @@ public class ChickenFarmer extends Entity implements Player {
         return damage;
     }
 
-    public void use(Item item){
-        if (item == null){
+    public void use(Item item) {
+        if (item == null) {
             return;
         }
         Optional<Animation> animation = item.useAnimation();
-        if (animation.isPresent()){
+        if (animation.isPresent()) {
             Animation use_animation = animation.get();
             setSprite(use_animation);
             use_animation.tick(null);
