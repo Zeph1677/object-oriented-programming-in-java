@@ -39,18 +39,15 @@ import java.util.List;
  */
 public class JavaBeanFarm implements Game {
 
-    //Stage 0: Uncomment this line to store brutus
-    private final Entity brutus;
+    private final Entity brutus; //Stage 0: Uncomment this line to store brutus
 
-    //Stage 1: Uncomment this line to manage the player.
-     private final PlayerManager playerManager;
+    private final PlayerManager playerManager; //Stage 1: Uncomment this line to manage the player.
 
-    //Stage 2: Uncomment this line to manage the world.
-     private final BeanWorld world;
+    private final BeanWorld world; //Stage 2: Uncomment this line to manage the world.
 
     //Stage 3: Uncomment these lines to include the inventory.
-     private final Inventory inventory;
-     private final List<Overlay> overlays = new ArrayList<>();
+    private final Inventory inventory;
+    private final List<Overlay> overlays = new ArrayList<>();
 
     /**
      * Constructs a new JavaBean Farm game using the given dimensions.
@@ -72,8 +69,7 @@ public class JavaBeanFarm implements Game {
         // Stage 2: Uncomment this line to load the default world from the file.
         this.world = WorldBuilder.fromFile(dimensions, "resources/uqLogo.map");
 
-        // Stage 3: Uncomment these lines to create the default inventory.
-         int inventorySize = 4;
+         int inventorySize = 4; // Stage 3: Uncomment these lines to create the default inventory.
          this.inventory = new TinyInventory(inventorySize);
          inventory.setItem(0, new Bucket());
          inventory.setItem(1, new Hoe());
@@ -104,10 +100,9 @@ public class JavaBeanFarm implements Game {
         // Stage 2: Uncomment this line to progress the world.
         this.world.tick(state, game);
 
-        // Stage 3: Uncomment these lines to progress the inventory overlays.
-         for (Overlay overlay : overlays) {
+        for (Overlay overlay : overlays) { // Stage 3: Uncomment
             overlay.tick(state, game);
-         }
+        }
     }
 
     /**
@@ -126,19 +121,17 @@ public class JavaBeanFarm implements Game {
     public List<Renderable> render() {
         List<Renderable> renderables = new ArrayList<>();
 
-        // Stage 2: Uncomment this line to render the world.
-         renderables.addAll(this.world.render());
+        renderables.addAll(this.world.render()); // Stage 2: Uncomment
 
-        // Stage 1: Uncomment this line to render the player.
-         renderables.addAll(this.playerManager.render());
+        renderables.addAll(this.playerManager.render()); // Stage 1: Uncomment
 
         // Stage 0: Uncomment this line to render Brutus.
         renderables.add(this.brutus);
 
         // Stage 3: Uncomment this line to render the inventory overlays.
-         for (Overlay overlay : overlays) {
+        for (Overlay overlay : overlays) {
             renderables.addAll(overlay.render());
-         }
+        }
         return renderables;
     }
 }

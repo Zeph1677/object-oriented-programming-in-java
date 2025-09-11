@@ -13,7 +13,9 @@ public class Cabbage extends Entity implements Interactable {
     private int status = 0;
     private int ticks_per_stage = 0;
     public static final int COST = 2;
-    private final List<String> growth_state = List.of("default", "budding", "growing", "grown", "collectable");
+    private final List<String> growth_state = List.of(
+            "default", "budding", "growing", "grown", "collectable");
+
     public Cabbage(int x, int y) {
         super(x, y);
         setSprite(SpriteGallery.cabbage.getSprite("default"));
