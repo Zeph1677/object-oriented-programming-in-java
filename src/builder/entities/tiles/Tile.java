@@ -3,6 +3,7 @@ package builder.entities.tiles;
 import builder.GameState;
 //import builder.entities.Interactable;
 //import builder.entities.Usable;
+import builder.entities.Interactable;
 import builder.ui.RenderableGroup;
 import engine.EngineState;
 import engine.art.ArtNotFoundException;
@@ -34,23 +35,20 @@ public abstract class Tile extends Entity implements RenderableGroup, HasPositio
         this.art = art;
     }
 
-
-    /** Get entities stacked on this tile. */
-    public List<Entity> getStackedEntities() {
-        // Return an unmodifiable list to prevent external modifications
-        return Collections.unmodifiableList(stackedEntities);
-    }
-
     /** Place an entity on top of this tile. */
     public void placeOn(Entity entity) {
         if (entity == null) return;
         stackedEntities.add(entity);
     }
 
-    /** Update sprite art and reset to default. */
-    public void setArt(SpriteGroup art) {
-        this.art = art;
-        updateSprite("default");
+    public void interact(EngineState state, GameState game) {
+        // Default implementation does nothing.
+        // Subclasses can override this method to provide specific interaction behavior.
+        for (Entity entity : stackedEntities) {
+            if (entity instanceof Interactable) {
+                ((Interactable) entity).interact(state, game);
+            }
+        }
     }
 
     /** Change current sprite based on name. */
@@ -73,6 +71,12 @@ public abstract class Tile extends Entity implements RenderableGroup, HasPositio
         return renderables;
     }
 
+    /** Get entities stacked on this tile. */
+    public List<Entity> getStackedEntities() {
+        // Return an unmodifiable list to prevent external modifications
+        return Collections.unmodifiableList(stackedEntities);
+    }
+
     /** Progress tile state and its stacked entities. */
     @Override
     public void tick(EngineState engine) {
@@ -85,6 +89,25 @@ public abstract class Tile extends Entity implements RenderableGroup, HasPositio
             } else if (e instanceof HasTick) {
                 // Update entity if it supports ticking
                 (e).tick(engine);
+            }
+        }
+    }
+
+    /** Update sprite art and reset to default. */
+    public void setArt(SpriteGroup art) {
+        this.art = art;
+        updateSprite("default");
+    }
+
+    public void use(EngineState state, GameState game) {
+        // Default implementation does nothing.
+        // Subclasses can override this method to provide specific use behavior.
+        for (Entity entity : stackedEntities) {
+            if (entity instanceof Interactable) {
+                ((Interactable) entity).interact(state, game);
+            }
+            if (entity instanceof builder.entities.Usable) {
+                ((builder.entities.Usable) entity).use(state, game);
             }
         }
     }

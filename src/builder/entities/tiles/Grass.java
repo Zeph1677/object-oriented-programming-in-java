@@ -13,11 +13,9 @@ public class Grass extends Tile{
         updateSprite("default");
     }
 
-//    @Override
     public void use(EngineState state, GameState game){
-        Inventory inventory = game.getInventory();
-        Item holding = inventory.getHolding();
-        if (holding instanceof Hoe && !isMarkedForRemoval()){
+        Item heldItem = game.getInventory().getHolding();
+        if (heldItem instanceof Hoe){
             markForRemoval();
             Dirt dirt = new Dirt(getX(), getY());
             game.getWorld().place(dirt);
