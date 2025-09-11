@@ -1,11 +1,6 @@
 package builder;
 
 import builder.inventory.*;
-import builder.inventory.items.Bucket;
-import builder.inventory.items.Hoe;
-import builder.inventory.items.Jackhammer;
-import builder.inventory.ui.InventoryOverlay;
-import builder.inventory.ui.ResourceOverlay;
 import builder.player.PlayerManager;
 import builder.world.BeanWorld;
 import builder.world.WorldBuilder;
@@ -21,9 +16,6 @@ import engine.game.Entity;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-
-import static builder.ui.SpriteGallery.inventory;
-
 
 /**
  * JavaBeans, a farming game.
