@@ -14,12 +14,6 @@ public class OreVein extends Tile {
     }
 
     public Ore getOre() {
-//        for (Entity e : getStackedEntities()) {
-//            if (e instanceof Ore) {
-////                return e = new Ore(x, y);
-//            }
-//        }
-//        return null;
         return ore;
     }
 }

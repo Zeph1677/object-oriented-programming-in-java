@@ -33,6 +33,7 @@ public class Ore extends Entity implements Usable {
             setSprite(sprite.getSprite("depleted"));
         }
     }
+
     @Override
     public void use(EngineState state, GameState game) {
         Player player = game.getPlayer();
