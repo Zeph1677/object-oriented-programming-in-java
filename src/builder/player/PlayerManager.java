@@ -17,21 +17,16 @@ import java.util.List;
 public class PlayerManager {
     private ChickenFarmer player;
 
-    private boolean isWaterTile(int x, int y, GameState game) {
+    private boolean isWalkableTile(int x, int y, GameState game) {
         World world = game.getWorld();
         Dimensions dimensions = new Dimensions() {
             @Override
-            public int tileSize() {
-                return 32; // or whatever tile size is appropriate
-            }
-
+            public int tileSize() { return 32; }
             @Override
-            public int windowSize() {
-                return 32; // or whatever window size is appropriate
-            }
+            public int windowSize() { return 32; }
         };
         return world.tilesAtPosition(x, y, dimensions).stream()
-                .anyMatch(tile -> tile instanceof Water);
+                .allMatch(tile -> tile.canWalkThrough());
     }
 
     public Player getPlayer() {
@@ -63,7 +58,8 @@ public class PlayerManager {
             nextY += 1;
         }
 
-        if (direction != null && !isWaterTile(nextX, nextY, game)) {
+        // Use walkable check instead of water check
+        if (direction != null && isWalkableTile(nextX, nextY, game)) {
             player.move(direction, 1);
         }
     }

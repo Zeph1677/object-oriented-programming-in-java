@@ -1,5 +1,6 @@
 package builder.player;
 
+import builder.inventory.items.Item;
 import builder.ui.SpriteGallery;
 
 import engine.EngineState;
@@ -8,6 +9,8 @@ import engine.art.sprites.SpriteGroup;
 import engine.game.Direction;
 import engine.game.Entity;
 import engine.timing.*;
+
+import java.util.Optional;
 
 /**
  * Brutus is a character that runs randomly around the world. He is useful for testing that the game
@@ -79,5 +82,17 @@ public class ChickenFarmer extends Entity implements Player {
 
     public int getDamage() {
         return damage;
+    }
+
+    public void use(Item item){
+        if (item == null){
+            return;
+        }
+        Optional<Animation> animation = item.useAnimation();
+        if (animation.isPresent()){
+            Animation use_animation = animation.get();
+            setSprite(use_animation);
+            use_animation.tick(null);
+        }
     }
 }
