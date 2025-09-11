@@ -57,6 +57,11 @@ public class ChickenFarmer extends Entity implements Player {
         super(x, y);
     }
 
+    /**
+     * Moves the ChickenFarmer in the specified direction by the given amount.
+     * @param direction the direction to move
+     * @param amount the distance to move
+     */
     public void move(Direction direction, int amount) {
         if (direction == Direction.NORTH) {
             setSprite(art.getSprite("up"));
@@ -83,10 +88,18 @@ public class ChickenFarmer extends Entity implements Player {
         downWalking.tick(state);
     }
 
+    /**
+     * Gets the damage value dealt by the ChickenFarmer.
+     * @return the damage value
+     */
     public int getDamage() {
         return damage;
     }
 
+    /**
+     * Uses the specified item, updating the sprite accordingly.
+     * @param item the item to use
+     */
     public void use(Item item) {
         if (item == null) {
             return;

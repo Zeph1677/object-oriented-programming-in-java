@@ -14,9 +14,19 @@ import engine.timing.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Manages the player character, movement, and interactions in the game world.
+ */
 public class PlayerManager {
     private ChickenFarmer player;
 
+    /**
+     * Checks if the tile at the given position is walkable.
+     * @param x the x coordinate
+     * @param y the y coordinate
+     * @param game the game state
+     * @return true if all tiles at the position can be walked through, false otherwise
+     */
     private boolean isWalkableTile(int x, int y, GameState game) {
         World world = game.getWorld();
         Dimensions dimensions = new Dimensions() {
@@ -34,14 +44,28 @@ public class PlayerManager {
                 .allMatch(tile -> tile.canWalkThrough());
     }
 
+    /**
+     * Gets the player instance.
+     * @return the player
+     */
     public Player getPlayer() {
         return this.player;
     }
 
+    /**
+     * Constructs a PlayerManager and creates a player at the given coordinates.
+     * @param x the x coordinate
+     * @param y the y coordinate
+     */
     public PlayerManager(int x, int y) {
         this.player = new ChickenFarmer(x, y);
     }
 
+    /**
+     * Updates the player and handles movement and interactions each tick.
+     * @param state the engine state
+     * @param game the game state
+     */
     public void tick(EngineState state, GameState game) {
         player.tick(state);
         KeyState style = state.getKeys();
@@ -80,6 +104,10 @@ public class PlayerManager {
         }
     }
 
+    /**
+     * Returns a list of renderable objects for the player.
+     * @return a list containing the player as a renderable
+     */
     public List<Renderable> render() {
         List<Renderable> renderables = new ArrayList<>();
         renderables.add(player);
