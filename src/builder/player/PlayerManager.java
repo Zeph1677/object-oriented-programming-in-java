@@ -69,10 +69,11 @@ public class PlayerManager {
         if (direction != null && isWalkableTile(nextX, nextY, game)) {
             player.move(direction, 1);
         }
-        List<Tile> here=world.tilesAtPosition(player.getX(), player.getY(), dimensions);
+
+        List<Tile> here = world.tilesAtPosition(player.getX(), player.getY(), dimensions);
         for (Tile tile : here) {
             tile.interact(state, game);
-            if (state.getMouse().isLeftPressed()){
+            if (state.getMouse().isLeftPressed()) {
                 tile.use(state, game);
             }
         }
