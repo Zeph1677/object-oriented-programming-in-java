@@ -10,12 +10,20 @@ import engine.EngineState;
 import engine.art.sprites.SpriteGroup;
 import engine.game.Entity;
 
+/**
+ * Represents an ore resource entity that can be mined and used by the player.
+ */
 public class Ore extends Entity implements Usable {
     private SpriteGroup sprite = SpriteGallery.rock;
     private int original = 10;
     private int value;
     private double percentage;
 
+    /**
+     * Constructs an Ore entity at the given coordinates.
+     * @param x the x coordinate
+     * @param y the y coordinate
+     */
     public Ore(int x, int y) {
         super(x, y);
         this.value = this.original;
