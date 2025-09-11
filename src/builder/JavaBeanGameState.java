@@ -25,5 +25,4 @@ public class JavaBeanGameState implements GameState {
     public World getWorld(){
         return this.world;
     }
-
 }
