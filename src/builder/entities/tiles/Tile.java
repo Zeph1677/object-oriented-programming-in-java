@@ -19,7 +19,8 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
-public abstract class Tile extends Entity implements RenderableGroup, HasPosition, HasTick, Renderable{
+public abstract class Tile extends Entity
+        implements RenderableGroup, HasPosition, HasTick, Renderable {
 
     private SpriteGroup art;
     private final List<Entity> stackedEntities = new ArrayList<>();
@@ -37,7 +38,9 @@ public abstract class Tile extends Entity implements RenderableGroup, HasPositio
 
     /** Place an entity on top of this tile. */
     public void placeOn(Entity entity) {
-        if (entity == null) return;
+        if (entity == null) {
+            return;
+        }
         stackedEntities.add(entity);
     }
 

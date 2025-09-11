@@ -7,7 +7,9 @@ import java.util.List;
 
 public interface World {
     List<Tile> tilesAtPosition(int x, int y, Dimensions dimensions);
+
     void place(Tile tile);
-    List<Tile>allTiles();
+
+    List<Tile> allTiles();
 }
 

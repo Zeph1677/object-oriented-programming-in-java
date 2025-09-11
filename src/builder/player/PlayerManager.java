@@ -34,11 +34,11 @@ public class PlayerManager {
                 .anyMatch(tile -> tile instanceof Water);
     }
 
-    public Player getPlayer(){
+    public Player getPlayer() {
         return this.player;
     }
 
-    public PlayerManager(int x, int y){
+    public PlayerManager(int x, int y) {
         this.player = new ChickenFarmer(x, y);
     }
 
@@ -68,7 +68,7 @@ public class PlayerManager {
         }
     }
 
-    public List<Renderable> render(){
+    public List<Renderable> render() {
         List<Renderable> renderables = new ArrayList<>();
         renderables.add(player);
         return renderables;

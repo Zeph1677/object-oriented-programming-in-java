@@ -16,18 +16,17 @@ public class Dirt extends Tile {
     private boolean till = false;
     private SpriteGroup sprite = SpriteGallery.field;
 
-    public Dirt(int x, int y){
-        super(x , y, SpriteGallery.field);
+    public Dirt(int x, int y) {
+        super(x, y, SpriteGallery.field);
         this.till = false;
         updateSprite("default");
-
     }
 
-    public boolean isTilled(){
+    public boolean isTilled() {
         return till;
     }
 
-    public void till(){
+    public void till() {
         this.till = true;
         this.sprite = SpriteGallery.tilled;
         setArt(SpriteGallery.tilled);

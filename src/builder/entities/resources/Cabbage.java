@@ -14,17 +14,17 @@ public class Cabbage extends Entity implements Interactable {
     private int ticks_per_stage = 0;
     public static final int COST = 2;
     private final List<String> growth_state = List.of("default", "budding", "growing", "grown", "collectable");
-    public Cabbage(int x, int y){
+    public Cabbage(int x, int y) {
         super(x, y);
         setSprite(SpriteGallery.cabbage.getSprite("default"));
     }
 
     @Override
-    public void tick(EngineState state){
+    public void tick(EngineState state) {
         String current_sprite = this.growth_state.get(status);
-        if (!current_sprite.equals("collectable")){
+        if (!current_sprite.equals("collectable")) {
             this.ticks_per_stage++;
-            if (this.ticks_per_stage >= 100 && this.status < growth_state.size() - 1){
+            if (this.ticks_per_stage >= 100 && this.status < growth_state.size() - 1) {
                 this.ticks_per_stage = 0;
                 this.status++;
             }
@@ -33,8 +33,8 @@ public class Cabbage extends Entity implements Interactable {
     }
 
     @Override
-    public void interact(EngineState state, GameState game){
-        if (status == growth_state.size() - 1){
+    public void interact(EngineState state, GameState game) {
+        if (status == growth_state.size() - 1) {
             game.getInventory().addFood(COST);
             game.getInventory().addCoins(3);
             this.markForRemoval();

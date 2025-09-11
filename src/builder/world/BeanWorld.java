@@ -38,7 +38,7 @@ public class BeanWorld implements RenderableGroup, Tickable, World {
         if (tile == null) {
             throw new IllegalArgumentException("Cannot place null tile.");
         }
-        for (int i = 0; i < tiles.size(); i++){
+        for (int i = 0; i < tiles.size(); i++) {
             Tile remove = tiles.get(i);
             if (remove.getX() == tile.getX() && remove.getY() == tile.getY()) {
                 tiles.remove(remove);
@@ -80,6 +80,5 @@ public class BeanWorld implements RenderableGroup, Tickable, World {
             renderables.addAll(tile.getStackedEntities());
         }
         return renderables;
-
     }
 }
