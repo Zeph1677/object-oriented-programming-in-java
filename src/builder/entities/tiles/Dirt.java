@@ -30,18 +30,4 @@ public class Dirt extends Tile {
         this.sprite = SpriteGallery.tilled;
         setArt(SpriteGallery.tilled);
     }
-
-//    public void use(EngineState state, GameState game){
-//        Inventory inventory = game.getInventory();
-//        Item holding = inventory.getHolding();
-//        if (holding instanceof Hoe && !isTilled()){
-//            till();
-//        }
-//        if (holding instanceof Bucket && getStackedEntities().isEmpty()){
-//            if (isTilled() && inventory.getCoins() >= Cabbage.COST) {
-//                placeOn(new builder.entities.resources.Cabbage(getX(), getY()));
-//                inventory.addCoins(-Cabbage.COST);
-//            }
-//        }
-//    }
 }

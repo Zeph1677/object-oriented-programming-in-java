@@ -76,12 +76,9 @@ public class BeanWorld implements RenderableGroup, Tickable, World {
         List<Renderable> renderables = new ArrayList<>();
 
         for (Tile tile : tiles) {
-            // Tile first
             renderables.add(tile);
-            // Stacked entities after tile
             renderables.addAll(tile.getStackedEntities());
         }
-        //System.out.println(renderables);
         return renderables;
 
     }

@@ -10,16 +10,6 @@ public class OreVein extends Tile {
 //        this.placeOn(new Ore(x, y));
     }
 
-//    public Ore getOre(){
-////        for (int i = 0; i < getStackedEntities().size(); i++ ){
-////            if (getStackedEntities().get(i) instanceof Ore){
-////                return (Ore) getStackedEntities().get(i);
-////            }
-////        }
-//        return null;
-//    }
-
-//    @Override
     public boolean isWalkable() {
         return true;
     }

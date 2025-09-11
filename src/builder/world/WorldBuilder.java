@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class WorldBuilder extends Object{
+
     public static List<Tile> fromString(Dimensions dimensions, String text) throws WorldLoadException{
         List<Tile> tiles = new ArrayList<>();
         int size = dimensions.windowSize() / dimensions.tileSize();
@@ -51,8 +52,8 @@ public class WorldBuilder extends Object{
 
     public static BeanWorld fromTiles(List<Tile> tiles){
         BeanWorld world = new BeanWorld();
-        for (int i = 0; i < tiles.size(); i++){
-            world.place(tiles.get(i));
+        for (Tile tile: tiles) {
+            world.place(tile);
         }
         return world;
     }

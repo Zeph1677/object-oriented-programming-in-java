@@ -43,7 +43,7 @@ public class JavaBeanFarm implements Game {
      private final BeanWorld world;
 
     // Stage 3: Uncomment these lines to include the inventory.
-    // private final Inventory inventory;
+     private final Inventory inventory;
     // private final List<Overlay> overlays = new ArrayList<>();
 
     /**
@@ -61,14 +61,14 @@ public class JavaBeanFarm implements Game {
         this.brutus = new Brutus(centerX, centerY);
 
         // Stage 1: Uncomment this line to put the player in the screen center.
-         this.playerManager = new PlayerManager(centerX, centerY);
+        this.playerManager = new PlayerManager(centerX, centerY);
 
         // Stage 2: Uncomment this line to load the default world from the file.
-         this.world = WorldBuilder.fromFile(dimensions, "resources/uqLogo.map");
+        this.world = WorldBuilder.fromFile(dimensions, "resources/uqLogo.map");
 
         // Stage 3: Uncomment these lines to create the default inventory.
-        // int inventorySize = 4;
-        // this.inventory = new TinyInventory(inventorySize);
+         int inventorySize = 4;
+         this.inventory = new TinyInventory(inventorySize);
         // inventory.setItem(0, new Bucket());
         // inventory.setItem(1, new Hoe());
         // inventory.setItem(2, new Jackhammer());
@@ -92,8 +92,7 @@ public class JavaBeanFarm implements Game {
         this.brutus.tick(state);
 
         // Stage 1: Uncomment these lines to progress the player.
-//        GameState game = new JavaBeanGameState(world, playerManager.getPlayer(), inventory);
-       GameState game = new JavaBeanGameState(world, playerManager.getPlayer());
+        GameState game = new JavaBeanGameState(world, playerManager.getPlayer(), inventory);
         this.playerManager.tick(state, game);
 
         // Stage 2: Uncomment this line to progress the world.
