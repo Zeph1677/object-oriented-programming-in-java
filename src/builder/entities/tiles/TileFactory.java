@@ -1,6 +1,17 @@
 package builder.entities.tiles;
 
+/**
+ * Factory class for creating Tile objects from map symbols.
+ */
 public class TileFactory extends Object {
+    /**
+     * Creates a Tile instance based on the given symbol.
+     * @param x the x coordinate
+     * @param y the y coordinate
+     * @param symbol the character symbol representing the tile type
+     * @return the corresponding Tile object
+     * @throws IllegalArgumentException if the symbol is unknown
+     */
     public static Tile fromSymbol(int x, int y, char symbol) {
         switch (symbol) {
             case 'd', 'D':

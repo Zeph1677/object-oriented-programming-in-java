@@ -16,6 +16,10 @@ import engine.art.sprites.SpriteGroup;
 
 import java.util.*;
 
+/**
+ * Abstract base class for all tile entities in the game.
+ * Tiles can have entities stacked on them and support rendering and ticking.
+ */
 public abstract class Tile extends Entity
         implements RenderableGroup, HasPosition, HasTick, Renderable {
 
@@ -43,6 +47,13 @@ public abstract class Tile extends Entity
         stackedEntities.add(entity);
     }
 
+    /**
+     * Interacts with this tile and its stacked entities.
+     * Default implementation delegates to stacked entities that are Interactable.
+     * Subclasses can override to provide specific interaction behavior.
+     * @param state the engine state
+     * @param game the game state
+     */
     public void interact(EngineState state, GameState game) {
         // Default implementation does nothing.
         // Subclasses can override this method to provide specific interaction behavior.
@@ -102,6 +113,13 @@ public abstract class Tile extends Entity
         updateSprite("default");
     }
 
+    /**
+     * Uses the held item on this tile and its stacked entities.
+     * Default implementation delegates to stacked entities that are Usable.
+     * Subclasses can override to provide specific use behavior.
+     * @param state the engine state
+     * @param game the game state
+     */
     public void use(EngineState state, GameState game) {
         // Default implementation does nothing.
         // Subclasses can override this method to provide specific use behavior.
