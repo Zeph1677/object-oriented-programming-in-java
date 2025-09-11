@@ -16,6 +16,7 @@ public class Ore extends Entity implements Usable {
     private int original = 100;
     private int remain = this.original;
     private double percentage;
+
     public Ore(int x, int y) {
         super(x, y);
         setSprite(sprite.getSprite("default"));
@@ -35,11 +36,25 @@ public class Ore extends Entity implements Usable {
     @Override
     public void use(EngineState state, GameState game) {
         Player player = game.getPlayer();
-        Inventory inventory = game.getInventory();
-        Item holding = inventory.getHolding();
-        if (holding instanceof Jackhammer && state.currentTick() % 5 == 0 && this.percentage > 0) {
-            this.remain = this.original - player.getDamage();
-            inventory.addCoins(player.getDamage());
+
+        Item heldItem = game.getInventory().getHolding();
+        if (! (heldItem instanceof Jackhammer)) {
+            return;
+        }
+
+        int tick = state.currentTick();
+        if (tick % 5!= 0) {
+            return;
+        }
+
+        int damage = player.getDamage();
+        int harvested = Math.min(damage, this.remain);
+
+        this.remain += harvested;
+        game.getInventory().addCoins(harvested);
+
+        if (this.remain <= 0){
+            this.markForRemoval();
         }
     }
 }

@@ -17,7 +17,6 @@ public class OreVein extends Tile {
                 return (Ore) e;
             }
         }
-
         return null;
     }
 }
