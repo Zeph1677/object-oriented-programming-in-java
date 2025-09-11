@@ -22,7 +22,15 @@ public interface GameState {
      */
     Inventory getInventory();
 
+    /**
+     * Returns the current player.
+     * @return the player
+     */
     Player getPlayer();
 
+    /**
+     * Returns the current world.
+     * @return the world
+     */
     World getWorld();
 }
