@@ -69,14 +69,14 @@ public class JavaBeanFarm implements Game {
         // Stage 2: Uncomment this line to load the default world from the file.
         this.world = WorldBuilder.fromFile(dimensions, "resources/uqLogo.map");
 
-         int inventorySize = 4; // Stage 3: Uncomment these lines to create the default inventory.
-         this.inventory = new TinyInventory(inventorySize);
-         inventory.setItem(0, new Bucket());
-         inventory.setItem(1, new Hoe());
-         inventory.setItem(2, new Jackhammer());
+        int inventorySize = 4; // Stage 3: Uncomment these lines to create the default inventory.
+        this.inventory = new TinyInventory(inventorySize);
+        inventory.setItem(0, new Bucket());
+        inventory.setItem(1, new Hoe());
+        inventory.setItem(2, new Jackhammer());
 
-         this.overlays.add(new InventoryOverlay(dimensions, inventorySize));
-         this.overlays.add(new ResourceOverlay(dimensions));
+        this.overlays.add(new InventoryOverlay(dimensions, inventorySize));
+        this.overlays.add(new ResourceOverlay(dimensions));
     }
 
     /**
