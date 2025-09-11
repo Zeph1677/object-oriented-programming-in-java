@@ -13,8 +13,8 @@ import engine.game.Entity;
 
 public class Ore extends Entity implements Usable {
     private SpriteGroup sprite = SpriteGallery.rock;
-    private int original = 100;
-    private int remain = this.original;
+    private int original = 10;
+    private int value = this.original;
     private double percentage;
 
     public Ore(int x, int y) {
@@ -24,7 +24,7 @@ public class Ore extends Entity implements Usable {
 
     @Override
     public void tick(EngineState state) {
-        this.percentage = this.remain / this.original * 100;
+        this.percentage = this.value / this.original * 100;
         if (this.percentage > 90) {
             setSprite(sprite.getSprite("default"));
         } else if (this.percentage > 10) {
@@ -49,12 +49,10 @@ public class Ore extends Entity implements Usable {
         }
 
         int damage = player.getDamage();
-        int harvested = Math.min(damage, this.remain);
-
-        this.remain += harvested;
+        int harvested = Math.min(damage, this.value);
+        this.value += harvested;
         game.getInventory().addCoins(harvested);
-
-        if (this.remain <= 0) {
+        if (this.value <= 0) {
             this.markForRemoval();
         }
     }

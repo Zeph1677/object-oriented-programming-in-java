@@ -46,6 +46,8 @@ public class PlayerManager {
         player.tick(state);
         KeyState style = state.getKeys();
         Direction direction = null;
+        Dimensions dimensions = state.getDimensions();
+        World world = game.getWorld();
         int nextX = player.getX();
         int nextY = player.getY();
 
@@ -66,6 +68,13 @@ public class PlayerManager {
         // Use walkable check instead of water check
         if (direction != null && isWalkableTile(nextX, nextY, game)) {
             player.move(direction, 1);
+        }
+        List<Tile> here=world.tilesAtPosition(player.getX(), player.getY(), dimensions);
+        for (Tile tile : here) {
+            tile.interact(state, game);
+            if (state.getMouse().isLeftPressed()){
+                tile.use(state, game);
+            }
         }
     }
 

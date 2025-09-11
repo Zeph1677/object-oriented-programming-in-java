@@ -74,7 +74,7 @@ public class ChickenFarmer extends Entity implements Player {
     public void tick(EngineState state) {
         //System.out.println("tick 1");
         setSprite(art.getSprite("down")); // default sprite
-        // always progress animation
+        //always progress animation
         leftWalking.tick(state);
         rightWalking.tick(state);
         downWalking.tick(state);
