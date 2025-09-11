@@ -1,3 +1,4 @@
+// test/builder/inventory/TinyInventoryTest.java
 import builder.inventory.TinyInventory;
 import builder.inventory.items.Item;
 import org.junit.Test;
@@ -14,7 +15,7 @@ public class TinyInventoryTest {
     @Test
     public void testSetAndGetItem() {
         TinyInventory inv = new TinyInventory(3);
-        Item item = new Item("Sword");
+        Item item = new TestItem("Sword");
         inv.setItem(1, item);
         assertEquals(item, inv.getItem(1));
     }
@@ -22,7 +23,7 @@ public class TinyInventoryTest {
     @Test
     public void testActiveSlotAndHolding() {
         TinyInventory inv = new TinyInventory(2);
-        Item item = new Item("Shield");
+        Item item = new TestItem("Shield");
         inv.setItem(0, item);
         inv.setActiveSlot(0);
         assertEquals(0, inv.getActiveSlot());
