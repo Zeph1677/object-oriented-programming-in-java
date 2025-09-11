@@ -92,23 +92,23 @@ public class ChickenFarmer extends Entity implements Player {
             return;
         }
         Animation toolget = gettoolanimation(item);
-        if(toolget == null) {
+        if (toolget == null) {
             setSprite(art.getSprite("default"));
         }
     }
 
     private Animation gettoolanimation(Item item) {
-            if (item instanceof Hoe) {
-                return new Animation(
-                        AnimationDuration.SLOW, new Sprite[] {art.getSprite("hoe")});
-            } else if (item instanceof Bucket) {
-                return new Animation(
-                        AnimationDuration.SLOW, new Sprite[] {art.getSprite("bucket")});
-            } else if (item instanceof Jackhammer) {
-                return new Animation(
-                        AnimationDuration.SLOW, new Sprite[] {art.getSprite("jackhammer")});
-            } else {
-                return null;
-            }
+        if (item instanceof Hoe) {
+            return new Animation(
+                    AnimationDuration.SLOW, new Sprite[]{art.getSprite("hoe")});
+        } else if (item instanceof Bucket) {
+            return new Animation(
+                    AnimationDuration.SLOW, new Sprite[]{art.getSprite("bucket")});
+        } else if (item instanceof Jackhammer) {
+            return new Animation(
+                    AnimationDuration.SLOW, new Sprite[]{art.getSprite("jackhammer")});
+        } else {
+            return null;
         }
+    }
 }

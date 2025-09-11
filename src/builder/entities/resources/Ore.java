@@ -18,7 +18,7 @@ public class Ore extends Entity implements Usable {
 
     public Ore(int x, int y) {
         super(x, y);
-        this.value=this.original;
+        this.value = this.original;
         setSprite(sprite.getSprite("default"));
     }
 
@@ -53,11 +53,6 @@ public class Ore extends Entity implements Usable {
 
         this.value -= harvested;
         game.getInventory().addCoins(harvested);
-//        int currentCoins = game.getInventory().getCoins();
-//        int coinsToAdd = Math.min(harvested, 10 - currentCoins);
-//        if (coinsToAdd > 0) {
-//            game.getInventory().addCoins(coinsToAdd);
-//        }
         if (this.value <= 0) {
             this.markForRemoval();
         }
