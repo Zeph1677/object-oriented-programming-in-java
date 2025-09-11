@@ -10,7 +10,9 @@ public class OreVein extends Tile {
 //        this.placeOn(new Ore(x, y));
     }
 
-    public boolean isWalkable() {
-        return true;
-    }
+    //TODO: Stage 3
+//    @Override
+//    public Ore getOre(){
+//        return new Ore(x, y);
+//    }
 }

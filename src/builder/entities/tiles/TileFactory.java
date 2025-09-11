@@ -1,7 +1,5 @@
 package builder.entities.tiles;
 
-import com.sun.jdi.Field;
-
 public class TileFactory extends Object{
     public static Tile fromSymbol(int x, int y, char symbol){
         switch (symbol){

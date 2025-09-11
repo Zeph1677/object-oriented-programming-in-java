@@ -15,7 +15,7 @@ public class WorldBuilder extends Object{
     public static List<Tile> fromString(Dimensions dimensions, String text) throws WorldLoadException{
         List<Tile> tiles = new ArrayList<>();
         int size = dimensions.windowSize() / dimensions.tileSize();
-        String[] lines = text.split("\n");
+        String[] lines = text.split(System.lineSeparator());
         for (int i = 0; i < lines.length; i++){
             String lineCheck = lines[i];
             if (lineCheck.length() != size){
