@@ -1,6 +1,9 @@
 package builder.player;
 
+import builder.inventory.items.Bucket;
+import builder.inventory.items.Hoe;
 import builder.inventory.items.Item;
+import builder.inventory.items.Jackhammer;
 import builder.ui.SpriteGallery;
 
 import engine.EngineState;
@@ -88,11 +91,24 @@ public class ChickenFarmer extends Entity implements Player {
         if (item == null) {
             return;
         }
-        Optional<Animation> animation = item.useAnimation();
-        if (animation.isPresent()) {
-            Animation use_animation = animation.get();
-            setSprite(use_animation);
-            use_animation.tick(null);
+        Animation toolget = gettoolanimation(item);
+        if(toolget == null) {
+            setSprite(art.getSprite("default"));
         }
     }
+
+    private Animation gettoolanimation(Item item) {
+            if (item instanceof Hoe) {
+                return new Animation(
+                        AnimationDuration.SLOW, new Sprite[] {art.getSprite("hoe")});
+            } else if (item instanceof Bucket) {
+                return new Animation(
+                        AnimationDuration.SLOW, new Sprite[] {art.getSprite("bucket")});
+            } else if (item instanceof Jackhammer) {
+                return new Animation(
+                        AnimationDuration.SLOW, new Sprite[] {art.getSprite("jackhammer")});
+            } else {
+                return null;
+            }
+        }
 }

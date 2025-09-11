@@ -14,16 +14,13 @@ import engine.renderer.Renderable;
 import engine.art.sprites.Sprite;
 import engine.art.sprites.SpriteGroup;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
+import java.util.*;
 
 public abstract class Tile extends Entity
         implements RenderableGroup, HasPosition, HasTick, Renderable {
 
     private SpriteGroup art;
-    private final List<Entity> stackedEntities = new ArrayList<>();
+    private final List<Entity> stackedEntities;
 
     /**
      * Constructor for Tile.
@@ -33,7 +30,9 @@ public abstract class Tile extends Entity
      */
     public Tile(int x, int y, SpriteGroup art) {
         super(x, y);
-        this.art = art;
+        Objects.requireNonNull(art, "Art cannot be null");
+        this.stackedEntities = new ArrayList<>();
+        setArt(art);
     }
 
     /** Place an entity on top of this tile. */
@@ -77,7 +76,7 @@ public abstract class Tile extends Entity
     /** Get entities stacked on this tile. */
     public List<Entity> getStackedEntities() {
         // Return an unmodifiable list to prevent external modifications
-        return Collections.unmodifiableList(stackedEntities);
+        return new ArrayList<>(stackedEntities);
     }
 
     /** Progress tile state and its stacked entities. */
@@ -98,6 +97,7 @@ public abstract class Tile extends Entity
 
     /** Update sprite art and reset to default. */
     public void setArt(SpriteGroup art) {
+        Objects.requireNonNull(art, "Art cannot be null");
         this.art = art;
         updateSprite("default");
     }
@@ -106,9 +106,6 @@ public abstract class Tile extends Entity
         // Default implementation does nothing.
         // Subclasses can override this method to provide specific use behavior.
         for (Entity entity : stackedEntities) {
-            if (entity instanceof Interactable) {
-                ((Interactable) entity).interact(state, game);
-            }
             if (entity instanceof builder.entities.Usable) {
                 ((builder.entities.Usable) entity).use(state, game);
             }

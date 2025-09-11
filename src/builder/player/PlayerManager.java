@@ -45,9 +45,10 @@ public class PlayerManager {
     public void tick(EngineState state, GameState game) {
         player.tick(state);
         KeyState style = state.getKeys();
-        Direction direction = null;
         Dimensions dimensions = state.getDimensions();
         World world = game.getWorld();
+
+        Direction direction = null;
         int nextX = player.getX();
         int nextY = player.getY();
 

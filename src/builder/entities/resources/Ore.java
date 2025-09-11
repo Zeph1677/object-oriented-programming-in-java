@@ -2,7 +2,6 @@ package builder.entities.resources;
 
 import builder.GameState;
 import builder.entities.Usable;
-import builder.inventory.Inventory;
 import builder.inventory.items.Item;
 import builder.inventory.items.Jackhammer;
 import builder.player.Player;
@@ -14,11 +13,12 @@ import engine.game.Entity;
 public class Ore extends Entity implements Usable {
     private SpriteGroup sprite = SpriteGallery.rock;
     private int original = 10;
-    private int value = this.original;
+    private int value;
     private double percentage;
 
     public Ore(int x, int y) {
         super(x, y);
+        this.value=this.original;
         setSprite(sprite.getSprite("default"));
     }
 
@@ -50,13 +50,14 @@ public class Ore extends Entity implements Usable {
 
         int damage = player.getDamage();
         int harvested = Math.min(damage, this.value);
-        this.value -= harvested;
 
-        int currentCoins = game.getInventory().getCoins();
-        int coinsToAdd = Math.min(harvested, 10 - currentCoins);
-        if (coinsToAdd > 0) {
-            game.getInventory().addCoins(coinsToAdd);
-        }
+        this.value -= harvested;
+        game.getInventory().addCoins(harvested);
+//        int currentCoins = game.getInventory().getCoins();
+//        int coinsToAdd = Math.min(harvested, 10 - currentCoins);
+//        if (coinsToAdd > 0) {
+//            game.getInventory().addCoins(coinsToAdd);
+//        }
         if (this.value <= 0) {
             this.markForRemoval();
         }

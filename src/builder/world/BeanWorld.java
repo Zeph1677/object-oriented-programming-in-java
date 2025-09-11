@@ -5,6 +5,7 @@ import builder.Tickable;
 import builder.entities.tiles.Tile;
 import builder.ui.RenderableGroup;
 import engine.EngineState;
+import engine.game.Entity;
 import engine.renderer.Dimensions;
 import engine.renderer.Renderable;
 
@@ -30,7 +31,7 @@ public class BeanWorld implements RenderableGroup, Tickable, World {
     @Override
     public List<Tile> allTiles() {
         // Return an unmodifiable copy to ensure external code cannot modify the world.
-        return Collections.unmodifiableList(tiles);
+        return new ArrayList<>(tiles);
     }
 
     @Override
@@ -55,9 +56,8 @@ public class BeanWorld implements RenderableGroup, Tickable, World {
         int tileY = dimensions.pixelToTile(y);
 
         for (Tile tile : tiles) {
-            int tX = dimensions.pixelToTile(tile.getX());
-            int tY = dimensions.pixelToTile(tile.getY());
-            if (tX == tileX && tY == tileY) {
+            if (dimensions.pixelToTile(tile.getX()) == tileX
+                    && dimensions.pixelToTile(tile.getY()) == tileY) {
                 result.add(tile);
             }
         }
@@ -66,6 +66,10 @@ public class BeanWorld implements RenderableGroup, Tickable, World {
 
     @Override
     public void tick(EngineState state, GameState game) {
+        List<Tile> allTiles = new ArrayList<>(tiles);
+
+        tiles.removeIf(Entity::isMarkedForRemoval);
+
         for (Tile tile : tiles) {
             tile.tick(state);
         }
@@ -76,8 +80,7 @@ public class BeanWorld implements RenderableGroup, Tickable, World {
         List<Renderable> renderables = new ArrayList<>();
 
         for (Tile tile : tiles) {
-            renderables.add(tile);
-            renderables.addAll(tile.getStackedEntities());
+            renderables.addAll(tile.render());
         }
         return renderables;
     }

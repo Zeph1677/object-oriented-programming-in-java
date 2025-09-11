@@ -1,7 +1,6 @@
 package builder.entities.tiles;
 
 import builder.GameState;
-//import builder.entities.resources.Cabbage;
 import builder.entities.resources.Cabbage;
 import builder.inventory.Inventory;
 import builder.inventory.items.Bucket;
@@ -10,10 +9,9 @@ import builder.inventory.items.Item;
 import builder.ui.SpriteGallery;
 import engine.EngineState;
 import engine.art.sprites.SpriteGroup;
-import engine.game.Entity;
 
 public class Dirt extends Tile {
-    private boolean till = false;
+    private boolean till;
     private SpriteGroup sprite = SpriteGallery.field;
 
     public Dirt(int x, int y) {
@@ -28,8 +26,8 @@ public class Dirt extends Tile {
 
     public void till() {
         this.till = true;
-        this.sprite = SpriteGallery.tilled;
         setArt(SpriteGallery.tilled);
+        updateSprite("default");
     }
 
     public void use(EngineState state, GameState game) {
