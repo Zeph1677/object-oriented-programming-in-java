@@ -14,7 +14,10 @@ import java.util.Collections;
 import java.util.List;
 
 
-
+/**
+ * Implementation of the World interface representing a collection of tiles.
+ * Supports placing, ticking, and rendering tiles.
+ */
 public class BeanWorld implements RenderableGroup, Tickable, World {
 
     private final List<Tile> tiles;
