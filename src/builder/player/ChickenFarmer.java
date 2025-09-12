@@ -42,7 +42,7 @@ public class ChickenFarmer extends Entity implements Player {
                             art.getSprite("left"), art.getSprite("left1"), art.getSprite("left2")
                     });
     /**
-     * Animation for walking right.
+     * Animation for walking right
      */
     private final Animation rightWalking =
             new Animation(
