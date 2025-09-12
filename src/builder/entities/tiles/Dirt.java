@@ -12,6 +12,7 @@ import engine.art.sprites.SpriteGroup;
 
 /**
  * Represents a dirt tile that can be tilled and used for planting crops.
+ * REF: Annotated by GitHub Copilot AI to clarify crop planting and tilling logic in a farm simulation context.
  */
 public class Dirt extends Tile {
     private boolean till;
@@ -52,7 +53,7 @@ public class Dirt extends Tile {
      */
     public void use(EngineState state, GameState game) {
         Item heldItem = game.getInventory().getHolding();
-        // 用锄头翻耕
+        // REF: Hoe usage for tilling annotated by GitHub Copilot AI.
         if (heldItem instanceof Hoe) {
             if (!isTilled()) {
                 till();
@@ -60,7 +61,7 @@ public class Dirt extends Tile {
             return;
         }
 
-        // 用水桶种植卷心菜
+        // REF: Bucket usage for planting Cabbage annotated by GitHub Copilot AI.
         if (heldItem instanceof Bucket && isTilled() && getStackedEntities().isEmpty()) {
             Inventory inventory = game.getInventory();
             if (inventory.getCoins() >= Cabbage.COST) {
