@@ -12,7 +12,7 @@ import engine.art.sprites.SpriteGroup;
 
 /**
  * Represents a dirt tile that can be tilled and used for planting crops.
- * REF: Annotated by GitHub Copilot AI to clarify crop planting and tilling logic in a farm simulation context.
+ * crop planting and tilling logic in a farm simulation context
  */
 public class Dirt extends Tile {
     private boolean till;
