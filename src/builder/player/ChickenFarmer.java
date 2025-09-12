@@ -34,7 +34,6 @@ public class ChickenFarmer extends Entity implements Player {
 
     /**
      * Animation for walking left.
-     * REF: Animation setup and sprite sequence annotated by GitHub Copilot AI to clarify movement visuals.
      */
     private final Animation leftWalking =
             new Animation(
@@ -44,7 +43,6 @@ public class ChickenFarmer extends Entity implements Player {
                     });
     /**
      * Animation for walking right.
-     * REF: Animation setup and sprite sequence annotated by GitHub Copilot AI to clarify movement visuals.
      */
     private final Animation rightWalking =
             new Animation(
@@ -54,7 +52,6 @@ public class ChickenFarmer extends Entity implements Player {
                     });
     /**
      * Animation for walking down.
-     * REF: Animation setup and sprite sequence annotated by GitHub Copilot AI to clarify movement visuals.
      */
     private final Animation downWalking =
             new Animation(
@@ -108,7 +105,6 @@ public class ChickenFarmer extends Entity implements Player {
 
     /**
      * Gets the damage value dealt by the ChickenFarmer.
-     * REF: Method documentation annotated by GitHub Copilot AI to clarify player strength retrieval.
      * @return the damage value
      */
     public int getDamage() {
