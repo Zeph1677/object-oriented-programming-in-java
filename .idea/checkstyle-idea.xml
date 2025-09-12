@@ -5,12 +5,14 @@
     <scanScope>JavaOnly</scanScope>
     <copyLibs>true</copyLibs>
     <option name="thirdPartyClasspath" />
-    <option name="activeLocationIds" />
+    <option name="activeLocationIds">
+      <option value="7fc89a63-d58d-4d65-a899-bd0321631a56" />
+    </option>
     <option name="locations">
       <list>
         <ConfigurationLocation id="bundled-sun-checks" type="BUNDLED" scope="All" description="Sun Checks">(bundled)</ConfigurationLocation>
         <ConfigurationLocation id="bundled-google-checks" type="BUNDLED" scope="All" description="Google Checks">(bundled)</ConfigurationLocation>
-        <ConfigurationLocation id="5f7436e8-5b09-4b9c-8ea3-95b87500a051" type="LOCAL_FILE" scope="All" description="CSSE2002">$PROJECT_DIR$/../../../OneDrive - The University of Queensland/Desktop/Study/CSSE2002_Java/styleCheck/checkstyle.xml</ConfigurationLocation>
+        <ConfigurationLocation id="7fc89a63-d58d-4d65-a899-bd0321631a56" type="HTTP_URL" scope="All" description="csse2002">https://csse2002.uqcloud.net/checkstyle.xml</ConfigurationLocation>
       </list>
     </option>
   </component>
