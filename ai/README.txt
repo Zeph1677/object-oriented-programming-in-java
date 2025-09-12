@@ -26,6 +26,7 @@ This AI was used to assist with Java project code standardization, especially in
 — This report was generated automatically by AI
 
 
+# AI Usage Report for This Conversation
 Checkstyle found 5 item(s) in 1 file(s)
 Cabbage.java : 5 item(s)
 Missing a Javadoc comment. (12:1) [MissingJavadocType] <CSSE2002>
@@ -61,7 +62,110 @@ Missing a Javadoc comment. (23:5) [MissingJavadocMethod] <CSSE2002>
 Missing a Javadoc comment. (27:5) [MissingJavadocMethod] <CSSE2002>
 Missing a Javadoc comment. (33:5) [MissingJavadocMethod] <CSSE2002>
 
+Dirt.java
+Add Javadoc comments for the class and all methods/constructors as required by Checkstyle.
 
+Dirt.java+20-0
+Checkstyle found 3 item(s) in 1 file(s)
+Grass.java : 3 item(s)
+Missing a Javadoc comment. (10:1) [MissingJavadocType] <CSSE2002>
+Missing a Javadoc comment. (11:5) [MissingJavadocMethod] <CSSE2002>
+Missing a Javadoc comment. (16:5) [MissingJavadocMethod] <CSSE2002>
+
+Grass.java
+Add Javadoc comments for the class, constructor, and use method.
+
+Grass.java+13-0
+Checkstyle found 3 item(s) in 1 file(s)
+OreVein.java : 3 item(s)
+Missing a Javadoc comment. (7:1) [MissingJavadocType] <CSSE2002>
+Missing a Javadoc comment. (10:5) [MissingJavadocMethod] <CSSE2002>
+Missing a Javadoc comment. (16:5) [MissingJavadocMethod] <CSSE2002>
+
+OreVein.java
+Add Javadoc comments for the class, constructor, and getOre method.
+
+OreVein.java+12-0
+Checkstyle found 3 item(s) in 1 file(s)
+Tile.java : 3 item(s)
+Missing a Javadoc comment. (19:1) [MissingJavadocType] <CSSE2002>
+Missing a Javadoc comment. (46:5) [MissingJavadocMethod] <CSSE2002>
+Missing a Javadoc comment. (105:5) [MissingJavadocMethod] <CSSE2002>
+
+Tile.java
+Add Javadoc comments for the class, interact, and use methods.
+
+Tile.java+18-0
+Checkstyle found 2 item(s) in 1 file(s)
+TileFactory.java : 2 item(s)
+Missing a Javadoc comment. (3:1) [MissingJavadocType] <CSSE2002>
+Missing a Javadoc comment. (4:5) [MissingJavadocMethod] <CSSE2002>
+
+TileFactory.java+11-0
+Checkstyle found 2 item(s) in 1 file(s)
+Water.java : 2 item(s)
+Missing a Javadoc comment. (5:1) [MissingJavadocType] <CSSE2002>
+Missing a Javadoc comment. (6:5) [MissingJavadocMethod] <CSSE2002>
+
+Water.java+8-0
+Checkstyle found 2 item(s) in 1 file(s)
+Interactable.java : 2 item(s)
+Missing a Javadoc comment. (6:1) [MissingJavadocType] <CSSE2002>
+Missing a Javadoc comment. (7:5) [MissingJavadocMethod] <CSSE2002>
+
+Interactable.java+8-0
+Checkstyle found 2 item(s) in 1 file(s)
+Usable.java : 2 item(s)
+Missing a Javadoc comment. (6:1) [MissingJavadocType] <CSSE2002>
+Missing a Javadoc comment. (7:5) [MissingJavadocMethod] <CSSE2002>
+
+Usable.java+8-0
+Checkstyle found 3 item(s) in 1 file(s)
+ChickenFarmer.java : 3 item(s)
+Missing a Javadoc comment. (60:5) [MissingJavadocMethod] <CSSE2002>
+Missing a Javadoc comment. (86:5) [MissingJavadocMethod] <CSSE2002>
+Missing a Javadoc comment. (90:5) [MissingJavadocMethod] <CSSE2002>
+
+ChickenFarmer.java+13-0
+Checkstyle found 4 item(s) in 1 file(s)
+Player.java : 4 item(s)
+Missing a Javadoc comment. (3:1) [MissingJavadocType] <CSSE2002>
+Missing a Javadoc comment. (4:5) [MissingJavadocMethod] <CSSE2002>
+Missing a Javadoc comment. (6:5) [MissingJavadocMethod] <CSSE2002>
+Missing a Javadoc comment. (8:5) [MissingJavadocMethod] <CSSE2002>
+
+Player.java+15-0
+Checkstyle found 5 item(s) in 1 file(s)
+PlayerManager.java : 5 item(s)
+Missing a Javadoc comment. (17:1) [MissingJavadocType] <CSSE2002>
+Missing a Javadoc comment. (37:5) [MissingJavadocMethod] <CSSE2002>
+Missing a Javadoc comment. (41:5) [MissingJavadocMethod] <CSSE2002>
+Missing a Javadoc comment. (45:5) [MissingJavadocMethod] <CSSE2002>
+Missing a Javadoc comment. (83:5) [MissingJavadocMethod] <CSSE2002>
+
+PlayerManager.java+28-0
+Checkstyle found 1 item(s) in 1 file(s)
+BeanWorld.java : 1 item(s)
+Missing a Javadoc comment. (18:1) [MissingJavadocType] <CSSE2002>
+
+BeanWorld.java+4-15
+Checkstyle found 4 item(s) in 1 file(s)
+World.java : 4 item(s)
+Missing a Javadoc comment. (8:1) [MissingJavadocType] <CSSE2002>
+Missing a Javadoc comment. (9:5) [MissingJavadocMethod] <CSSE2002>
+Missing a Javadoc comment. (11:5) [MissingJavadocMethod] <CSSE2002>
+Missing a Javadoc comment. (13:5) [MissingJavadocMethod] <CSSE2002>
+
+World.java+18-0
+Checkstyle found 5 item(s) in 1 file(s)
+WorldBuilder.java : 5 item(s)
+Missing a Javadoc comment. (13:1) [MissingJavadocType] <CSSE2002>
+Missing a Javadoc comment. (15:5) [MissingJavadocMethod] <CSSE2002>
+Missing a Javadoc comment. (52:5) [MissingJavadocMethod] <CSSE2002>
+Missing a Javadoc comment. (59:5) [MissingJavadocMethod] <CSSE2002>
+Missing a Javadoc comment. (63:5) [MissingJavadocMethod] <CSSE2002>
+
+WorldBuilder.java+27-0
 Checkstyle found 2 item(s) in 1 file(s)
 GameState.java : 2 item(s)
 Missing a Javadoc comment. (25:5) [MissingJavadocMethod] <CSSE2002>
