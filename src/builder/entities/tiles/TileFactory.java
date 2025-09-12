@@ -15,7 +15,7 @@ public class TileFactory extends Object {
      * @throws IllegalArgumentException if the symbol is unknown
      */
     public static Tile fromSymbol(int x, int y, char symbol) {
-        // REF: Switch-case mapping and tile instantiation logic were clarified by GitHub Copilot AI for better readability and error handling.
+        // REF: Switch-case mapping and tile instantiation logic
         switch (symbol) {
             case 'd', 'D':
                 return new Dirt(x, y);

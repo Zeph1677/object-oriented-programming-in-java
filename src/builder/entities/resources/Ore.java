@@ -55,7 +55,7 @@ public class Ore extends Entity implements Usable {
      */
     @Override
     public void tick(EngineState state) {
-        this.percentage = this.value / (double)this.original * 100;
+        this.percentage = this.value / (double) this.original * 100;
         if (this.percentage > 90) {
             setSprite(sprite.getSprite("default"));
         } else if (this.percentage > 10) {
