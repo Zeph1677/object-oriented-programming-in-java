@@ -20,6 +20,9 @@ import java.util.List;
  */
 public class BeanWorld implements RenderableGroup, Tickable, World {
 
+    /**
+     * List of all tiles in the world.
+     */
     private final List<Tile> tiles;
 
     /**
@@ -31,17 +34,29 @@ public class BeanWorld implements RenderableGroup, Tickable, World {
         this.tiles = new ArrayList<>();
     }
 
+    /**
+     * Returns a copy of all tiles in the world.
+     *
+     * @return Unmodifiable list of all tiles.
+     */
     @Override
     public List<Tile> allTiles() {
         // Return an unmodifiable copy to ensure external code cannot modify the world.
         return new ArrayList<>(tiles);
     }
 
+    /**
+     * Places a tile in the world, replacing any tile at the same position.
+     *
+     * @param tile The tile to place.
+     * @throws IllegalArgumentException if tile is null.
+     */
     @Override
     public void place(Tile tile) {
         if (tile == null) {
             throw new IllegalArgumentException("Cannot place null tile.");
         }
+        // Remove any existing tile at the same position
         for (int i = 0; i < tiles.size(); i++) {
             Tile remove = tiles.get(i);
             if (remove.getX() == tile.getX() && remove.getY() == tile.getY()) {
@@ -52,6 +67,14 @@ public class BeanWorld implements RenderableGroup, Tickable, World {
         tiles.add(tile);
     }
 
+    /**
+     * Returns all tiles at the given pixel position.
+     *
+     * @param x X pixel coordinate.
+     * @param y Y pixel coordinate.
+     * @param dimensions Grid dimensions for conversion.
+     * @return List of tiles at the specified position.
+     */
     @Override
     public List<Tile> tilesAtPosition(int x, int y, Dimensions dimensions) {
         List<Tile> result = new ArrayList<>();
@@ -67,17 +90,29 @@ public class BeanWorld implements RenderableGroup, Tickable, World {
         return result;
     }
 
+    /**
+     * Ticks all tiles in the world, removing any marked for removal.
+     *
+     * @param state The current engine state.
+     * @param game The current game state.
+     */
     @Override
     public void tick(EngineState state, GameState game) {
         List<Tile> allTiles = new ArrayList<>(tiles);
 
         tiles.removeIf(Entity::isMarkedForRemoval);
 
+        // Tick each remaining tile
         for (Tile tile : tiles) {
             tile.tick(state);
         }
     }
 
+    /**
+     * Renders all tiles in the world.
+     *
+     * @return List of renderable objects for all tiles.
+     */
     @Override
     public List<Renderable> render() {
         List<Renderable> renderables = new ArrayList<>();

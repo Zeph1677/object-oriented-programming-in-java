@@ -317,3 +317,4 @@ Class = 实体，实现具体行为。
 文件结构和 package 一定要严格对齐，否则 IntelliJ 能跑但 Gradescope 会 ❌ 编译失败。
 ✨ 小贴士 3：
 推荐先做 Stage 1 Player，因为它能马上在屏幕看到效果，反馈快，有助于理解。
+
