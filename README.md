@@ -99,7 +99,7 @@ JUnit 4 tests are provided for:
 
 See [ai/README.txt](ai/README.txt) for the required declaration and documentation of any generative AI usage, as per the assignment instructions. If no AI was used, this must be stated explicitly.
 
-## License
+## License[imp]
 
 This is a personal coursework project for self-study only. Do not distribute, submit, or use for commercial purposes. This repository is not an official assignment submission.
 
