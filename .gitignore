@@ -8,3 +8,8 @@ template/
 *.class
 .DS_Store
 __MACOSX/
+
+.vscode/
+test-lib/
+
+ass2.*
