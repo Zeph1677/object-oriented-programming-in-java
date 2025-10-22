@@ -69,23 +69,22 @@ public class GuardBee extends Npc implements Expirable {
     @Override
     public void tick(EngineState state, GameState game) {
         super.tick(state);
-        this.move();
-
-        if (this.trackedTarget == null) {
-            double deltaX = this.spawnX - this.getX();
-            double deltaY = this.spawnY - this.getY();
-            this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
-            return;
-        }
-        for (Enemy enemy : game.getEnemies().Birds) {
-            if (this.distanceFrom(enemy)
+        
+        if (this.trackedTarget != null) {
+            double deltaX = this.trackedTarget.getX() - this.getX();
+            double deltaY = this.trackedTarget.getY() - this.getY();
+                
+            double distance = Math.hypot(deltaX, deltaY);
+            boolean locked = false;
+            for (Enemy enemy : game.getEnemies().Birds) {
+                if (this.distanceFrom(enemy)
                     < 300) { // if a magpie is close enough to a bee it will lock onto it // TODO
-                double deltaX = this.trackedTarget.getX() - this.getX();
-                double deltaY = this.trackedTarget.getY() - this.getY();
-                this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
-                break;
+                    this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+                    locked = true;
+                    break;
             }
         }
+
         for (Enemy enemy : game.getEnemies().getALl()) {
             if (this.distanceFrom(enemy) < state.getDimensions().tileSize()) {
                 enemy.markForRemoval();
@@ -93,6 +92,23 @@ public class GuardBee extends Npc implements Expirable {
             }
         }
 
+        if (!locked && distance < GuardBee.SPEED) {
+                this.markForRemoval();
+            } else {
+                this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+            }
+        } else {
+            double deltaX = this.spawnX - this.getX();
+            double deltaY = this.spawnY - this.getY();
+            double distance = Math.hypot(deltaX, deltaY);
+            if (distance < GuardBee.SPEED) {
+                this.markForRemoval();
+            } else {
+                this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+            }
+        }
+
+        this.move();
         this.updateArtBasedOnDirection();
         lifespan.tick();
         if (lifespan.isFinished()) {
