@@ -51,7 +51,8 @@ public class PigeonSpawner implements Spawner {
                                     return false;
                                 });
 
-        if (tiles.size() > 0) {
+        // 只在timer结束时生成一只鸽子，目标为最近的卷心菜
+        if (tiles.size() > 0 && this.getTimer().isFinished()) {
             int distance = this.distanceFrom(tiles.getFirst());
             Tile closest = tiles.getFirst();
             for (Tile tile : tiles) {
@@ -59,12 +60,9 @@ public class PigeonSpawner implements Spawner {
                     closest = tile;
                 }
             }
-
-            if (this.getTimer().isFinished()) {
-                game.getEnemies().spawnX = this.getX();
-                game.getEnemies().spawnY = this.getY();
-                game.getEnemies().Birds.add(game.getEnemies().mkP(closest));
-            }
+            game.getEnemies().spawnX = this.getX();
+            game.getEnemies().spawnY = this.getY();
+            game.getEnemies().Birds.add(game.getEnemies().mkP(closest));
         }
     }
 
