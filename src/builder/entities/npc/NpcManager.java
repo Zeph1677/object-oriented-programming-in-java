@@ -9,32 +9,39 @@ import engine.EngineState;
 import engine.renderer.Renderable;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
  * Manages lifecycle, ticking, and rendering of NPCs.
  */
 public class NpcManager implements Interactable, Tickable, RenderableGroup {
-    public final ArrayList<Npc> npcs = new ArrayList<>();
+    private final List<Npc> npcs = new ArrayList<>();
 
     public NpcManager() {}
 
     /**
-     * Remove NPCs marked for removal. Iterates from the end to avoid index shifting.
+     * Remove NPCs marked for removal. Uses iterator to avoid index shifting.
      */
     public void cleanup() {
-        for (int i = this.npcs.size() - 1; i >= 0; i -= 1) {
-            if (this.npcs.get(i).isMarkedForRemoval()) {
-                this.npcs.remove(i);
-            }
+        npcs.removeIf(Npc::isMarkedForRemoval);
+    }
+
+    /**
+     * Adds an NPC to the manager if not already present.
+     * @param npc npc to add to the manager for it to well manage/track.
+     */
+    public void addNpc(Npc npc) {
+        if (!npcs.contains(npc)) {
+            npcs.add(npc);
         }
     }
 
     /**
-     * @param npc npc to add to the manager for it to well manage/track.
+     * Returns an unmodifiable view of managed NPCs.
      */
-    public void addNpc(Npc npc) {
-        this.npcs.add(npc);
+    public List<Npc> getNpcs() {
+        return Collections.unmodifiableList(npcs);
     }
 
     @Override
@@ -47,28 +54,26 @@ public class NpcManager implements Interactable, Tickable, RenderableGroup {
 
     @Override
     public void interact(EngineState state, GameState game) {
-        for (Interactable interactable : this.getInteractables()) {
+        for (Interactable interactable : getInteractables()) {
             interactable.interact(state, game);
         }
     }
 
     /**
-     * Returns an ArrayList<Interactable> of interactable
-     *
-     * @return an ArrayList<Interactable> of interactable
+     * Returns an unmodifiable list of interactable NPCs.
      */
-    private ArrayList<Interactable> getInteractables() {
-        final ArrayList<Interactable> interactables = new ArrayList<>();
+    public List<Interactable> getInteractables() {
+        List<Interactable> interactables = new ArrayList<>();
         for (Npc npc : npcs) {
             if (npc instanceof Interactable) {
                 interactables.add(npc);
             }
         }
-        return interactables;
+        return Collections.unmodifiableList(interactables);
     }
 
     @Override
     public List<Renderable> render() {
-        return new ArrayList<>(this.npcs);
+        return Collections.unmodifiableList(new ArrayList<>(npcs));
     }
 }

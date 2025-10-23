@@ -57,7 +57,7 @@ public class BeeHiveSpawner implements Spawner {
         if (canAfford && spawnKeyPressed && onGrass) {
             game.getInventory().addFood(-FOOD_COST);
             game.getInventory().addCoins(-COIN_COST);
-            game.getNpcs().npcs.add(new BeeHive(playerX, playerY));
+            game.getNpcs().addNpc(new BeeHive(playerX, playerY));
         }
     }
 
