@@ -35,8 +35,11 @@ public class Npc extends Entity implements Interactable, Tickable, Directable {
 
     /**
      * Set movement speed in pixels per tick.
+     * @param speed movement speed (must be non-negative)
+     * @throws IllegalArgumentException if speed is negative
      */
-    public void setSpeed(int speed) {
+    public void setSpeed(double speed) {
+        if (speed < 0) throw new IllegalArgumentException("Speed must be non-negative");
         this.speed = speed;
     }
 
@@ -48,13 +51,17 @@ public class Npc extends Entity implements Interactable, Tickable, Directable {
     }
 
     /**
-     * Set current direction in degrees (0-359). Values are not clamped here to preserve behavior.
+     * Set current direction in degrees (0-359). Values outside this range are clamped.
+     * @param direction direction in degrees
      */
     public void setDirection(int direction) {
-        this.direction = direction;
+        this.direction = ((direction % 360) + 360) % 360;
     }
 
-    /** Adjust the X and Y of {@link Npc} based on direction and speed. */
+    /**
+     * Adjust the X and Y of {@link Npc} based on direction and speed.
+     * Protected for subclass extension.
+     */
     public void move() {
         final int deltaX = (int) Math.round(Math.cos(Math.toRadians(this.direction)) * this.speed);
         final int deltaY = (int) Math.round(Math.sin(Math.toRadians(this.direction)) * this.speed);
@@ -76,25 +83,20 @@ public class Npc extends Entity implements Interactable, Tickable, Directable {
     public void interact(EngineState state, GameState game) {}
 
     /**
-     * Return how far away this npc is from the given position
-     *
-     * @param position the position we are measuring to from this npcs position!
-     * @return integer representation for how far apart they are
+     * Return how far away this npc is from the given position.
+     * Protected for subclass/package use.
      */
-    public int distanceFrom(HasPosition position) {
+    protected int distanceFrom(HasPosition position) {
         int deltaX = position.getX() - this.getX();
         int deltaY = position.getY() - this.getY();
         return (int) Math.sqrt(deltaX * deltaX + deltaY * deltaY);
     }
 
     /**
-     * Return how far away this npc is from the given position
-     *
-     * @param xCoordinate - x coordinate
-     * @param yCoordinate - y coordinate
-     * @return integer representation for how far apart they are
+     * Return how far away this npc is from the given coordinates.
+     * Protected for subclass/package use.
      */
-    public int distanceFrom(int xCoordinate, int yCoordinate) {
+    protected int distanceFrom(int xCoordinate, int yCoordinate) {
         int deltaX = xCoordinate - this.getX();
         int deltaY = yCoordinate - this.getY();
         return (int) Math.sqrt(deltaX * deltaX + deltaY * deltaY);
