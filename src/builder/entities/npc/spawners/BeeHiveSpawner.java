@@ -24,18 +24,25 @@ public class BeeHiveSpawner implements Spawner {
         return this.timer;
     }
 
+    /** 判断指定坐标是否为草地Tile */
+    private boolean isGrassTile(int x, int y, GameState game, EngineState state) {
+        var tiles = game.getWorld().tilesAtPosition(x, y, state.getDimensions());
+        return tiles.stream().anyMatch(tile -> tile instanceof builder.entities.tiles.Grass);
+    }
+
     @Override
     public void tick(EngineState state, GameState game) {
         timer.tick();
         final boolean canAfford =
                 game.getInventory().getFood() >= 3 && game.getInventory().getCoins() >= 3;
-
-        if (canAfford && state.getKeys().isDown('h')) {
+        int playerX = game.getPlayer().getX();
+        int playerY = game.getPlayer().getY();
+        if (canAfford && state.getKeys().isDown('h') && isGrassTile(playerX, playerY, game, state)) {
             game.getInventory().addFood(-3);
             game.getInventory().addCoins(-3);
-            game.getNpcs().npcs.add(new BeeHive(game.getPlayer().getX(), game.getPlayer().getY()));
+            game.getNpcs().npcs.add(new BeeHive(playerX, playerY));
         }
-        // look at use code example to spawn based on user input and only on grass tiles
+        // 只有在草地上且资源充足时才生成蜂巢
     }
 
     @Override
