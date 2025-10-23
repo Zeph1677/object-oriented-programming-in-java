@@ -15,6 +15,8 @@ import org.junit.Test;
 import scenarios.mocks.MockEngineState;
 
 import static org.junit.Assert.*;
+import builder.ui.SpriteGallery;
+import engine.art.sprites.Sprite;
 
 /**
  * Comprehensive unit tests for the Eagle class.
@@ -194,6 +196,9 @@ public class EagleTest {
     public void testConstructorSetsSpriteCorrectly() {
         Eagle eagle = new Eagle(50, 50, mockPlayer);
         assertNotNull("Constructor should set sprite", eagle.getSprite());
+        // Ensure the exact sprite from the gallery is used (detect removal of setSprite)
+        Sprite expected = SpriteGallery.eagle.getSprite("default");
+        assertSame("Constructor should set the default eagle sprite from the gallery", expected, eagle.getSprite());
     }
 
     @Test
@@ -549,6 +554,100 @@ public class EagleTest {
         eagle.tick(mockEngine, mockGame);
         
         assertNotNull("Sprite should be set for down direction in return phase", eagle.getSprite());
+    }
+
+    // ==================== Reflection-based private method coverage ====================
+
+    @Test
+    public void testSetDirectionToWithHasPositionUsesCalculateDirection() throws Exception {
+        MockPlayer target = new MockPlayer(200, 100);
+        Eagle eagle = new Eagle(50, 50, mockPlayer);
+
+        java.lang.reflect.Method m = Eagle.class.getDeclaredMethod("setDirectionTo", engine.game.HasPosition.class);
+        m.setAccessible(true);
+        m.invoke(eagle, target);
+
+        int expected = (int) Math.toDegrees(Math.atan2(target.getY() - eagle.getY(), target.getX() - eagle.getX()));
+        assertEquals("setDirectionTo(HasPosition) should set direction towards target", expected, eagle.getDirection());
+    }
+
+    @Test
+    public void testSetDirectionToWithCoordinatesSetsDirection() throws Exception {
+        Eagle eagle = new Eagle(10, 10, mockPlayer);
+        java.lang.reflect.Method m = Eagle.class.getDeclaredMethod("setDirectionTo", double.class, double.class);
+        m.setAccessible(true);
+        m.invoke(eagle, 30.0, 50.0);
+
+        int expected = (int) Math.toDegrees(Math.atan2(50.0 - eagle.getY(), 30.0 - eagle.getX()));
+        assertEquals("setDirectionTo(x,y) should set direction towards coordinates", expected, eagle.getDirection());
+    }
+
+    @Test
+    public void testUpdateMovementAndSpriteCallsMoveAndUpdatesSprite() throws Exception {
+        Eagle eagle = new Eagle(50, 50, mockPlayer);
+        // ensure attacking so sprite uses player position logic
+        mockPlayer.setPosition(100, 100);
+
+        int beforeX = eagle.getX();
+        int beforeY = eagle.getY();
+
+        java.lang.reflect.Method m = Eagle.class.getDeclaredMethod("updateMovementAndSprite");
+        m.setAccessible(true);
+        m.invoke(eagle);
+
+        assertTrue("updateMovementAndSprite should move the eagle", eagle.getX() != beforeX || eagle.getY() != beforeY);
+        assertNotNull("updateMovementAndSprite should set a sprite", eagle.getSprite());
+    }
+
+    @Test
+    public void testUpdateSpriteDirectionBothPhases() throws Exception {
+        Eagle eagle = new Eagle(50, 50, mockPlayer);
+        // attacking phase
+        java.lang.reflect.Method m = Eagle.class.getDeclaredMethod("updateSpriteDirection");
+        m.setAccessible(true);
+        mockPlayer.setPosition(50, 100); // below eagle
+        m.invoke(eagle);
+        assertNotNull("Sprite should be set in attack phase (down)", eagle.getSprite());
+
+        // return phase: set attacking=false
+        java.lang.reflect.Field f = Eagle.class.getDeclaredField("attacking");
+        f.setAccessible(true);
+        f.setBoolean(eagle, false);
+        // ensure spawn is above current pos
+        eagle.setY(10);
+        m.invoke(eagle);
+        assertNotNull("Sprite should be set in return phase", eagle.getSprite());
+    }
+
+    @Test
+    public void testPerformAttackPhaseReflectionStealsAndTransitions() throws Exception {
+        MockInventory inv = new MockInventory(10);
+        MockGameState gs = new MockGameState(mockPlayer, inv);
+        mockPlayer.setPosition(50, 50);
+        Eagle eagle = new Eagle(50, 50, mockPlayer);
+
+        java.lang.reflect.Method m = Eagle.class.getDeclaredMethod("performAttackPhase", EngineState.class, GameState.class);
+        m.setAccessible(true);
+        m.invoke(eagle, mockEngine, gs);
+
+        assertTrue("performAttackPhase should steal food when touching player", eagle.getFoodHeld() > 0);
+        assertFalse("performAttackPhase should transition to return phase after stealing", eagle.isAttacking());
+    }
+
+    @Test
+    public void testPerformReturnPhaseReflectionRemovesAtSpawn() throws Exception {
+        Eagle eagle = new Eagle(50, 50, mockPlayer);
+        // force return phase
+        java.lang.reflect.Field f = Eagle.class.getDeclaredField("attacking");
+        f.setAccessible(true);
+        f.setBoolean(eagle, false);
+
+        java.lang.reflect.Method m = Eagle.class.getDeclaredMethod("performReturnPhase", EngineState.class);
+        m.setAccessible(true);
+        // eagle is at spawn initially
+        m.invoke(eagle, mockEngine);
+
+        assertTrue("performReturnPhase should mark for removal when at spawn", eagle.isMarkedForRemoval());
     }
 
     // ==================== Distance and Touching Tests ====================
