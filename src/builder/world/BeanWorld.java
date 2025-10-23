@@ -10,6 +10,7 @@ import engine.renderer.Dimensions;
 import engine.renderer.Renderable;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.function.Predicate;
 
@@ -45,42 +46,34 @@ public class BeanWorld implements RenderableGroup, Tickable, World {
      */
     @Override
     public List<Tile> tilesAtPosition(int x, int y, Dimensions dimensions) {
-        List<Tile> result = new ArrayList<>();
         int gridX = dimensions.pixelToTile(x);
         int gridY = dimensions.pixelToTile(y);
-        for (Tile tile : tiles) {
-            int tileX = dimensions.pixelToTile(tile.getX());
-            int tileY = dimensions.pixelToTile(tile.getY());
-            if (gridX == tileX && gridY == tileY) {
-                result.add(tile);
-            }
-        }
-        return result;
+        return tiles.stream()
+                .filter(tile -> dimensions.pixelToTile(tile.getX()) == gridX && dimensions.pixelToTile(tile.getY()) == gridY)
+                .toList();
     }
 
     @Override
     public List<Tile> allTiles() {
-        return new ArrayList<>(tiles);
+        return Collections.unmodifiableList(new ArrayList<>(tiles));
     }
 
     @Override
     public void place(Tile tile) {
+        if (tile == null) {
+            throw new IllegalArgumentException("Cannot place null tile");
+        }
+        if (tiles.contains(tile)) {
+            throw new IllegalArgumentException("Tile already exists in world");
+        }
         this.tiles.add(tile);
     }
 
     /**
-     * A flexible selector method to allow accessing tiles that meet specific conditions.
-     *
-     * @param filter predicate used to filter through the tiles to find those relevant.
+     * Flexible selector for tiles meeting specific conditions.
      */
     public List<Tile> tileSelector(Predicate<Tile> filter) {
-        List<Tile> result = new ArrayList<>();
-        for (Tile tile : tiles) {
-            if (filter.test(tile)) {
-                result.add(tile);
-            }
-        }
-        return result;
+        return tiles.stream().filter(filter).toList();
     }
 
     /**
