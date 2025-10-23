@@ -18,23 +18,29 @@ public class Magpie extends Enemy implements Expirable {
 
     private static final SpriteGroup art = SpriteGallery.magpie;
     private FixedTimer lifespan = new FixedTimer(10000);
-    public HasPosition trackedTarget;
-    public Boolean attacking;
-    public int coins = 0;
+    private HasPosition trackedTarget;
+    private Boolean attacking;
+    private int coins = 0;
 
     private RepeatingTimer directionalUpdateTimer = new RepeatingTimer(30);
 
     private final int spawnX;
     private final int spawnY;
 
-    public Magpie(int xCoordinate, int yCoordinate, HasPosition trackedTarget) {
-        super(xCoordinate, yCoordinate);
-        this.spawnX = xCoordinate;
-        this.spawnY = yCoordinate;
+    /**
+     * Constructs a Magpie at the specified coordinates, tracking a target.
+     *
+     * @param x the x coordinate
+     * @param y the y coordinate
+     * @param trackedTarget the target to track
+     */
+    public Magpie(int x, int y, HasPosition trackedTarget) {
+        super(x, y);
+        this.spawnX = x;
+        this.spawnY = y;
         this.trackedTarget = trackedTarget;
         this.setSprite(art.getSprite("down"));
         this.attacking = true;
-
         double deltaX = trackedTarget.getX() - this.getX();
         double deltaY = trackedTarget.getY() - this.getY();
         this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
@@ -103,11 +109,60 @@ public class Magpie extends Enemy implements Expirable {
     }
 
     /**
+     * Gets the tracked target.
+     * @return the tracked target
+     */
+    public HasPosition getTrackedTarget() {
+        return trackedTarget;
+    }
+
+    /**
+     * Sets the tracked target.
+     * @param trackedTarget the target to track
+     */
+    public void setTrackedTarget(HasPosition trackedTarget) {
+        this.trackedTarget = trackedTarget;
+    }
+
+    /**
+     * Returns whether the Magpie is attacking.
+     * @return true if attacking, false otherwise
+     */
+    public Boolean isAttacking() {
+        return attacking;
+    }
+
+    /**
+     * Sets the attacking state.
+     * @param attacking true if attacking, false otherwise
+     */
+    public void setAttacking(Boolean attacking) {
+        this.attacking = attacking;
+    }
+
+    /**
+     * Gets the number of coins stolen.
+     * @return the number of coins
+     */
+    public int getCoins() {
+        return coins;
+    }
+
+    /**
+     * Sets the number of coins stolen.
+     * @param coins the number of coins
+     */
+    public void setCoins(int coins) {
+        this.coins = coins;
+    }
+
+    /**
      * Handles collision with player and coin stealing.
      */
     private void handlePlayerCollision(EngineState engine, GameState game) {
         Player player = game.getPlayer();
-        boolean hasHitPlayer = this.distanceFrom(player.getX(), player.getY()) < engine.getDimensions().tileSize();
+        boolean hasHitPlayer = this.distanceFrom(player.getX(), player.getY())
+                < engine.getDimensions().tileSize();
         if (hasHitPlayer && game.getInventory().getCoins() > 0 && this.attacking) {
             game.getInventory().addCoins(-1);
             this.coins += 1;

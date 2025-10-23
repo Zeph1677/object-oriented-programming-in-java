@@ -141,4 +141,12 @@ public class Pigeon extends Enemy implements Expirable {
         }
         return closest;
     }
+
+    /**
+     * Sets the attacking state of the pigeon.
+     * @param attacking true if the pigeon should attack, false otherwise
+     */
+    public void setAttacking(boolean attacking) {
+        this.attacking = attacking;
+    }
 }

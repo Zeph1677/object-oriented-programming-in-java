@@ -67,10 +67,10 @@ public class Scarecrow extends Npc {
     private void scareBirds(ArrayList<Enemy> birds) {
         for (Enemy bird : birds) {
             if (bird instanceof Magpie) {
-                ((Magpie) bird).attacking = false;
+                ((Magpie) bird).setAttacking(false);
                 // trigger the scare animation
             } else if (bird instanceof Pigeon) {
-                ((Pigeon) bird).attacking = false;
+                ((Pigeon) bird).setAttacking(false);
                 // trigger the scare animation
             }
         }
