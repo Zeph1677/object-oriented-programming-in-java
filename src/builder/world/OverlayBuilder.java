@@ -18,8 +18,8 @@ public class OverlayBuilder {
      * @throws IOException
      */
     private static String load(String filepath) throws IOException {
-        if (!filepath.endsWith(".details")) {
-            throw new IllegalArgumentException("incorrect file name must have .details at end!");
+        if (filepath == null || !filepath.toLowerCase().endsWith(".details")) {
+            throw new IllegalArgumentException("File name must end with .details!");
         }
         return Files.readString(Path.of(filepath));
     }
@@ -34,17 +34,19 @@ public class OverlayBuilder {
      * @throws IOException if the section is not found
      */
     public static List<String> getSection(String label, String contents) throws IOException {
-        final String[] lines = contents.split("\n");
+        final String[] lines = contents.split("\\r?\\n|\\r");
         boolean collectingLines = false;
         final List<String> section = new ArrayList<>();
-        for (int i = 0; i < contents.length(); i++) {
-            if (collectingLines && lines[i].toLowerCase().trim().equals("end;")) {
+        for (int i = 0; i < lines.length; i++) {
+            String line = lines[i].trim();
+            String lowerLine = line.toLowerCase();
+            if (collectingLines && lowerLine.equals("end;")) {
                 return section;
             }
             if (collectingLines) {
-                section.add(lines[i].toLowerCase().trim());
+                section.add(line);
             }
-            if (lines[i].toLowerCase().trim().equals(":" + label.toLowerCase().trim() + ":")) {
+            if (lowerLine.equals(":" + label.toLowerCase().trim() + ":")) {
                 collectingLines = true;
             }
         }
@@ -57,46 +59,32 @@ public class OverlayBuilder {
      */
     public static SpawnerDetails extractSpawnDetailsFromLine(String line) {
         String[] chunks = line.split(" ");
-        assert chunks.length == 3; // should always be 3 chunks in a correctly shaped line.
+        if (chunks.length != 3) {
+            throw new IllegalArgumentException("Line must have 3 space-separated chunks: x:val y:val duration:val");
+        }
         String[] xChunk = chunks[0].split(":");
         String[] yChunk = chunks[1].split(":");
         String[] durationChunk = chunks[2].split(":");
+        if (xChunk.length != 2 || yChunk.length != 2 || durationChunk.length != 2) {
+            throw new IllegalArgumentException("Each chunk must be in the format key:value");
+        }
         final int x = Integer.parseInt(xChunk[1]);
         final int y = Integer.parseInt(yChunk[1]);
         final int duration = Integer.parseInt(durationChunk[1]);
         return new SpawnerDetails() {
             @Override
-            public int getX() {
-                return x;
-            }
-
+            public int getX() { return x; }
             @Override
-            public int getY() {
-                return y;
-            }
-
+            public int getY() { return y; }
             @Override
             public void setX(int x) {}
-
             @Override
             public void setY(int y) {}
-
             @Override
-            public int getDuration() {
-                return duration;
-            }
-
+            public int getDuration() { return duration; }
             @Override
             public String toString() {
-                return "OverlayBuilder["
-                        + "x:"
-                        + x
-                        + ","
-                        + "y:"
-                        + y
-                        + ",duration:"
-                        + duration
-                        + "]";
+                return "OverlayBuilder[" + "x:" + x + "," + "y:" + y + ",duration:" + duration + "]";
             }
         };
     }
@@ -184,7 +172,7 @@ public class OverlayBuilder {
         List<String> section = OverlayBuilder.getSection("chickenFarmer", detailsContent);
         assert section.size()
                 == 1; // right now we only expect there to ever be one chicken farmer entry
-        String entry = section.getFirst();
+        String entry = section.get(0);
         return OverlayBuilder.extractPlayerDetailsFromLine(entry);
     }
 
