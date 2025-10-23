@@ -25,10 +25,16 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
     private int spawnX;
     private int spawnY;
 
+    /**
+     * Constructs an EnemyManager to coordinate enemy spawners and active enemies.
+     *
+     * @param dimensions the dimensions of the game world
+     */
     public EnemyManager(Dimensions dimensions) {}
 
     /**
-     * Remove enemies marked for removal. Iterates from the end to avoid index shifting.
+     * Removes enemies marked for removal from the birds list.
+     * Iterates from the end to avoid index shifting.
      */
     public void cleanup() {
         for (int i = this.birds.size() - 1; i >= 0; i -= 1) {
@@ -39,7 +45,9 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
     }
 
     /**
-     * @param spawner
+     * Adds a spawner to the manager.
+     *
+     * @param spawner the spawner to add
      */
     public void add(Spawner spawner) {
         this.spawners.add(spawner);
@@ -157,6 +165,11 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
         return this.birds;
     }
 
+    /**
+     * Returns the number of active enemies managed by this EnemyManager.
+     *
+     */
+
     @Override
     public void tick(EngineState state, GameState game) {
         this.cleanup();
@@ -170,6 +183,7 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
     }
 
     /**
+     * Handles interactions for all active enemies managed by this EnemyManager.
      * @param state The state of the engine, including the mouse, keyboard information and
      *     dimension. Useful for processing keyboard presses or mouse movement.
      * @param game The state of the game, including the player and world. Can be used to query or
@@ -189,6 +203,11 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
         }
     }
 
+    /**
+     * Renders all active enemies managed by this EnemyManager.
+     *
+     * @return a list of renderable enemies
+     */
     @Override
     public List<Renderable> render() {
         return new ArrayList<>(this.birds);

@@ -12,12 +12,22 @@ import engine.art.sprites.SpriteGroup;
 
 import java.util.ArrayList;
 
+/**
+ * Represents a Scarecrow NPC that can scare away Magpie and Pigeon enemies within a certain radius.
+ * The Scarecrow sets the attacking flag of nearby birds to false, effectively neutralizing them.
+ */
 public class Scarecrow extends Npc {
 
     public static final int COIN_COST = 2;
     private static final SpriteGroup art = SpriteGallery.scarecrow;
     private static final int SCARE_RADIUS_TILES = 4;
 
+    /**
+     * Constructs a Scarecrow at the specified coordinates.
+     *
+     * @param x the x coordinate
+     * @param y the y coordinate
+     */
     public Scarecrow(int x, int y) {
         super(x, y);
         this.setSprite(art.getSprite("default"));

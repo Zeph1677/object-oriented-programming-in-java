@@ -10,8 +10,8 @@ import engine.game.HasPosition;
 import engine.timing.FixedTimer;
 
 /**
- * A highly trained Guard Bee... don't think about that too much. This is our projectile class,
- * basically a bullet.
+ * A highly trained Guard Bee projectile class that tracks and attacks enemies.
+ * Moves towards a target, updates its sprite based on direction, and expires after a set time or upon collision.
  */
 public class GuardBee extends Npc implements Expirable {
 
@@ -23,17 +23,19 @@ public class GuardBee extends Npc implements Expirable {
     private final HasPosition trackedTarget;
 
     /**
-     * @param xCoordinate horizontal spawning position
-     * @param yCoordinate vertical spawning position
-     * @param trackedTarget target with a position we want this to track
+     * Constructs a GuardBee at the specified coordinates, tracking a target.
+     *
+     * @param x horizontal spawning position
+     * @param y vertical spawning position
+     * @param trackedTarget target with a position to track
      */
-    public GuardBee(int xCoordinate, int yCoordinate, HasPosition trackedTarget) {
-        super(xCoordinate, yCoordinate);
+    public GuardBee(int x, int y, HasPosition trackedTarget) {
+        super(x, y);
         this.setSprite(art.getSprite("default"));
         this.trackedTarget = trackedTarget;
 
-        this.spawnX = xCoordinate;
-        this.spawnY = yCoordinate;
+        this.spawnX = x;
+        this.spawnY = y;
 
         double deltaX = trackedTarget.getX() - this.getX();
         double deltaY = trackedTarget.getY() - this.getY();
@@ -51,6 +53,9 @@ public class GuardBee extends Npc implements Expirable {
         this.lifespan = timer;
     }
 
+    /**
+     * Updates the sprite art based on the current movement direction.
+     */
     public void updateArtBasedOnDirection() {
         boolean goingUp = (this.getDirection() >= 230 && this.getDirection() < 310);
         boolean goingDown = (this.getDirection() >= 40 && this.getDirection() < 140);

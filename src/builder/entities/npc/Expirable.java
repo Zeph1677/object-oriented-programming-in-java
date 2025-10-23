@@ -7,7 +7,15 @@ import engine.timing.FixedTimer;
  * time.
  */
 public interface Expirable {
-    public void setLifespan(FixedTimer lifespan);
+    /**
+     * Sets the lifespan timer for this expirable entity.
+     * @param lifespan the FixedTimer representing the lifespan
+     */
+    void setLifespan(FixedTimer lifespan);
 
-    public FixedTimer getLifespan();
+    /**
+     * Gets the lifespan timer for this expirable entity.
+     * @return the FixedTimer representing the lifespan
+     */
+    FixedTimer getLifespan();
 }

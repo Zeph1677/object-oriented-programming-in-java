@@ -22,6 +22,11 @@ public class Npc extends Entity implements Interactable, Tickable, Directable {
     /** Movement speed in pixels per tick. */
     private double speed = 1;
 
+    /**
+     * Constructs a new NPC at the specified coordinates.
+     * @param x the x coordinate
+     * @param y the y coordinate
+     */
     public Npc(int x, int y) {
         super(x, y);
     }
@@ -34,24 +39,27 @@ public class Npc extends Entity implements Interactable, Tickable, Directable {
     }
 
     /**
-     * Set movement speed in pixels per tick.
+     * Sets the movement speed in pixels per tick.
      * @param speed movement speed (must be non-negative)
      * @throws IllegalArgumentException if speed is negative
      */
     public void setSpeed(double speed) {
-        if (speed < 0) throw new IllegalArgumentException("Speed must be non-negative");
+        if (speed < 0) {
+            throw new IllegalArgumentException("Speed must be non-negative");
+        }
         this.speed = speed;
     }
 
     /**
-     * Get current direction in degrees.
+     * Gets the current direction in degrees.
+     * @return the current direction in degrees
      */
     public int getDirection() {
         return this.direction;
     }
 
     /**
-     * Set current direction in degrees (0-359). Values outside this range are clamped.
+     * Sets the current direction in degrees (0-359). Values outside this range are clamped.
      * @param direction direction in degrees
      */
     public void setDirection(int direction) {
@@ -69,22 +77,38 @@ public class Npc extends Entity implements Interactable, Tickable, Directable {
         this.setY(this.getY() + deltaY);
     }
 
+    /**
+     * Ticks the NPC using the engine state.
+     * @param state the engine state
+     */
     @Override
     public void tick(EngineState state) {
         this.move();
     }
 
+    /**
+     * Ticks the NPC using the engine and game state.
+     * @param state the engine state
+     * @param game the game state
+     */
     @Override
     public void tick(EngineState state, GameState game) {
         this.move();
     }
 
+    /**
+     * Handles interaction with the NPC.
+     * @param state the engine state
+     * @param game the game state
+     */
     @Override
     public void interact(EngineState state, GameState game) {}
 
     /**
      * Return how far away this npc is from the given position.
      * Protected for subclass/package use.
+     * @param position the position to compare
+     * @return the distance from the given position
      */
     protected int distanceFrom(HasPosition position) {
         int deltaX = position.getX() - this.getX();
@@ -95,10 +119,13 @@ public class Npc extends Entity implements Interactable, Tickable, Directable {
     /**
      * Return how far away this npc is from the given coordinates.
      * Protected for subclass/package use.
+     * @param x the x coordinate
+     * @param y the y coordinate
+     * @return the distance from the given coordinates
      */
-    protected int distanceFrom(int xCoordinate, int yCoordinate) {
-        int deltaX = xCoordinate - this.getX();
-        int deltaY = yCoordinate - this.getY();
+    protected int distanceFrom(int x, int y) {
+        int deltaX = x - this.getX();
+        int deltaY = y - this.getY();
         return (int) Math.sqrt(deltaX * deltaX + deltaY * deltaY);
     }
 }

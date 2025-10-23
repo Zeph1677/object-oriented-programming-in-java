@@ -22,6 +22,12 @@ public class BeeHive extends Npc {
 
     private final RepeatingTimer timer = new RepeatingTimer(TIMER);
 
+    /**
+     * Constructs a BeeHive at the specified coordinates.
+     *
+     * @param x the x coordinate
+     * @param y the y coordinate
+     */
     public BeeHive(int x, int y) {
         super(x, y);
         this.setSprite(art.getSprite("default"));
