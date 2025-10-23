@@ -66,7 +66,9 @@ public class WorldBuilder {
         String[] lines = splitLines(text);
         if (lines.length != numberOfTiles) {
             throw new WorldLoadException(
-                    "Expected " + numberOfTiles + " lines to match the given dimensions but got " + lines.length);
+                    "Expected " + numberOfTiles
+                            + " lines to match the given dimensions but got "
+                            + lines.length);
         }
         validateLineLengths(lines, numberOfTiles);
         return parseTiles(lines, dimensions, numberOfTiles);
@@ -78,18 +80,21 @@ public class WorldBuilder {
     }
 
     // Validate each line's length
-    private static void validateLineLengths(String[] lines, int expectedLength) throws WorldLoadException {
+    private static void validateLineLengths(String[] lines, int expectedLength)
+            throws WorldLoadException {
         for (int row = 0; row < lines.length; row++) {
             if (lines[row].length() != expectedLength) {
                 throw new WorldLoadException(
-                        "Expected " + expectedLength + " characters to match the given dimensions but got " + lines[row].length(),
-                        row);
+                        "Expected " + expectedLength
+                                + " characters to match the given dimensions but got "
+                                + lines[row].length(), row);
             }
         }
     }
 
     // Parse tiles from lines
-    private static List<Tile> parseTiles(String[] lines, Dimensions dimensions, int numberOfTiles) throws WorldLoadException {
+    private static List<Tile> parseTiles(String[] lines, Dimensions dimensions, int numberOfTiles)
+            throws WorldLoadException {
         List<Tile> tiles = new ArrayList<>();
         for (int row = 0; row < numberOfTiles; row++) {
             char[] currentRow = lines[row].toCharArray();
@@ -100,7 +105,9 @@ public class WorldBuilder {
                 try {
                     tiles.add(TileFactory.fromSymbol(tileX, tileY, symbol));
                 } catch (IllegalArgumentException e) {
-                    throw new WorldLoadException("Unknown symbol: '" + symbol + "' at row " + row + ", col " + col, row, col);
+                    throw new WorldLoadException("Unknown symbol: '" + symbol
+                            + "' at row " + row
+                            + ", col " + col, row, col);
                 }
             }
         }
