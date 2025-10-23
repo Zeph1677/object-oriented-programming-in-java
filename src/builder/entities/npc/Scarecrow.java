@@ -16,6 +16,7 @@ public class Scarecrow extends Npc {
 
     public static final int COIN_COST = 2;
     private static final SpriteGroup art = SpriteGallery.scarecrow;
+    private static final int SCARE_RADIUS_TILES = 4;
 
     public Scarecrow(int x, int y) {
         super(x, y);
@@ -31,31 +32,34 @@ public class Scarecrow extends Npc {
     @Override
     public void interact(EngineState state, GameState game) {
         super.interact(state, game);
-        // Frighten nearby pigeons and magpies into retreat when within 4 tiles
-        EnemyManager enemies = game.getEnemies();
-        final ArrayList<Magpie> magpies = new ArrayList<>();
-        final ArrayList<Pigeon> pigeons = new ArrayList<>();
+        int scareRadius = state.getDimensions().tileSize() * SCARE_RADIUS_TILES;
+        ArrayList<Enemy> nearbyBirds = getNearbyBirds(game.getEnemies(), scareRadius);
+        scareBirds(nearbyBirds);
+    }
+
+    /**
+     * Returns a list of Magpie and Pigeon enemies within the scare radius.
+     */
+    private ArrayList<Enemy> getNearbyBirds(EnemyManager enemies, int scareRadius) {
+        ArrayList<Enemy> result = new ArrayList<>();
         for (Enemy bird : enemies.Birds) {
+            if ((bird instanceof Magpie || bird instanceof Pigeon) && this.distanceFrom(bird) < scareRadius) {
+                result.add(bird);
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Scares the given birds by setting their attacking flag to false.
+     */
+    private void scareBirds(ArrayList<Enemy> birds) {
+        for (Enemy bird : birds) {
             if (bird instanceof Magpie) {
-                magpies.add((Magpie) bird);
-            }
-            if (bird instanceof Pigeon) {
-                pigeons.add((Pigeon) bird);
-            }
-        }
-
-        final int scareRadius = state.getDimensions().tileSize() * 4;
-
-        for (Magpie magpie : magpies) {
-            if (this.distanceFrom(magpie) < scareRadius) {
-                magpie.attacking = false;
+                ((Magpie) bird).attacking = false;
                 // trigger the scare animation
-            }
-        }
-
-        for (Pigeon pigeon : pigeons) {
-            if (this.distanceFrom(pigeon) < scareRadius) {
-                pigeon.attacking = false;
+            } else if (bird instanceof Pigeon) {
+                ((Pigeon) bird).attacking = false;
                 // trigger the scare animation
             }
         }
