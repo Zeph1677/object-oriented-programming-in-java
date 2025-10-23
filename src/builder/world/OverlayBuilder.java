@@ -198,7 +198,7 @@ public class OverlayBuilder {
         return list;
     }
 
-    private static CabbageDetails extractCabbageDetailsFromLine(String line) {
+    static CabbageDetails extractCabbageDetailsFromLine(String line) {
         final String[] chunks = line.split(" ");
         String[] xChunk = chunks[0].split(":");
         String[] yChunk = chunks[1].split(":");
