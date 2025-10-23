@@ -3,7 +3,6 @@ package builder.entities.npc.spawners;
 import builder.GameState;
 import builder.entities.resources.Cabbage;
 import builder.entities.tiles.Tile;
-
 import engine.EngineState;
 import engine.game.Entity;
 import engine.game.HasPosition;
@@ -12,91 +11,103 @@ import engine.timing.TickTimer;
 
 import java.util.List;
 
+/**
+ * Spawner for Pigeon entities. Handles pigeon spawning logic and timer management.
+ */
 public class PigeonSpawner implements Spawner {
 
-    private int x = 0;
-    private int y = 0;
+    private static final int DEFAULT_TIMER_INTERVAL = 100;
     private final RepeatingTimer timer;
+    private int xcoord;
+    private int ycoord;
 
-    public PigeonSpawner(int x, int y) {
-        this.x = x;
-        this.y = y;
-        this.timer = new RepeatingTimer(100);
-    }
-
-    public PigeonSpawner(int x, int y, int duration) {
-        this.x = x;
-        this.y = y;
-        this.timer = new RepeatingTimer(duration);
+    /**
+     * Constructs a PigeonSpawner at the given coordinates with a specified timer interval.
+     *
+     * @param xcoord  X coordinate of the spawner
+     * @param ycoord  Y coordinate of the spawner
+     * @param duration Timer interval for spawning
+     */
+    public PigeonSpawner(int xcoord, int ycoord, int duration) {
+        this.xcoord = xcoord;
+        this.ycoord = ycoord;
+        this.timer = new RepeatingTimer(duration > 0 ? duration : DEFAULT_TIMER_INTERVAL);
     }
 
     @Override
     public TickTimer getTimer() {
-        return this.timer;
+        return timer;
+    }
+
+    /**
+     * Finds the closest tile containing a Cabbage entity.
+     *
+     * @param game The current game state
+     * @return The closest tile with a Cabbage, or null if none found
+     */
+    private Tile findClosestCabbageTile(GameState game) {
+        List<Tile> tiles = game.getWorld().tileSelector(
+                tile -> tile.getStackedEntities().stream().anyMatch(e -> e instanceof Cabbage)
+        );
+        Tile closest = null;
+        int minDistance = Integer.MAX_VALUE;
+        for (Tile tile : tiles) {
+            int dist = distanceFrom(tile);
+            if (dist < minDistance) {
+                minDistance = dist;
+                closest = tile;
+            }
+        }
+        return closest;
+    }
+
+    /**
+     * Attempts to spawn a Pigeon if timer is finished and a cabbage exists.
+     */
+    private void trySpawnPigeon(GameState game) {
+        Tile closest = findClosestCabbageTile(game);
+        if (closest != null && timer.isFinished()) {
+            game.getEnemies().spawnX = getX();
+            game.getEnemies().spawnY = getY();
+            game.getEnemies().Birds.add(game.getEnemies().mkP(closest));
+        }
     }
 
     @Override
     public void tick(EngineState state, GameState game) {
-        this.timer.tick();
-
-        List<Tile> tiles =
-                game.getWorld()
-                        .tileSelector(
-                                tile -> {
-                                    for (Entity entity : tile.getStackedEntities()) {
-                                        if (entity instanceof Cabbage) {
-                                            return true;
-                                        }
-                                    }
-                                    return false;
-                                });
-
-        if (tiles.size() > 0) {
-            int distance = this.distanceFrom(tiles.getFirst());
-            Tile closest = tiles.getFirst();
-            for (Tile tile : tiles) {
-                if (this.distanceFrom(tile) < distance) {
-                    closest = tile;
-                }
-            }
-
-            if (this.getTimer().isFinished()) {
-                game.getEnemies().spawnX = this.getX();
-                game.getEnemies().spawnY = this.getY();
-                game.getEnemies().Birds.add(game.getEnemies().mkP(closest));
-            }
-        }
+        timer.tick();
+        trySpawnPigeon(game);
     }
 
     /**
      * Return how far away this npc is from the given position
      *
-     * @param position the position we are measuring to from this npcs position!
+     * @param position the position we are measuring to from this npcs position
      * @return integer representation for how far apart they are
      */
     public int distanceFrom(HasPosition position) {
-        int deltaX = position.getX() - this.getX();
-        int deltaY = position.getY() - this.getY();
+        int deltaX = position.getX() - getX();
+        int deltaY = position.getY() - getY();
         return (int) Math.sqrt(deltaX * deltaX + deltaY * deltaY);
     }
 
     @Override
     public int getX() {
-        return this.x;
+        return xcoord;
     }
 
     @Override
-    public void setX(int x) {
-        this.x = x;
+    public void setX(int xcoord) {
+        this.xcoord = xcoord;
     }
 
     @Override
     public int getY() {
-        return this.y;
+        return ycoord;
     }
 
     @Override
-    public void setY(int y) {
-        this.y = y;
+    public void setY(int ycoord) {
+        this.ycoord = ycoord;
     }
 }
