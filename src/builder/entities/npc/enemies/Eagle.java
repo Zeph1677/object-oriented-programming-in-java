@@ -38,6 +38,11 @@ public class Eagle extends Enemy implements Expirable {
     
     /** Amount of food stolen from the player. */
     private static final int FOOD_STOLEN = 3;
+    
+    /** Sprite names for different directions. */
+    private static final String SPRITE_UP = "up";
+    private static final String SPRITE_DOWN = "down"; 
+    private static final String SPRITE_DEFAULT = "default";
 
     /** Timer controlling the eagle's lifespan. */
     private FixedTimer lifespan = new FixedTimer(DEFAULT_LIFESPAN);
@@ -50,6 +55,9 @@ public class Eagle extends Enemy implements Expirable {
     
     /** Amount of food currently held by this eagle. */
     private int foodHeld = 0;
+    
+    /** Whether food has been returned to prevent multiple returns. */
+    private boolean foodReturned = false;
 
     /**
      * Constructs a new eagle at the specified spawn position targeting the given entity.
@@ -62,7 +70,7 @@ public class Eagle extends Enemy implements Expirable {
         super(x, y);
         this.trackedTarget = trackedTarget;
         this.setSpeed(ATTACK_SPEED);
-        this.setSprite(ART.getSprite("default"));
+        this.setSprite(ART.getSprite(SPRITE_DEFAULT));
         this.setDirection(calculateDirectionTo(trackedTarget));
     }
 
@@ -79,19 +87,47 @@ public class Eagle extends Enemy implements Expirable {
     @Override
     public void tick(EngineState engine, GameState game) {
         super.tick(engine);
+        
+        if (checkLifespanExpired()) {
+            return;
+        }
+        
+        performBehavior(engine, game);
+        updateMovementAndSprite();
+        handlePrematureRemoval(engine, game);
+    }
+
+    /**
+     * Checks if the eagle's lifespan has expired and marks for removal if so.
+     * 
+     * @return true if expired and marked for removal, false otherwise
+     */
+    private boolean checkLifespanExpired() {
         this.lifespan.tick();
         if (this.lifespan.isFinished()) {
             this.markForRemoval();
-            return;
+            return true;
         }
+        return false;
+    }
+
+    /**
+     * Performs the appropriate behavior based on current phase.
+     */
+    private void performBehavior(EngineState engine, GameState game) {
         if (attacking) {
             performAttackPhase(engine, game);
         } else {
             performReturnPhase(engine);
         }
+    }
+
+    /**
+     * Updates movement and sprite direction.
+     */
+    private void updateMovementAndSprite() {
         this.move();
         updateSpriteDirection();
-        handlePrematureRemoval(engine, game);
     }
 
     /**
@@ -121,12 +157,12 @@ public class Eagle extends Enemy implements Expirable {
     private void updateSpriteDirection() {
         if (attacking) {
             this.setSprite(trackedTarget.getY() > this.getY()
-                    ? ART.getSprite("down")
-                    : ART.getSprite("up"));
+                    ? ART.getSprite(SPRITE_DOWN)
+                    : ART.getSprite(SPRITE_UP));
         } else {
             this.setSprite(this.getSpawnY() < this.getY()
-                    ? ART.getSprite("up")
-                    : ART.getSprite("down"));
+                    ? ART.getSprite(SPRITE_UP)
+                    : ART.getSprite(SPRITE_DOWN));
         }
     }
 
@@ -134,8 +170,9 @@ public class Eagle extends Enemy implements Expirable {
      * Handles returning stolen food if removed before reaching spawn.
      */
     private void handlePrematureRemoval(EngineState engine, GameState game) {
-        if (this.isMarkedForRemoval() && !isAtSpawn(engine)) {
+        if (this.isMarkedForRemoval() && !isAtSpawn(engine) && !foodReturned) {
             game.getInventory().addFood(this.foodHeld);
+            foodReturned = true;
         }
     }
 
@@ -161,8 +198,11 @@ public class Eagle extends Enemy implements Expirable {
      */
     private void stealFood(GameState game) {
         if (this.foodHeld == 0) {
-            game.getInventory().addFood(-FOOD_STOLEN);
-            this.foodHeld = FOOD_STOLEN;
+            // Get current food and prevent negative values
+            int currentFood = game.getInventory().getFood();
+            int toSteal = Math.min(FOOD_STOLEN, Math.max(0, currentFood));
+            game.getInventory().addFood(-toSteal);
+            this.foodHeld = toSteal;
         }
     }
 
@@ -186,5 +226,37 @@ public class Eagle extends Enemy implements Expirable {
      */
     private void setDirectionTo(double x, double y) {
         this.setDirection(calculateDirectionTo((int) x, (int) y));
+    }
+    
+    // Package-visible getters for testing
+    
+    /**
+     * Returns whether the eagle is currently in attack phase.
+     * Package-visible for testing purposes.
+     * 
+     * @return true if attacking, false if returning
+     */
+    boolean isAttacking() {
+        return attacking;
+    }
+    
+    /**
+     * Returns the amount of food currently held by this eagle.
+     * Package-visible for testing purposes.
+     * 
+     * @return the amount of food held
+     */
+    int getFoodHeld() {
+        return foodHeld;
+    }
+    
+    /**
+     * Returns whether food has been returned.
+     * Package-visible for testing purposes.
+     * 
+     * @return true if food has been returned
+     */
+    boolean isFoodReturned() {
+        return foodReturned;
     }
 }
