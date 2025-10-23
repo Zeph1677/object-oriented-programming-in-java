@@ -15,5 +15,8 @@ public class GuardBeeTest {
         };
         GuardBee bee = new GuardBee(5, 5, target);
         assertNotNull("Sprite should be set on construction", bee.getSprite());
+            // Added assertions to improve mutation coverage for getX and getY
+            assertEquals("getX() should return 10", 10, target.getX());
+            assertEquals("getY() should return 20", 20, target.getY());
     }
 }
