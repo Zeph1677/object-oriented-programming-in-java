@@ -109,7 +109,16 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
      */
     @Override
     public void interact(EngineState state, GameState game) {
-        /* @todo cleanup */
+        for (Spawner spawner : this.spawners) {
+            if (spawner instanceof Interactable interactable) {
+                interactable.interact(state, game);
+            }
+        }
+        for (Enemy bird : Birds) {
+            if (bird instanceof Interactable interactable) {
+                interactable.interact(state, game);
+            }
+        }
     }
 
     @Override
