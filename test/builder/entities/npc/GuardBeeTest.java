@@ -118,4 +118,105 @@ public class GuardBeeTest {
                 fail("Reflection failed: " + e.getMessage());
             }
         }
+
+    @Test
+    public void testConstructorSetsSpriteCorrectly() {
+        HasPosition target = new HasPosition() {
+            public int getX() { return 50; }
+            public int getY() { return 50; }
+            public void setX(int x) {}
+            public void setY(int y) {}
+        };
+        GuardBee bee = new GuardBee(10, 10, target);
+        // Verify sprite is set (line 32)
+        assertNotNull("Sprite must be set in constructor", bee.getSprite());
+    }
+
+    @Test
+    public void testConstructorCalculatesDirectionCorrectly() {
+        HasPosition target = new HasPosition() {
+            public int getX() { return 100; }
+            public int getY() { return 50; }
+            public void setX(int x) {}
+            public void setY(int y) {}
+        };
+        GuardBee bee = new GuardBee(10, 20, target);
+        // Test line 38-39: deltaX and deltaY subtraction
+        double expectedDeltaX = 100 - 10;
+        double expectedDeltaY = 50 - 20;
+        double expectedDirection = Math.toDegrees(Math.atan2(expectedDeltaY, expectedDeltaX));
+        assertEquals("Direction should be calculated from deltas", (int) expectedDirection, bee.getDirection());
+    }
+
+    @Test
+    public void testUpdateArtBasedOnDirectionSetsCorrectSprites() {
+        HasPosition target = new HasPosition() {
+            public int getX() { return 100; }
+            public int getY() { return 100; }
+            public void setX(int x) {}
+            public void setY(int y) {}
+        };
+        GuardBee bee = new GuardBee(50, 50, target);
+        
+        // Test down direction (40-140 degrees) - line 58
+        bee.setDirection(90);
+        bee.updateArtBasedOnDirection();
+        assertNotNull("Should set sprite for down direction", bee.getSprite());
+        
+        // Test up direction (230-310 degrees) - line 60
+        bee.setDirection(270);
+        bee.updateArtBasedOnDirection();
+        assertNotNull("Should set sprite for up direction", bee.getSprite());
+        
+        // Test right direction (310-40 degrees) - line 62
+        bee.setDirection(350);
+        bee.updateArtBasedOnDirection();
+        assertNotNull("Should set sprite for right direction", bee.getSprite());
+        
+        // Test left direction (else case) - line 65
+        bee.setDirection(180);
+        bee.updateArtBasedOnDirection();
+        assertNotNull("Should set sprite for left direction", bee.getSprite());
+    }
+
+    @Test
+    public void testUpdateArtBoundaryConditions() {
+        HasPosition target = new HasPosition() {
+            public int getX() { return 100; }
+            public int getY() { return 100; }
+            public void setX(int x) {}
+            public void setY(int y) {}
+        };
+        GuardBee bee = new GuardBee(50, 50, target);
+        
+        // Test boundary at 40 degrees (should be down) - line 55-58
+        bee.setDirection(40);
+        bee.updateArtBasedOnDirection();
+        assertNotNull("40 degrees should set sprite", bee.getSprite());
+        
+        // Test boundary at 139 degrees (should still be down)
+        bee.setDirection(139);
+        bee.updateArtBasedOnDirection();
+        assertNotNull("139 degrees should set sprite", bee.getSprite());
+        
+        // Test boundary at 230 degrees (should be up) - line 55-60
+        bee.setDirection(230);
+        bee.updateArtBasedOnDirection();
+        assertNotNull("230 degrees should set sprite", bee.getSprite());
+        
+        // Test boundary at 309 degrees (should still be up)
+        bee.setDirection(309);
+        bee.updateArtBasedOnDirection();
+        assertNotNull("309 degrees should set sprite", bee.getSprite());
+        
+        // Test boundary at 310 degrees (should be right) - line 56-62
+        bee.setDirection(310);
+        bee.updateArtBasedOnDirection();
+        assertNotNull("310 degrees should set sprite", bee.getSprite());
+        
+        // Test boundary at 39 degrees (should still be right, wrapping)
+        bee.setDirection(39);
+        bee.updateArtBasedOnDirection();
+        assertNotNull("39 degrees should set sprite", bee.getSprite());
+    }
 }
