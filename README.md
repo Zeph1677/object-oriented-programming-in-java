@@ -5,6 +5,34 @@ This document outlines the refactorings applied to the JavaBeanFarm codebase to 
 
 ---
 
+## SOLID Principles
+
+### S - Single Responsibility Principle
+Many classes and methods were refactored to have a single, well-defined responsibility. For example:
+- The `JavaBeanFarm` constructor was decomposed into multiple methods, each handling a specific aspect of initialization (e.g., `buildWorld`, `setupSpawners`).
+- The `Enemy` class was introduced to encapsulate common behavior for all enemies, reducing the responsibility of individual enemy classes.
+
+### O - Open/Closed Principle
+The code is designed to be open for extension but closed for modification. Notable examples include:
+- The introduction of the `Spawner` interface allows new spawner types to be added with minimal changes to existing code.
+- The `Enemy` base class can be extended by new enemy types, which can provide specific behavior while inheriting common functionality.
+
+### L - Liskov Substitution Principle
+Refactorings were made to ensure that derived classes can be substituted for their base classes without affecting the program's correctness. For instance:
+- All bird enemies (Pigeon, Eagle, Magpie) extend the new `Enemy` base class, ensuring they can be treated as generic enemies.
+
+### I - Interface Segregation Principle
+Interfaces were introduced or improved to ensure that no client is forced to depend on methods it does not use. For example:
+- The `Directable` interface defines a clear contract for entities that can be directed, without forcing non-directable entities to implement unnecessary methods.
+- The `Spawner` interface standardizes spawner behavior, allowing for polymorphic handling of different spawner types.
+
+### D - Dependency Inversion Principle
+High-level modules now depend on abstractions rather than concrete implementations. This is evident in:
+- The `Spawner` and `Directable` interfaces, which decouple entity behavior from specific implementations.
+- The use of unmodifiable collections and defensive copying to protect internal state.
+
+---
+
 ## 1. Information Hiding & Encapsulation
 
 ### 1.1 Protected Member Variables in NpcManager
@@ -335,4 +363,3 @@ The refactorings applied to this codebase significantly improve its quality acro
 - ✓ Contract programming with documented invariants and pre/postconditions
 
 All refactorings maintain the system test specifications while making the code more maintainable, extensible, and understandable. The application of SOLID principles throughout creates a flexible architecture that can accommodate future enhancements with minimal modification to existing code.
-

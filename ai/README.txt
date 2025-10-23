@@ -49,10 +49,38 @@ This project was developed with continuous AI-assisted support, following assign
 
 ### 6. Testing and Validation
 	- Guided the user to use JUnit system tests for bug fixing and validation, and recommended writing additional unit tests for new and refactored classes.
+
+### 7. README Refactoring Documentation (October 24, 2025)
+	- **Comprehensive Code Analysis:** AI analyzed the refactored source code structure, comparing it with the initial implementation to identify all significant refactorings made throughout the project.
+	- **Documentation Structure:** Created a detailed README.md file documenting 10 major refactoring categories with specific examples, locations, and justifications aligned with the assignment grading rubric.
+	- **Key Refactorings Documented:**
+		* Information Hiding & Encapsulation (NpcManager, Pigeon class)
+		* Method Decomposition & Single Responsibility (JavaBeanFarm constructor)
+		* Inheritance & Polymorphism (Enemy base class, Spawner interface)
+		* Code Clarity & Readability (OverlayBuilder bug fixes, documentation improvements)
+		* Interface Design & Dependency Inversion (Directable, Expirable interfaces)
+		* Error Handling & Robustness (input validation, defensive copying)
+		* Code Organization & Package Structure (spawners and enemies packages)
+		* Eliminated Code Duplication (direction calculation extraction)
+		* Improved Naming & Semantics (meaningful method names throughout)
+		* Reduced Coupling (iterator-based cleanup)
+	- **Rubric Alignment:** Each refactoring section explicitly connected to grading criteria:
+		* Readability (40%): Method decomposition, descriptive naming, documentation, program structure
+		* Design (60%): Information hiding, dependency inversion, cohesion, polymorphism, contract programming
+	- **Design Principles Applied:** Documentation highlights application of SOLID principles, DRY (Don't Repeat Yourself), Open/Closed Principle, Interface Segregation, Liskov Substitution, and other software engineering best practices.
+	- **Specific Code Examples:** Provided concrete before/after comparisons and explained the technical and maintainability benefits of each refactoring decision.
+	- **Summary Section:** Created a comprehensive summary mapping all refactorings to specific rubric criteria with checkmarks to help graders quickly assess code quality improvements.
+
+### 8. AI Assistance Methodology
+	- **Code Exploration:** Used systematic file reading and directory traversal to understand the complete project structure and identify refactoring opportunities.
+	- **Comparative Analysis:** Compared initial source code with refactored implementation to document actual changes made.
+	- **Best Practices Application:** Applied software engineering principles from academic literature and industry standards to guide refactoring recommendations.
+	- **Documentation Standards:** Followed JavaDoc conventions and academic writing standards for clear, professional documentation.
+	- **Grading Rubric Focus:** Structured all documentation to directly address assignment marking criteria, ensuring maximum clarity for evaluators.
 	- Explained the importance of test coverage and mutation detection for assignment marking.
 	- Provided advice on how to structure tests and ensure all new features are properly validated.
 
-### 7. Final Submission and Best Practices
+### 9. Final Submission and Best Practices
 	- Provided instructions for submitting the assignment via GitHub and Gradescope, emphasizing the importance of regular commits and early submissions.
 	- Summarized the entire development and troubleshooting process in English, ensuring the README met the assignment's documentation requirements.
 	- Advised on best practices for code style, documentation, and compliance with course guidelines.
