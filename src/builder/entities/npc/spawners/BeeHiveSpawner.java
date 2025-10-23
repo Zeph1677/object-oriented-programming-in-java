@@ -2,66 +2,88 @@ package builder.entities.npc.spawners;
 
 import builder.GameState;
 import builder.entities.npc.BeeHive;
-
 import engine.EngineState;
 import engine.timing.RepeatingTimer;
 import engine.timing.TickTimer;
 
+/**
+ * Spawner for BeeHive entities. Handles spawning logic and resource management.
+ */
 public class BeeHiveSpawner implements Spawner {
+    private static final int DEFAULT_TIMER_INTERVAL = 300;
+    private static final int FOOD_COST = 3;
+    private static final int COIN_COST = 3;
 
-    RepeatingTimer timer;
-    private int x = 0;
-    private int y = 0;
+    private final RepeatingTimer timer;
+    private int xCoord;
+    private int yCoord;
 
-    public BeeHiveSpawner(int x, int y, int duration) {
-        this.x = x;
-        this.y = y;
-        this.timer = new RepeatingTimer(300);
+    /**
+     * Constructs a BeeHiveSpawner at the given coordinates with a specified timer interval.
+     * @param xCoord X coordinate of the spawner
+     * @param yCoord Y coordinate of the spawner
+     * @param duration Timer interval for spawning
+     */
+    public BeeHiveSpawner(int xCoord, int yCoord, int duration) {
+        this.xCoord = xCoord;
+        this.yCoord = yCoord;
+        this.timer = new RepeatingTimer(duration > 0 ? duration : DEFAULT_TIMER_INTERVAL);
     }
 
     @Override
     public TickTimer getTimer() {
-        return this.timer;
+        return timer;
     }
 
-    /** 判断指定坐标是否为草地Tile */
+    /**
+     * Checks if the specified position is a grass tile.
+     */
     private boolean isGrassTile(int x, int y, GameState game, EngineState state) {
-        var tiles = game.getWorld().tilesAtPosition(x, y, state.getDimensions());
-        return tiles.stream().anyMatch(tile -> tile instanceof builder.entities.tiles.Grass);
+        return game.getWorld().tilesAtPosition(x, y, state.getDimensions())
+                .stream()
+                .anyMatch(tile -> tile instanceof builder.entities.tiles.Grass);
+    }
+
+    /**
+     * Attempts to spawn a BeeHive at the player's position if conditions are met.
+     */
+    private void trySpawnBeeHive(GameState game, EngineState state) {
+        int playerX = game.getPlayer().getX();
+        int playerY = game.getPlayer().getY();
+        boolean canAfford = game.getInventory().getFood() >= FOOD_COST
+            && game.getInventory().getCoins() >= COIN_COST;
+        boolean onGrass = isGrassTile(playerX, playerY, game, state);
+        boolean spawnKeyPressed = state.getKeys().isDown('h');
+        if (canAfford && spawnKeyPressed && onGrass) {
+            game.getInventory().addFood(-FOOD_COST);
+            game.getInventory().addCoins(-COIN_COST);
+            game.getNpcs().npcs.add(new BeeHive(playerX, playerY));
+        }
     }
 
     @Override
     public void tick(EngineState state, GameState game) {
         timer.tick();
-        final boolean canAfford =
-                game.getInventory().getFood() >= 3 && game.getInventory().getCoins() >= 3;
-        int playerX = game.getPlayer().getX();
-        int playerY = game.getPlayer().getY();
-        if (canAfford && state.getKeys().isDown('h') && isGrassTile(playerX, playerY, game, state)) {
-            game.getInventory().addFood(-3);
-            game.getInventory().addCoins(-3);
-            game.getNpcs().npcs.add(new BeeHive(playerX, playerY));
-        }
-        // 只有在草地上且资源充足时才生成蜂巢
+        trySpawnBeeHive(game, state);
     }
 
     @Override
     public int getX() {
-        return this.x;
+        return xCoord;
     }
 
     @Override
-    public void setX(int x) {
-        this.x = x;
+    public void setX(int xCoord) {
+        this.xCoord = xCoord;
     }
 
     @Override
     public int getY() {
-        return this.y;
+        return yCoord;
     }
 
     @Override
-    public void setY(int y) {
-        this.y = y;
+    public void setY(int yCoord) {
+        this.yCoord = yCoord;
     }
 }
