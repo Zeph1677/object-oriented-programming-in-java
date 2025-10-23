@@ -69,53 +69,72 @@ public class GuardBee extends Npc implements Expirable {
     @Override
     public void tick(EngineState state, GameState game) {
         super.tick(state);
-        
         if (this.trackedTarget != null) {
-            double deltaX = this.trackedTarget.getX() - this.getX();
-            double deltaY = this.trackedTarget.getY() - this.getY();
-                
-            double distance = Math.hypot(deltaX, deltaY);
-            boolean locked = false;
-            for (Enemy enemy : game.getEnemies().Birds) {
-                if (this.distanceFrom(enemy) < 300) {
-                    double enemyDeltaX = enemy.getX() - this.getX();
-                    double enemyDeltaY = enemy.getY() - this.getY();
-                    this.setDirection((int) Math.toDegrees(Math.atan2(enemyDeltaY, enemyDeltaX)));
-                    locked = true;
-                    break;
-                }
-            }
-
-            for (Enemy enemy : game.getEnemies().getALl()) {
-                if (this.distanceFrom(enemy) < state.getDimensions().tileSize()) {
-                    enemy.markForRemoval();
-                    this.markForRemoval();
-                }
-            }
-
-            if (!locked) {
-                if (distance < GuardBee.SPEED) {
-                    this.markForRemoval();
-                } else {
-                    this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
-                }
-            }
+            handleTrackedTarget(state, game);
         } else {
-            double deltaX = this.spawnX - this.getX();
-            double deltaY = this.spawnY - this.getY();
-            double distance = Math.hypot(deltaX, deltaY);
-            if (distance < GuardBee.SPEED) {
-                this.markForRemoval();
-            } else {
-                this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
-            }
+            returnToSpawn();
         }
-
         this.move();
         this.updateArtBasedOnDirection();
         lifespan.tick();
         if (lifespan.isFinished()) {
             this.markForRemoval();
         }
+    }
+
+    /**
+     * Handles logic when GuardBee is tracking a target.
+     */
+    private void handleTrackedTarget(EngineState state, GameState game) {
+        double deltaX = this.trackedTarget.getX() - this.getX();
+        double deltaY = this.trackedTarget.getY() - this.getY();
+        double distance = Math.hypot(deltaX, deltaY);
+        boolean locked = false;
+        // Target birds within 300 units
+        for (Enemy enemy : game.getEnemies().Birds) {
+            if (this.distanceFrom(enemy) < 300) {
+                setDirectionTo(enemy.getX(), enemy.getY());
+                locked = true;
+                break;
+            }
+        }
+        // Collide with any enemy within tile size
+        for (Enemy enemy : game.getEnemies().getALl()) {
+            if (this.distanceFrom(enemy) < state.getDimensions().tileSize()) {
+                enemy.markForRemoval();
+                this.markForRemoval();
+            }
+        }
+        // If not locked onto a bird, track the original target
+        if (!locked) {
+            if (distance < GuardBee.SPEED) {
+                this.markForRemoval();
+            } else {
+                setDirectionTo(this.trackedTarget.getX(), this.trackedTarget.getY());
+            }
+        }
+    }
+
+    /**
+     * Handles logic when GuardBee returns to spawn point.
+     */
+    private void returnToSpawn() {
+        double deltaX = this.spawnX - this.getX();
+        double deltaY = this.spawnY - this.getY();
+        double distance = Math.hypot(deltaX, deltaY);
+        if (distance < GuardBee.SPEED) {
+            this.markForRemoval();
+        } else {
+            setDirectionTo(this.spawnX, this.spawnY);
+        }
+    }
+
+    /**
+     * Sets direction towards a given (x, y) coordinate.
+     */
+    private void setDirectionTo(double x, double y) {
+        double deltaX = x - this.getX();
+        double deltaY = y - this.getY();
+        this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
     }
 }

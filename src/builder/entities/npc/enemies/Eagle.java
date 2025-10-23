@@ -80,58 +80,37 @@ public class Eagle extends Enemy implements Expirable {
     public void tick(EngineState engine, GameState game) {
         super.tick(engine);
         this.lifespan.tick();
-        
         if (this.lifespan.isFinished()) {
             this.markForRemoval();
             return;
         }
-
-        handleAttackBehavior(engine, game);
-        handleReturnBehavior(engine);
-        
+        if (attacking) {
+            performAttackPhase(engine, game);
+        } else {
+            performReturnPhase(engine);
+        }
         this.move();
         updateSpriteDirection();
-        
-        // Return stolen food if removed prematurely
-        if (this.isMarkedForRemoval() 
-                && this.distanceFrom(this.spawnX, this.spawnY) > engine.getDimensions().tileSize()) {
-            game.getInventory().addFood(this.foodHeld);
+        handlePrematureRemoval(engine, game);
+    }
+
+    /**
+     * Performs the attack phase: approach target and steal food on contact.
+     */
+    private void performAttackPhase(EngineState engine, GameState game) {
+        setDirectionTo(trackedTarget);
+        if (isTouchingPlayer(engine, game)) {
+            stealFood(game);
+            transitionToReturnPhase();
         }
     }
 
     /**
-     * Handles behavior during the attack phase: approaches target and steals food on contact.
+     * Performs the return phase: fly back to spawn and remove self on arrival.
      */
-    private void handleAttackBehavior(EngineState engine, GameState game) {
-        if (!attacking) {
-            return;
-        }
-        
-        this.setDirection(calculateDirectionTo(trackedTarget));
-        
-        if (this.distanceFrom(game.getPlayer().getX(), game.getPlayer().getY())
-                < engine.getDimensions().tileSize()) {
-            // Steal food only once
-            if (this.foodHeld == 0) {
-                game.getInventory().addFood(-FOOD_STOLEN);
-                this.foodHeld = FOOD_STOLEN;
-            }
-            this.attacking = false;
-            this.setSpeed(RETURN_SPEED);
-        }
-    }
-
-    /**
-     * Handles behavior during the return phase: flies back to spawn and removes itself.
-     */
-    private void handleReturnBehavior(EngineState engine) {
-        if (attacking) {
-            return;
-        }
-        
-        this.setDirection(calculateDirectionTo(this.spawnX, this.spawnY));
-        
-        if (this.distanceFrom(this.spawnX, this.spawnY) < engine.getDimensions().tileSize()) {
+    private void performReturnPhase(EngineState engine) {
+        setDirectionTo(this.spawnX, this.spawnY);
+        if (isAtSpawn(engine)) {
             this.markForRemoval();
         }
     }
@@ -141,17 +120,64 @@ public class Eagle extends Enemy implements Expirable {
      */
     private void updateSpriteDirection() {
         if (attacking) {
-            if (trackedTarget.getY() > this.getY()) {
-                this.setSprite(ART.getSprite("down"));
-            } else {
-                this.setSprite(ART.getSprite("up"));
-            }
+            this.setSprite(trackedTarget.getY() > this.getY() ? ART.getSprite("down") : ART.getSprite("up"));
         } else {
-            if (this.spawnY < this.getY()) {
-                this.setSprite(ART.getSprite("up"));
-            } else {
-                this.setSprite(ART.getSprite("down"));
-            }
+            this.setSprite(this.spawnY < this.getY() ? ART.getSprite("up") : ART.getSprite("down"));
         }
+    }
+
+    /**
+     * Handles returning stolen food if removed before reaching spawn.
+     */
+    private void handlePrematureRemoval(EngineState engine, GameState game) {
+        if (this.isMarkedForRemoval() && !isAtSpawn(engine)) {
+            game.getInventory().addFood(this.foodHeld);
+        }
+    }
+
+    /**
+     * Checks if eagle is touching the player.
+     */
+    private boolean isTouchingPlayer(EngineState engine, GameState game) {
+        return this.distanceFrom(game.getPlayer().getX(), game.getPlayer().getY()) < engine.getDimensions().tileSize();
+    }
+
+    /**
+     * Checks if eagle is at its spawn point.
+     */
+    private boolean isAtSpawn(EngineState engine) {
+        return this.distanceFrom(this.spawnX, this.spawnY) < engine.getDimensions().tileSize();
+    }
+
+    /**
+     * Steals food from the player (only once).
+     */
+    private void stealFood(GameState game) {
+        if (this.foodHeld == 0) {
+            game.getInventory().addFood(-FOOD_STOLEN);
+            this.foodHeld = FOOD_STOLEN;
+        }
+    }
+
+    /**
+     * Transitions eagle to return phase.
+     */
+    private void transitionToReturnPhase() {
+        this.attacking = false;
+        this.setSpeed(RETURN_SPEED);
+    }
+
+    /**
+     * Sets direction towards a HasPosition target.
+     */
+    private void setDirectionTo(HasPosition target) {
+        this.setDirection(calculateDirectionTo(target));
+    }
+
+    /**
+     * Sets direction towards a coordinate.
+     */
+    private void setDirectionTo(double x, double y) {
+        this.setDirection(calculateDirectionTo((int)x, (int)y));
     }
 }
