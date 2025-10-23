@@ -46,99 +46,99 @@ public class Pigeon extends Enemy implements Expirable {
     @Override
     public void tick(EngineState engine, GameState game) {
         super.tick(engine, game);
+        // 1. 处理非攻击状态，返回出生点
         if (!this.attacking) {
-            double deltaX = (this.spawnX - this.getX());
-            double deltaY = (this.spawnY - this.getY());
-            this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+            returnToSpawn(engine);
+        }
 
-            if (this.distanceFrom(this.spawnX, this.spawnY)
-                    < engine.getDimensions().tileSize()) { // get close to spawn
-                this.markForRemoval();
-            }
-            if (this.spawnY < this.getY()) {
-                this.setSprite(art.getSprite("up"));
-            } else {
-                this.setSprite(art.getSprite("down"));
-            }
-        }
         this.move();
-        if (this.trackedTarget == null
-                && this
-                .attacking) { // if the pigeon has no target, it should go to the center of
-            // the screen if its hunting
-            double deltaX = ((double) engine.getDimensions().windowSize() / 2 - this.getX());
-            double deltaY = ((double) engine.getDimensions().windowSize() / 2 - this.getY());
-            this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
-            if (trackedTarget.getY() > this.getY()) {
-                this.setSprite(art.getSprite("down"));
-            } else {
-                this.setSprite(art.getSprite("up"));
-            }
-        } else {
-            // do nothing
+
+        // 2. 处理无目标时，前往屏幕中心
+        if (this.attacking && this.trackedTarget == null) {
+            moveToCenter(engine);
         }
-        if (this.trackedTarget != null && this.attacking) {
-            double deltaX = (this.trackedTarget.getX() - this.getX());
-            double deltaY = (this.trackedTarget.getY() - this.getY());
-            this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
-        } else {
-            // do nothing
+
+        // 3. 处理有目标时，追踪目标
+        if (this.attacking && this.trackedTarget != null) {
+            trackTarget();
         }
+
+        // 4. 寿命处理
         this.lifespan.tick();
         if (this.lifespan.isFinished()) {
             this.markForRemoval();
-        } else {
-            // do nothing
-        }
-        if (!attacking) {
-            if (this.distanceFrom(spawnX, spawnY) < engine.getDimensions().tileSize()) {
-                this.markForRemoval();
-            }
-            if (this.spawnY < this.getY()) {
-                this.setSprite(art.getSprite("up"));
-            } else {
-                this.setSprite(art.getSprite("down"));
-            }
         }
 
-        List<Tile> tiles =
-                game.getWorld()
-                        .tileSelector(
-                                tile -> {
-                                    for (Entity entity : tile.getStackedEntities()) {
-                                        if (entity instanceof Cabbage) {
-                                            return true;
-                                        } else {
-                                            // do nothing
-                                        }
-                                    }
-                                    return false;
-                                });
-        if (tiles.size() > 0) {
-            int distance = this.distanceFrom(tiles.getFirst());
-            Tile closest = tiles.getFirst();
-            for (Tile tile : tiles) {
-                if (this.distanceFrom(tile) < distance) {
-                    closest = tile;
-                } else {
-                    // do nothing
-                }
-            }
-            this.trackedTarget = closest;
-
-            if (this.attacking
-                    && this.distanceFrom(this.trackedTarget) < engine.getDimensions().tileSize()) {
-                for (Entity entity : closest.getStackedEntities()) {
+        // 5. 寻找最近的Cabbage
+        Tile closestCabbageTile = findClosestCabbageTile(game);
+        if (closestCabbageTile != null) {
+            this.trackedTarget = closestCabbageTile;
+            // 如果靠近Cabbage则移除Cabbage并切换状态
+            if (this.attacking && this.distanceFrom(this.trackedTarget) < engine.getDimensions().tileSize()) {
+                for (Entity entity : closestCabbageTile.getStackedEntities()) {
                     if (entity instanceof Cabbage cabbage) {
                         cabbage.markForRemoval();
                         this.attacking = false;
-                    } else {
-                        // do nothing
                     }
                 }
             }
-        } else { // no cabbages to get
+        } else {
+            // 没有Cabbage可攻击
             this.attacking = false;
         }
+    }
+
+    // 辅助方法：返回出生点
+    private void returnToSpawn(EngineState engine) {
+        double deltaX = (this.spawnX - this.getX());
+        double deltaY = (this.spawnY - this.getY());
+        this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+        if (this.distanceFrom(this.spawnX, this.spawnY) < engine.getDimensions().tileSize()) {
+            this.markForRemoval();
+        }
+        if (this.spawnY < this.getY()) {
+            this.setSprite(art.getSprite("up"));
+        } else {
+            this.setSprite(art.getSprite("down"));
+        }
+    }
+
+    // 辅助方法：前往屏幕中心
+    private void moveToCenter(EngineState engine) {
+        double centerX = (double) engine.getDimensions().windowSize() / 2;
+        double centerY = (double) engine.getDimensions().windowSize() / 2;
+        double deltaX = centerX - this.getX();
+        double deltaY = centerY - this.getY();
+        this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+        if (centerY > this.getY()) {
+            this.setSprite(art.getSprite("down"));
+        } else {
+            this.setSprite(art.getSprite("up"));
+        }
+    }
+
+    // 辅助方法：追踪目标
+    private void trackTarget() {
+        double deltaX = this.trackedTarget.getX() - this.getX();
+        double deltaY = this.trackedTarget.getY() - this.getY();
+        this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+    }
+
+    // 辅助方法：寻找最近的Cabbage所在Tile
+    private Tile findClosestCabbageTile(GameState game) {
+        List<Tile> tiles = game.getWorld().tileSelector(
+                tile -> tile.getStackedEntities().stream().anyMatch(e -> e instanceof Cabbage)
+        );
+        if (tiles.isEmpty()) return null;
+        Tile closest = tiles.getFirst();
+        int minDistance = this.distanceFrom(closest);
+        for (Tile tile : tiles) {
+            int dist = this.distanceFrom(tile);
+            if (dist < minDistance) {
+                closest = tile;
+                minDistance = dist;
+            }
+        }
+        return closest;
     }
 }
