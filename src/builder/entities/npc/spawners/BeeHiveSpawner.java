@@ -15,18 +15,18 @@ public class BeeHiveSpawner implements Spawner {
     private static final int COIN_COST = 3;
 
     private final RepeatingTimer timer;
-    private int xCoord;
-    private int yCoord;
+    private int xcoord;
+    private int ycoord;
 
     /**
      * Constructs a BeeHiveSpawner at the given coordinates with a specified timer interval.
-     * @param xCoord X coordinate of the spawner
-     * @param yCoord Y coordinate of the spawner
+     * @param xcoord X coordinate of the spawner
+     * @param ycoord Y coordinate of the spawner
      * @param duration Timer interval for spawning
      */
-    public BeeHiveSpawner(int xCoord, int yCoord, int duration) {
-        this.xCoord = xCoord;
-        this.yCoord = yCoord;
+    public BeeHiveSpawner(int xcoord, int ycoord, int duration) {
+        this.xcoord = xcoord;
+        this.ycoord = ycoord;
         this.timer = new RepeatingTimer(duration > 0 ? duration : DEFAULT_TIMER_INTERVAL);
     }
 
@@ -51,7 +51,7 @@ public class BeeHiveSpawner implements Spawner {
         int playerX = game.getPlayer().getX();
         int playerY = game.getPlayer().getY();
         boolean canAfford = game.getInventory().getFood() >= FOOD_COST
-            && game.getInventory().getCoins() >= COIN_COST;
+                && game.getInventory().getCoins() >= COIN_COST;
         boolean onGrass = isGrassTile(playerX, playerY, game, state);
         boolean spawnKeyPressed = state.getKeys().isDown('h');
         if (canAfford && spawnKeyPressed && onGrass) {
@@ -69,21 +69,21 @@ public class BeeHiveSpawner implements Spawner {
 
     @Override
     public int getX() {
-        return xCoord;
+        return xcoord;
     }
 
     @Override
-    public void setX(int xCoord) {
-        this.xCoord = xCoord;
+    public void setX(int xcoord) {
+        this.xcoord = xcoord;
     }
 
     @Override
     public int getY() {
-        return yCoord;
+        return ycoord;
     }
 
     @Override
-    public void setY(int yCoord) {
-        this.yCoord = yCoord;
+    public void setY(int ycoord) {
+        this.ycoord = ycoord;
     }
 }

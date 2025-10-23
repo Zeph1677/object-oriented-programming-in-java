@@ -18,14 +18,19 @@ import engine.timing.TickTimer;
 public interface Spawner extends HasPosition, Tickable {
     /** Returns the timer controlling spawn intervals. */
     public TickTimer getTimer();
+
     /** Advances the spawner state and may spawn NPCs. */
     public void tick(EngineState state, GameState game);
+
     /** Returns the X coordinate of the spawner. */
     public int getX();
+
     /** Sets the X coordinate of the spawner. */
     public void setX(int x);
+
     /** Returns the Y coordinate of the spawner. */
     public int getY();
+
     /** Sets the Y coordinate of the spawner. */
     public void setY(int y);
 }

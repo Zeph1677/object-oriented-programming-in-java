@@ -49,7 +49,9 @@ public class BeanWorld implements RenderableGroup, Tickable, World {
         int gridX = dimensions.pixelToTile(x);
         int gridY = dimensions.pixelToTile(y);
         return tiles.stream()
-                .filter(tile -> dimensions.pixelToTile(tile.getX()) == gridX && dimensions.pixelToTile(tile.getY()) == gridY)
+                .filter(tile
+                        -> dimensions.pixelToTile(tile.getX())
+                        == gridX && dimensions.pixelToTile(tile.getY()) == gridY)
                 .toList();
     }
 

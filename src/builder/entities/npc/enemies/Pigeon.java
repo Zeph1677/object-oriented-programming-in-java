@@ -14,16 +14,28 @@ import engine.timing.FixedTimer;
 
 import java.util.List;
 
+/**
+ * Represents a pigeon enemy that targets cabbages and returns to its spawn point after attacking.
+ * The pigeon tracks cabbages, removes them upon contact, and transitions between attacking and returning states.
+ */
 public class Pigeon extends Enemy implements Expirable {
 
     private static final SpriteGroup art = SpriteGallery.pigeon;
     private FixedTimer lifespan = new FixedTimer(3000);
     private HasPosition trackedTarget;
-    public Boolean attacking = true;
+    /**
+     * True if the pigeon is in attacking state, false otherwise.
+     */
+    private Boolean attacking = true;
     private int spawnX = 0;
     private int spawnY = 0;
 
-
+    /**
+     * Constructs a new pigeon at the specified spawn position, tracking the given target.
+     * @param x the horizontal spawn position
+     * @param y the vertical spawn position
+     * @param trackedTarget the entity to track and attack
+     */
     public Pigeon(int x, int y, HasPosition trackedTarget) {
         super(x, y);
         this.spawnX = x;
@@ -31,6 +43,22 @@ public class Pigeon extends Enemy implements Expirable {
         this.trackedTarget = trackedTarget;
         this.setSprite(art.getSprite("default"));
         this.setSpeed(1);
+    }
+
+    /**
+     * Returns true if the pigeon is in attacking state.
+     * @return true if attacking, false otherwise
+     */
+    public boolean isAttacking() {
+        return Boolean.TRUE.equals(attacking);
+    }
+
+    /**
+     * Sets the attacking state of the pigeon.
+     * @param attacking true if the pigeon should attack, false otherwise
+     */
+    public void setAttacking(boolean attacking) {
+        this.attacking = attacking;
     }
 
     @Override
@@ -74,7 +102,8 @@ public class Pigeon extends Enemy implements Expirable {
         if (closestCabbageTile != null) {
             this.trackedTarget = closestCabbageTile;
             // 如果靠近Cabbage则移除Cabbage并切换状态
-            if (this.attacking && this.distanceFrom(this.trackedTarget) < engine.getDimensions().tileSize()) {
+            if (this.attacking && this.distanceFrom(this.trackedTarget)
+                    < engine.getDimensions().tileSize()) {
                 for (Entity entity : closestCabbageTile.getStackedEntities()) {
                     if (entity instanceof Cabbage cabbage) {
                         cabbage.markForRemoval();
@@ -129,7 +158,9 @@ public class Pigeon extends Enemy implements Expirable {
         List<Tile> tiles = game.getWorld().tileSelector(
                 tile -> tile.getStackedEntities().stream().anyMatch(e -> e instanceof Cabbage)
         );
-        if (tiles.isEmpty()) return null;
+        if (tiles.isEmpty()) {
+            return null;
+        }
         Tile closest = tiles.getFirst();
         int minDistance = this.distanceFrom(closest);
         for (Tile tile : tiles) {
@@ -140,13 +171,5 @@ public class Pigeon extends Enemy implements Expirable {
             }
         }
         return closest;
-    }
-
-    /**
-     * Sets the attacking state of the pigeon.
-     * @param attacking true if the pigeon should attack, false otherwise
-     */
-    public void setAttacking(boolean attacking) {
-        this.attacking = attacking;
     }
 }
