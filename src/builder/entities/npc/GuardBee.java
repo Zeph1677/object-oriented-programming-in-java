@@ -77,25 +77,28 @@ public class GuardBee extends Npc implements Expirable {
             double distance = Math.hypot(deltaX, deltaY);
             boolean locked = false;
             for (Enemy enemy : game.getEnemies().Birds) {
-                if (this.distanceFrom(enemy)
-                    < 300) { // if a magpie is close enough to a bee it will lock onto it // TODO
-                    this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+                if (this.distanceFrom(enemy) < 300) {
+                    double enemyDeltaX = enemy.getX() - this.getX();
+                    double enemyDeltaY = enemy.getY() - this.getY();
+                    this.setDirection((int) Math.toDegrees(Math.atan2(enemyDeltaY, enemyDeltaX)));
                     locked = true;
                     break;
+                }
             }
-        }
 
-        for (Enemy enemy : game.getEnemies().getALl()) {
-            if (this.distanceFrom(enemy) < state.getDimensions().tileSize()) {
-                enemy.markForRemoval();
-                this.markForRemoval();
+            for (Enemy enemy : game.getEnemies().getALl()) {
+                if (this.distanceFrom(enemy) < state.getDimensions().tileSize()) {
+                    enemy.markForRemoval();
+                    this.markForRemoval();
+                }
             }
-        }
 
-        if (!locked && distance < GuardBee.SPEED) {
-                this.markForRemoval();
-            } else {
-                this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+            if (!locked) {
+                if (distance < GuardBee.SPEED) {
+                    this.markForRemoval();
+                } else {
+                    this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+                }
             }
         } else {
             double deltaX = this.spawnX - this.getX();
