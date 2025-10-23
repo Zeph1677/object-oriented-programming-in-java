@@ -56,47 +56,79 @@ public class Magpie extends Enemy implements Expirable {
         this.lifespan.tick();
         if (this.lifespan.isFinished()) {
             this.markForRemoval();
+            return;
         }
-        if (this.attacking) {
-            double deltaX = trackedTarget.getX() - this.getX();
-            double deltaY = trackedTarget.getY() - this.getY();
-            this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
-            /** target is below */
-            if (trackedTarget.getY() > this.getY()) {
-                this.setSprite(art.getSprite("down"));
-            } else {
-                this.setSprite(art.getSprite("up"));
-            }
+        if (attacking) {
+            performAttackPhase(game);
         } else {
-            double deltaX = this.spawnX - this.getX();
-            double deltaY = this.spawnY - this.getY();
-            this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
-            if (this.spawnY < this.getY()) {
-                this.setSprite(art.getSprite("up"));
-            } else {
-                this.setSprite(art.getSprite("down"));
-            }
+            performReturnPhase();
         }
         this.move();
         this.directionalUpdateTimer.tick();
+        handlePlayerCollision(engine, game);
+        handleReturnToSpawn(engine);
+        handlePrematureRemoval(game);
+    }
 
+    /**
+     * Handles the attack phase: tracks target and updates sprite.
+     */
+    private void performAttackPhase(GameState game) {
+        setDirectionTo(trackedTarget.getX(), trackedTarget.getY());
+        updateSpriteDirection(trackedTarget.getY() > this.getY());
+    }
+
+    /**
+     * Handles the return phase: heads to spawn and updates sprite.
+     */
+    private void performReturnPhase() {
+        setDirectionTo(spawnX, spawnY);
+        updateSpriteDirection(spawnY < this.getY());
+    }
+
+    /**
+     * Updates sprite based on direction.
+     */
+    private void updateSpriteDirection(boolean down) {
+        this.setSprite(art.getSprite(down ? "down" : "up"));
+    }
+
+    /**
+     * Sets direction towards a coordinate.
+     */
+    private void setDirectionTo(double x, double y) {
+        double deltaX = x - this.getX();
+        double deltaY = y - this.getY();
+        this.setDirection((int) Math.toDegrees(Math.atan2(deltaY, deltaX)));
+    }
+
+    /**
+     * Handles collision with player and coin stealing.
+     */
+    private void handlePlayerCollision(EngineState engine, GameState game) {
         Player player = game.getPlayer();
-
-        final boolean hasHitPlayer =
-                this.distanceFrom(player.getX(), player.getY()) < engine.getDimensions().tileSize();
+        boolean hasHitPlayer = this.distanceFrom(player.getX(), player.getY()) < engine.getDimensions().tileSize();
         if (hasHitPlayer && game.getInventory().getCoins() > 0 && this.attacking) {
             game.getInventory().addCoins(-1);
             this.coins += 1;
             this.attacking = false;
             this.setSpeed(2); // book it
         }
+    }
 
-        if (!attacking) {
-            if (this.distanceFrom(spawnX, spawnY) < engine.getDimensions().tileSize()) {
-                this.markForRemoval();
-            }
+    /**
+     * Handles removal when Magpie reaches spawn after stealing.
+     */
+    private void handleReturnToSpawn(EngineState engine) {
+        if (!attacking && this.distanceFrom(spawnX, spawnY) < engine.getDimensions().tileSize()) {
+            this.markForRemoval();
         }
+    }
 
+    /**
+     * Returns coins to player if Magpie is removed before reaching spawn.
+     */
+    private void handlePrematureRemoval(GameState game) {
         if (this.isMarkedForRemoval() && attacking) {
             game.getInventory().addCoins(this.coins);
         }
