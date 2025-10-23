@@ -91,15 +91,15 @@ public class GuardBee extends Npc implements Expirable {
         double distance = Math.hypot(deltaX, deltaY);
         boolean locked = false;
         // Target birds within 300 units
-        for (Enemy enemy : game.getEnemies().Birds) {
-            if (this.distanceFrom(enemy) < 300) {
-                setDirectionTo(enemy.getX(), enemy.getY());
+        for (Enemy bird : game.getEnemies().getBirds()) {
+            if (this.distanceFrom(bird) < 300) {
+                setDirectionTo(bird.getX(), bird.getY());
                 locked = true;
                 break;
             }
         }
         // Collide with any enemy within tile size
-        for (Enemy enemy : game.getEnemies().getALl()) {
+        for (Enemy enemy : game.getEnemies().getAllEnemies()) {
             if (this.distanceFrom(enemy) < state.getDimensions().tileSize()) {
                 enemy.markForRemoval();
                 this.markForRemoval();

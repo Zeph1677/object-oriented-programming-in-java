@@ -42,8 +42,9 @@ public class Scarecrow extends Npc {
      */
     private ArrayList<Enemy> getNearbyBirds(EnemyManager enemies, int scareRadius) {
         ArrayList<Enemy> result = new ArrayList<>();
-        for (Enemy bird : enemies.Birds) {
-            if ((bird instanceof Magpie || bird instanceof Pigeon) && this.distanceFrom(bird) < scareRadius) {
+        for (Enemy bird : enemies.getBirds()) {
+            if ((bird instanceof Magpie || bird instanceof Pigeon)
+                    && this.distanceFrom(bird) < scareRadius) {
                 result.add(bird);
             }
         }

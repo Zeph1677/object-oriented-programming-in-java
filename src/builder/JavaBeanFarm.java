@@ -90,14 +90,16 @@ public class JavaBeanFarm implements Game {
     /**
      * Constructs a new JavaBean Farm game using file paths.
      */
-    public JavaBeanFarm(Dimensions dimensions, String mapFile, String detailsFile) throws IOException, WorldLoadException {
+    public JavaBeanFarm(Dimensions dimensions, String mapFile, String detailsFile)
+            throws IOException, WorldLoadException {
         this(dimensions, new FileReader(mapFile), new FileReader(detailsFile));
     }
 
     /**
      * Builds the BeanWorld instance from mapReader.
      */
-    private BeanWorld buildWorld(Dimensions dimensions, Reader mapReader) throws IOException, WorldLoadException {
+    private BeanWorld buildWorld(Dimensions dimensions, Reader mapReader)
+            throws IOException, WorldLoadException {
         String worldContent = readAllReader(mapReader);
         return WorldBuilder.fromTiles(WorldBuilder.fromString(dimensions, worldContent));
     }
@@ -138,7 +140,7 @@ public class JavaBeanFarm implements Game {
     /** Read all text from the given reader into a String. */
     private String readAllReader(Reader reader) throws IOException {
         BufferedReader br = new BufferedReader(reader);
-         StringJoiner sb = new StringJoiner(System.lineSeparator());
+        StringJoiner sb = new StringJoiner(System.lineSeparator());
         String line;
         while ((line = br.readLine()) != null) {
             sb.add(line);

@@ -120,9 +120,13 @@ public class Eagle extends Enemy implements Expirable {
      */
     private void updateSpriteDirection() {
         if (attacking) {
-            this.setSprite(trackedTarget.getY() > this.getY() ? ART.getSprite("down") : ART.getSprite("up"));
+            this.setSprite(trackedTarget.getY() > this.getY()
+                    ? ART.getSprite("down")
+                    : ART.getSprite("up"));
         } else {
-            this.setSprite(this.spawnY < this.getY() ? ART.getSprite("up") : ART.getSprite("down"));
+            this.setSprite(this.spawnY < this.getY()
+                    ? ART.getSprite("up")
+                    : ART.getSprite("down"));
         }
     }
 
@@ -139,7 +143,9 @@ public class Eagle extends Enemy implements Expirable {
      * Checks if eagle is touching the player.
      */
     private boolean isTouchingPlayer(EngineState engine, GameState game) {
-        return this.distanceFrom(game.getPlayer().getX(), game.getPlayer().getY()) < engine.getDimensions().tileSize();
+        return this.distanceFrom(
+                game.getPlayer().getX(),
+                game.getPlayer().getY()) < engine.getDimensions().tileSize();
     }
 
     /**
@@ -178,6 +184,6 @@ public class Eagle extends Enemy implements Expirable {
      * Sets direction towards a coordinate.
      */
     private void setDirectionTo(double x, double y) {
-        this.setDirection(calculateDirectionTo((int)x, (int)y));
+        this.setDirection(calculateDirectionTo((int) x, (int) y));
     }
 }
