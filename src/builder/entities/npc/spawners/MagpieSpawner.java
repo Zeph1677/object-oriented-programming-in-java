@@ -1,27 +1,29 @@
 package builder.entities.npc.spawners;
 
 import builder.GameState;
-
 import engine.EngineState;
 import engine.timing.RepeatingTimer;
 import engine.timing.TickTimer;
 
+/**
+ * Spawner for Magpie entities. Handles magpie spawning logic and timer management.
+ */
 public class MagpieSpawner implements Spawner {
+    private static final int DEFAULT_TIMER_INTERVAL = 360;
+    private final TickTimer timer;
+    private int xcoord;
+    private int ycoord;
 
-    private int x = 0;
-    private int y = 0;
-    private TickTimer timer;
-
-    public MagpieSpawner(int x, int y) {
-        this.x = x;
-        this.y = y;
-        this.timer = new RepeatingTimer(360);
-    }
-
-    public MagpieSpawner(int x, int y, int duration) {
-        this.x = x;
-        this.y = y;
-        this.timer = new RepeatingTimer(duration);
+    /**
+     * Constructs a MagpieSpawner at the given coordinates with a specified timer interval.
+     * @param xcoord X coordinate of the spawner
+     * @param ycoord Y coordinate of the spawner
+     * @param duration Timer interval for spawning
+     */
+    public MagpieSpawner(int xcoord, int ycoord, int duration) {
+        this.xcoord = xcoord;
+        this.ycoord = ycoord;
+        this.timer = new RepeatingTimer(duration > 0 ? duration : DEFAULT_TIMER_INTERVAL);
     }
 
     @Override
@@ -29,33 +31,40 @@ public class MagpieSpawner implements Spawner {
         return timer;
     }
 
+    /**
+     * Attempts to spawn a Magpie if timer is finished.
+     */
+    private void trySpawnMagpie(GameState game) {
+        game.getEnemies().spawnX = getX();
+        game.getEnemies().spawnY = getY();
+        game.getEnemies().Birds.add(game.getEnemies().mkM(game.getPlayer()));
+    }
+
     @Override
     public void tick(EngineState state, GameState game) {
-        this.timer.tick();
-        if (this.getTimer().isFinished()) {
-            game.getEnemies().spawnX = this.getX();
-            game.getEnemies().spawnY = this.getY();
-            game.getEnemies().Birds.add(game.getEnemies().mkM(game.getPlayer()));
+        timer.tick();
+        if (timer.isFinished()) {
+            trySpawnMagpie(game);
         }
     }
 
     @Override
     public int getX() {
-        return this.x;
+        return xcoord;
     }
 
     @Override
-    public void setX(int x) {
-        this.x = x;
+    public void setX(int xcoord) {
+        this.xcoord = xcoord;
     }
 
     @Override
     public int getY() {
-        return this.y;
+        return ycoord;
     }
 
     @Override
-    public void setY(int y) {
-        this.y = y;
+    public void setY(int ycoord) {
+        this.ycoord = ycoord;
     }
 }
