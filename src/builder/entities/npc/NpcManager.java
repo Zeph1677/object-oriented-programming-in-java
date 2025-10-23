@@ -18,6 +18,9 @@ import java.util.List;
 public class NpcManager implements Interactable, Tickable, RenderableGroup {
     private final List<Npc> npcs = new ArrayList<>();
 
+    /**
+     * Constructs an NpcManager.
+     */
     public NpcManager() {}
 
     /**

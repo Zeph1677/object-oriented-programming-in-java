@@ -16,7 +16,7 @@ import java.util.List;
 
 /**
  * Represents a pigeon enemy that targets cabbages and returns to its spawn point after attacking.
- * The pigeon tracks cabbages, removes them upon contact, and transitions between attacking and returning states.
+ * The pigeon tracks cabbages, removes them upon contact, and then flies back to its spawn location.
  */
 public class Pigeon extends Enemy implements Expirable {
 

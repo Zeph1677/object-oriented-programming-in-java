@@ -11,7 +11,7 @@ import engine.timing.FixedTimer;
 
 /**
  * A highly trained Guard Bee projectile class that tracks and attacks enemies.
- * Moves towards a target, updates its sprite based on direction, and expires after a set time or upon collision.
+ * Moves towards a target, updates its sprite based on direction
  */
 public class GuardBee extends Npc implements Expirable {
 
