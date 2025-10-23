@@ -63,40 +63,45 @@ public class WorldBuilder {
     public static List<Tile> fromString(Dimensions dimensions, String text)
             throws WorldLoadException {
         int numberOfTiles = dimensions.windowSize() / dimensions.tileSize();
-        String[] lines = text.split(System.lineSeparator()); // update windows runable separator
-        final boolean lineDesync = lines.length != numberOfTiles;
-        if (lineDesync) {
+        String[] lines = splitLines(text);
+        if (lines.length != numberOfTiles) {
             throw new WorldLoadException(
-                    "Expected "
-                            + numberOfTiles
-                            + " lines to match the given dimensions but got "
-                            + lines.length);
+                    "Expected " + numberOfTiles + " lines to match the given dimensions but got " + lines.length);
         }
+        validateLineLengths(lines, numberOfTiles);
+        return parseTiles(lines, dimensions, numberOfTiles);
+    }
 
-        final List<Tile> tiles = new ArrayList<>();
-        for (int row = 0; row < numberOfTiles; row++) {
-            char[] currentRow = lines[row].toCharArray();
+    // Support all common line endings for cross-platform compatibility
+    private static String[] splitLines(String text) {
+        return text.split("\\r?\\n|\\r");
+    }
 
-            if (currentRow.length != numberOfTiles) {
+    // Validate each line's length
+    private static void validateLineLengths(String[] lines, int expectedLength) throws WorldLoadException {
+        for (int row = 0; row < lines.length; row++) {
+            if (lines[row].length() != expectedLength) {
                 throw new WorldLoadException(
-                        "Expected "
-                                + numberOfTiles
-                                + " characters to match the given dimensions but got "
-                                + currentRow.length,
+                        "Expected " + expectedLength + " characters to match the given dimensions but got " + lines[row].length(),
                         row);
             }
+        }
+    }
 
+    // Parse tiles from lines
+    private static List<Tile> parseTiles(String[] lines, Dimensions dimensions, int numberOfTiles) throws WorldLoadException {
+        List<Tile> tiles = new ArrayList<>();
+        for (int row = 0; row < numberOfTiles; row++) {
+            char[] currentRow = lines[row].toCharArray();
             for (int col = 0; col < numberOfTiles; col++) {
                 int tileX = dimensions.tileToPixel(col);
                 int tileY = dimensions.tileToPixel(row);
                 char symbol = currentRow[col];
-                Tile tile;
                 try {
-                    tile = TileFactory.fromSymbol(tileX, tileY, symbol);
+                    tiles.add(TileFactory.fromSymbol(tileX, tileY, symbol));
                 } catch (IllegalArgumentException e) {
-                    throw new WorldLoadException("Unknown symbol: '" + symbol + "'", row, col);
+                    throw new WorldLoadException("Unknown symbol: '" + symbol + "' at row " + row + ", col " + col, row, col);
                 }
-                tiles.add(tile);
             }
         }
         return tiles;
@@ -140,7 +145,9 @@ public class WorldBuilder {
      */
     public static BeanWorld fromTiles(List<Tile> tiles) {
         BeanWorld world = new BeanWorld();
-        for (Tile tile : tiles.reversed()) { // reverse so tests don't implicitly rely on order
+        List<Tile> reversedTiles = new ArrayList<>(tiles);
+        java.util.Collections.reverse(reversedTiles);
+        for (Tile tile : reversedTiles) {
             world.place(tile);
         }
         return world;
