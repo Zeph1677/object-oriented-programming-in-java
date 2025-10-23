@@ -10,24 +10,22 @@ import engine.timing.TickTimer;
 /**
  * A spawner is responsible for spawning specific types of {@link builder.entities.npc.Npc}s or
  * {@link builder.entities.npc.enemies.Enemy}s.
+ * <p>Implementations must provide timer, position, and tick logic.
+ * <p>Precondition: getX()/getY() must return valid world coordinates.
+ * <p>Postcondition: tick() may spawn NPCs if conditions are met.
+ * <p>Invariant: Timer state must be consistent with spawn logic.
  */
 public interface Spawner extends HasPosition, Tickable {
-
-    /** Access the timer controlling spawn cadence. */
+    /** Returns the timer controlling spawn intervals. */
     public TickTimer getTimer();
-
-    @Override
+    /** Advances the spawner state and may spawn NPCs. */
     public void tick(EngineState state, GameState game);
-
-    @Override
+    /** Returns the X coordinate of the spawner. */
     public int getX();
-
-    @Override
+    /** Sets the X coordinate of the spawner. */
     public void setX(int x);
-
-    @Override
+    /** Returns the Y coordinate of the spawner. */
     public int getY();
-
-    @Override
+    /** Sets the Y coordinate of the spawner. */
     public void setY(int y);
 }

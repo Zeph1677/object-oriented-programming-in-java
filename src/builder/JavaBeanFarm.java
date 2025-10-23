@@ -53,19 +53,87 @@ import java.util.StringJoiner;
  * @stage2part This class manages the world instance.
  */
 public class JavaBeanFarm implements Game {
-
-    private final PlayerManager playerManager;
-
-    private final NpcManager npcs;
-    private final EnemyManager enemies;
-
-    private final BeanWorld world;
-
-    private final Inventory inventory;
-    private final List<Overlay> overlays = new ArrayList<>();
-
     /** Number of inventory slots for a new game. */
     private static final int DEFAULT_INVENTORY_SIZE = 5;
+
+    private final PlayerManager playerManager;
+    private final NpcManager npcs;
+    private final EnemyManager enemies;
+    private final BeanWorld world;
+    private final Inventory inventory;
+    private final List<Overlay> overlays;
+
+    /**
+     * Constructs a new JavaBean Farm game using the given dimensions, mapPath and detailPath.
+     * Delegates initialization to helper methods for clarity and testability.
+     *
+     * @param dimensions The dimensions we want for this game.
+     * @param mapReader A reader the contains a description of the world map.
+     * @param detailReader A reader the contains the overlay details for the game, e.g. spawner locations.
+     * @throws IOException If the game is unable to find or open the default world map file.
+     * @throws WorldLoadException If the default world map file cannot be parsed successfully.
+     */
+    public JavaBeanFarm(Dimensions dimensions, Reader mapReader, Reader detailReader)
+            throws IOException, WorldLoadException {
+        final String detailsContent = readAllReader(detailReader);
+        final PlayerDetails playerDetails = OverlayBuilder.getPlayerDetailsFromFile(detailsContent);
+        this.playerManager = new PlayerManager(playerDetails.getX(), playerDetails.getY());
+        this.npcs = new NpcManager();
+        this.enemies = new EnemyManager(dimensions);
+        this.world = buildWorld(dimensions, mapReader);
+        preplantCabbages(detailsContent, dimensions);
+        this.inventory = buildInventory(playerDetails);
+        this.overlays = buildOverlays(dimensions);
+        setupSpawners(detailsContent);
+    }
+
+    /**
+     * Constructs a new JavaBean Farm game using file paths.
+     */
+    public JavaBeanFarm(Dimensions dimensions, String mapFile, String detailsFile) throws IOException, WorldLoadException {
+        this(dimensions, new FileReader(mapFile), new FileReader(detailsFile));
+    }
+
+    /**
+     * Builds the BeanWorld instance from mapReader.
+     */
+    private BeanWorld buildWorld(Dimensions dimensions, Reader mapReader) throws IOException, WorldLoadException {
+        String worldContent = readAllReader(mapReader);
+        return WorldBuilder.fromTiles(WorldBuilder.fromString(dimensions, worldContent));
+    }
+
+    /**
+     * Builds the inventory for the player.
+     */
+    private Inventory buildInventory(PlayerDetails playerDetails) {
+        TinyInventory inv = new TinyInventory(
+            DEFAULT_INVENTORY_SIZE,
+            playerDetails.getStartingCoins(),
+            playerDetails.getStartingFood());
+        inv.setItem(0, new Bucket());
+        inv.setItem(1, new Hoe());
+        inv.setItem(2, new Jackhammer());
+        inv.setItem(3, new HiveHammer());
+        inv.setItem(4, new Pole());
+        return inv;
+    }
+
+    /**
+     * Builds overlays for the game UI.
+     */
+    private List<Overlay> buildOverlays(Dimensions dimensions) {
+        List<Overlay> overlays = new ArrayList<>();
+        overlays.add(new InventoryOverlay(dimensions, DEFAULT_INVENTORY_SIZE));
+        overlays.add(new ResourceOverlay(dimensions));
+        return overlays;
+    }
+
+    /**
+     * Returns an unmodifiable view of overlays.
+     */
+    public List<Overlay> getOverlays() {
+        return List.copyOf(overlays);
+    }
 
     /** Read all text from the given reader into a String. */
     private String readAllReader(Reader reader) throws IOException {
@@ -76,52 +144,6 @@ public class JavaBeanFarm implements Game {
             sb.add(line);
         }
         return sb.toString();
-    }
-
-    /**
-     * Constructs a new JavaBean Farm game using the given dimensions, mapPath and detailPath
-     *
-     * @param dimensions The dimensions we want for this game.
-     * @param mapReader A reader the contains a description of the world map.
-     * @param detailReader A reader the contains the overlay details for the game, e.g. spawner locations.
-     * @throws IOException If the game is unable to find or open the default world map file.
-     * @throws WorldLoadException If the default world map file cannot be parsed successfully.
-     */
-    public JavaBeanFarm(Dimensions dimensions, Reader mapReader, Reader detailReader)
-            throws IOException, WorldLoadException {
-
-        final String detailsContent = readAllReader(detailReader);
-        final PlayerDetails playerDetails = OverlayBuilder.getPlayerDetailsFromFile(detailsContent);
-        this.playerManager = new PlayerManager(playerDetails.getX(), playerDetails.getY());
-        this.npcs = new NpcManager();
-        this.enemies = new EnemyManager(dimensions);
-    // Build spawners based on details file entries
-    setupSpawners(detailsContent);
-
-    String worldContent = readAllReader(mapReader);
-    this.world = WorldBuilder.fromTiles(WorldBuilder.fromString(dimensions, worldContent));
-
-    // Pre-plant cabbages specified in details
-    preplantCabbages(detailsContent, dimensions);
-
-    this.inventory =
-        new TinyInventory(
-            DEFAULT_INVENTORY_SIZE,
-            playerDetails.getStartingCoins(),
-            playerDetails.getStartingFood());
-
-        inventory.setItem(0, new Bucket());
-        inventory.setItem(1, new Hoe());
-        inventory.setItem(2, new Jackhammer());
-        inventory.setItem(3, new HiveHammer());
-        inventory.setItem(4, new Pole());
-
-    this.overlays.add(new InventoryOverlay(dimensions, DEFAULT_INVENTORY_SIZE));
-        this.overlays.add(new ResourceOverlay(dimensions));
-    }
-
-    public JavaBeanFarm(Dimensions dimensions, String mapFile, String detailsFile) throws IOException, WorldLoadException {
-        this(dimensions, new FileReader(mapFile), new FileReader(detailsFile));
     }
 
     /**
@@ -233,5 +255,50 @@ public class JavaBeanFarm implements Game {
                 }
             }
         }
+    }
+
+    /**
+     * Returns the current player manager.
+     * @return PlayerManager instance
+     * @invariant PlayerManager is always non-null after construction
+     */
+    public PlayerManager getPlayerManager() {
+        return playerManager;
+    }
+
+    /**
+     * Returns the current NPC manager.
+     * @return NpcManager instance
+     * @invariant NpcManager is always non-null after construction
+     */
+    public NpcManager getNpcManager() {
+        return npcs;
+    }
+
+    /**
+     * Returns the current enemy manager.
+     * @return EnemyManager instance
+     * @invariant EnemyManager is always non-null after construction
+     */
+    public EnemyManager getEnemyManager() {
+        return enemies;
+    }
+
+    /**
+     * Returns the current BeanWorld instance.
+     * @return BeanWorld instance
+     * @invariant BeanWorld is always non-null after construction
+     */
+    public BeanWorld getWorld() {
+        return world;
+    }
+
+    /**
+     * Returns the current inventory instance.
+     * @return Inventory instance
+     * @invariant Inventory is always non-null after construction
+     */
+    public Inventory getInventory() {
+        return inventory;
     }
 }

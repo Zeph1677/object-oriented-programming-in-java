@@ -19,6 +19,11 @@ import java.util.List;
  * char)}.
  *
  * @stage2
+ *
+ * <p>WorldBuilder is responsible for constructing BeanWorld instances from various sources.
+ * <p>Precondition: Input data must be valid and non-null.
+ * <p>Postcondition: Returned BeanWorld is fully initialized.
+ * <p>Invariant: No partial worlds are returned.
  */
 public class WorldBuilder {
 

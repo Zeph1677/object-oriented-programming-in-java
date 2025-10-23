@@ -7,49 +7,69 @@ import engine.EngineState;
 import engine.timing.RepeatingTimer;
 import engine.timing.TickTimer;
 
+/**
+ * Spawner for Scarecrow entities. Handles scarecrow spawning logic and timer management.
+ */
 public class ScarecrowSpawner implements Spawner {
 
-    private int x = 0;
-    private int y = 0;
-    private RepeatingTimer timer = new RepeatingTimer(300);
+    private static final int DEFAULT_TIMER_INTERVAL = 300;
+    private static final int COIN_COST = 2;
+    private final RepeatingTimer timer;
+    private int xcoord;
+    private int ycoord;
 
-    public ScarecrowSpawner(int x, int y) {
-        this.x = x;
-        this.y = y;
+    /**
+     * Constructs a ScarecrowSpawner at the given coordinates with default timer interval.
+     *
+     * @param xcoord X coordinate of the spawner
+     * @param ycoord Y coordinate of the spawner
+     */
+    public ScarecrowSpawner(int xcoord, int ycoord) {
+        this.xcoord = xcoord;
+        this.ycoord = ycoord;
+        this.timer = new RepeatingTimer(DEFAULT_TIMER_INTERVAL);
     }
 
     @Override
     public TickTimer getTimer() {
-        return this.timer;
+        return timer;
     }
 
-    @Override
-    public void tick(EngineState state, GameState game) {
-        this.timer.tick();
-        // look at use code to spawn
-        if (game.getInventory().getCoins() >= 2 && state.getKeys().isDown('c')) {
-            game.getInventory().addCoins(-2);
+    /**
+     * Attempts to spawn a Scarecrow if coins are sufficient and key is pressed.
+     */
+    private void trySpawnScarecrow(GameState game, EngineState state) {
+        boolean canAfford = game.getInventory().getCoins() >= COIN_COST;
+        boolean spawnKeyPressed = state.getKeys().isDown('c');
+        if (canAfford && spawnKeyPressed) {
+            game.getInventory().addCoins(-COIN_COST);
             game.getNpcs().addNpc(new Scarecrow(game.getPlayer().getX(), game.getPlayer().getY()));
         }
     }
 
     @Override
-    public int getX() {
-        return this.x;
+    public void tick(EngineState state, GameState game) {
+        timer.tick();
+        trySpawnScarecrow(game, state);
     }
 
     @Override
-    public void setX(int x) {
-        this.x = x;
+    public int getX() {
+        return xcoord;
+    }
+
+    @Override
+    public void setX(int xcoord) {
+        this.xcoord = xcoord;
     }
 
     @Override
     public int getY() {
-        return this.y;
+        return ycoord;
     }
 
     @Override
-    public void setY(int y) {
-        this.y = y;
+    public void setY(int ycoord) {
+        this.ycoord = ycoord;
     }
 }
