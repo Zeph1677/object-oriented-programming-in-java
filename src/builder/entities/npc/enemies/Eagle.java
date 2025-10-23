@@ -109,7 +109,7 @@ public class Eagle extends Enemy implements Expirable {
      * Performs the return phase: fly back to spawn and remove self on arrival.
      */
     private void performReturnPhase(EngineState engine) {
-        setDirectionTo(this.spawnX, this.spawnY);
+        setDirectionTo(this.getSpawnX(), this.getSpawnY());
         if (isAtSpawn(engine)) {
             this.markForRemoval();
         }
@@ -124,7 +124,7 @@ public class Eagle extends Enemy implements Expirable {
                     ? ART.getSprite("down")
                     : ART.getSprite("up"));
         } else {
-            this.setSprite(this.spawnY < this.getY()
+            this.setSprite(this.getSpawnY() < this.getY()
                     ? ART.getSprite("up")
                     : ART.getSprite("down"));
         }
@@ -152,7 +152,8 @@ public class Eagle extends Enemy implements Expirable {
      * Checks if eagle is at its spawn point.
      */
     private boolean isAtSpawn(EngineState engine) {
-        return this.distanceFrom(this.spawnX, this.spawnY) < engine.getDimensions().tileSize();
+        return this.distanceFrom(this.getSpawnX(), this.getSpawnY())
+                < engine.getDimensions().tileSize();
     }
 
     /**

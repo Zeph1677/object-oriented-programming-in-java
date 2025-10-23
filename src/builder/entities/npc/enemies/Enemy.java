@@ -13,11 +13,11 @@ import engine.game.HasPosition;
 public abstract class Enemy extends Npc {
     
     /** The horizontal spawn position of this enemy. */
-    protected final int spawnX;
-    
+    private final int spawnX;
+
     /** The vertical spawn position of this enemy. */
-    protected final int spawnY;
-    
+    private final int spawnY;
+
     /**
      * Constructs a new enemy at the specified position.
      * 
