@@ -14,6 +14,9 @@ import engine.timing.FixedTimer;
 
 import java.util.List;
 
+/**
+ * Pigeon targets the nearest cabbage tile, steals it, then returns to spawn.
+ */
 public class Pigeon extends Enemy implements Expirable {
 
     private static final SpriteGroup art = SpriteGallery.pigeon;

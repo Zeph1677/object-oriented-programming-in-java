@@ -15,6 +15,9 @@ import engine.renderer.Renderable;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Coordinates enemy spawners and active enemy entities.
+ */
 public class EnemyManager implements Tickable, Interactable, RenderableGroup {
 
     public final ArrayList<Spawner> spawners = new ArrayList<>();
@@ -24,6 +27,9 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
 
     public EnemyManager(Dimensions dimensions) {}
 
+    /**
+     * Remove enemies marked for removal. Iterates from the end to avoid index shifting.
+     */
     public void cleanup() {
         for (int i = this.Birds.size() - 1; i >= 0; i -= 1) {
             if (this.Birds.get(i).isMarkedForRemoval()) {
@@ -63,15 +69,8 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
             spawner.tick(state, game);
         }
         for (Enemy bird : Birds) {
-            if (bird instanceof Magpie temp) {
-                temp.tick(state, game);
-            }
-            if (bird instanceof Eagle temp) {
-                temp.tick(state, game);
-            }
-            if (bird instanceof Pigeon temp) {
-                temp.tick(state, game);
-            }
+            // All enemies implement a suitable tick; no need for instanceof branching.
+            bird.tick(state, game);
         }
     }
 
@@ -91,6 +90,14 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
     }
 
     public ArrayList<Enemy> getALl() {
+        return this.Birds;
+    }
+
+    /**
+     * Preferred accessor with corrected casing; retained alongside getALl for backward
+     * compatibility.
+     */
+    public ArrayList<Enemy> getAll() {
         return this.Birds;
     }
 

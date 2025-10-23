@@ -9,10 +9,11 @@ import engine.timing.TickTimer;
 
 /**
  * A spawner is responsible for spawning specific types of {@link builder.entities.npc.Npc}s or
- * {@link builder.entities.npc.enemies.Enemy}s
+ * {@link builder.entities.npc.enemies.Enemy}s.
  */
 public interface Spawner extends HasPosition, Tickable {
 
+    /** Access the timer controlling spawn cadence. */
     public TickTimer getTimer();
 
     @Override

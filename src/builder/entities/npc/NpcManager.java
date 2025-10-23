@@ -11,11 +11,17 @@ import engine.renderer.Renderable;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Manages lifecycle, ticking, and rendering of NPCs.
+ */
 public class NpcManager implements Interactable, Tickable, RenderableGroup {
     public final ArrayList<Npc> npcs = new ArrayList<>();
 
     public NpcManager() {}
 
+    /**
+     * Remove NPCs marked for removal. Iterates from the end to avoid index shifting.
+     */
     public void cleanup() {
         for (int i = this.npcs.size() - 1; i >= 0; i -= 1) {
             if (this.npcs.get(i).isMarkedForRemoval()) {

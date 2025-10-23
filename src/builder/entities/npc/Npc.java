@@ -8,32 +8,53 @@ import engine.EngineState;
 import engine.game.Entity;
 import engine.game.HasPosition;
 
+/**
+ * Base class for all non-player characters (NPCs).
+ *
+ * <p>Provides simple directional movement in degrees (0-359), a speed value, and helpers such as
+ * distance calculations. Subclasses can override interact/tick to implement behavior but should
+ * prefer calling super where appropriate to preserve movement.
+ */
 public class Npc extends Entity implements Interactable, Tickable, Directable {
 
+    /** Current movement direction in degrees (0 is to the right, increases counter-clockwise). */
     private int direction = 0;
+    /** Movement speed in pixels per tick. */
     private double speed = 1;
 
     public Npc(int x, int y) {
         super(x, y);
     }
 
+    /**
+     * Current movement speed in pixels per tick.
+     */
     public double getSpeed() {
         return speed;
     }
 
+    /**
+     * Set movement speed in pixels per tick.
+     */
     public void setSpeed(int speed) {
         this.speed = speed;
     }
 
+    /**
+     * Get current direction in degrees.
+     */
     public int getDirection() {
         return this.direction;
     }
 
+    /**
+     * Set current direction in degrees (0-359). Values are not clamped here to preserve behavior.
+     */
     public void setDirection(int direction) {
         this.direction = direction;
     }
 
-    /** Adjust the X and Y of {@link Npc} */
+    /** Adjust the X and Y of {@link Npc} based on direction and speed. */
     public void move() {
         final int deltaX = (int) Math.round(Math.cos(Math.toRadians(this.direction)) * this.speed);
         final int deltaY = (int) Math.round(Math.sin(Math.toRadians(this.direction)) * this.speed);

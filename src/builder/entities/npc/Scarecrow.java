@@ -31,6 +31,7 @@ public class Scarecrow extends Npc {
     @Override
     public void interact(EngineState state, GameState game) {
         super.interact(state, game);
+        // Frighten nearby pigeons and magpies into retreat when within 4 tiles
         EnemyManager enemies = game.getEnemies();
         final ArrayList<Magpie> magpies = new ArrayList<>();
         final ArrayList<Pigeon> pigeons = new ArrayList<>();

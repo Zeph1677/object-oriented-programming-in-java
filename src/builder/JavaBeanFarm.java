@@ -64,6 +64,10 @@ public class JavaBeanFarm implements Game {
     private final Inventory inventory;
     private final List<Overlay> overlays = new ArrayList<>();
 
+    /** Number of inventory slots for a new game. */
+    private static final int DEFAULT_INVENTORY_SIZE = 5;
+
+    /** Read all text from the given reader into a String. */
     private String readAllReader(Reader reader) throws IOException {
         BufferedReader br = new BufferedReader(reader);
          StringJoiner sb = new StringJoiner(System.lineSeparator());
@@ -91,59 +95,20 @@ public class JavaBeanFarm implements Game {
         this.playerManager = new PlayerManager(playerDetails.getX(), playerDetails.getY());
         this.npcs = new NpcManager();
         this.enemies = new EnemyManager(dimensions);
-        final List<SpawnerDetails> magpieSpawnPoints =
-                OverlayBuilder.getMagpieSpawnDetailsFromString(detailsContent);
-        for (SpawnerDetails spawnerDetails : magpieSpawnPoints) {
-            this.enemies.add(
-                    new MagpieSpawner(
-                            spawnerDetails.getX(),
-                            spawnerDetails.getY(),
-                            spawnerDetails.getDuration()));
-        }
-        final List<SpawnerDetails> eagleSpawnPoints =
-                OverlayBuilder.getEagleSpawnDetailsFromString(detailsContent);
-        for (SpawnerDetails spawnerDetails : eagleSpawnPoints) {
-            this.enemies.add(
-                    new EagleSpawner(
-                            spawnerDetails.getX(),
-                            spawnerDetails.getY(),
-                            spawnerDetails.getDuration()));
-        }
-        final List<SpawnerDetails> pigeonSpawnPoints =
-                OverlayBuilder.getPigeonSpawnDetailsFromString(detailsContent);
-        for (SpawnerDetails spawnerDetails : pigeonSpawnPoints) {
-            this.enemies.add(
-                    new PigeonSpawner(
-                            spawnerDetails.getX(),
-                            spawnerDetails.getY(),
-                            spawnerDetails.getDuration()));
-        }
+    // Build spawners based on details file entries
+    setupSpawners(detailsContent);
 
-        String worldContent = readAllReader(mapReader);
-        this.world = WorldBuilder.fromTiles(WorldBuilder.fromString(dimensions, worldContent));
+    String worldContent = readAllReader(mapReader);
+    this.world = WorldBuilder.fromTiles(WorldBuilder.fromString(dimensions, worldContent));
 
-        final List<CabbageDetails> cabbageSpawnPoints =
-                OverlayBuilder.getCabbageSpawnDetailsFromString(detailsContent);
-        for (CabbageDetails cabbageDetails :
-                cabbageSpawnPoints) { // HACK - can I improve this?
-            final int positionX = cabbageDetails.getX();
-            final int positionY = cabbageDetails.getY();
-            final List<Tile> tiles = this.world.tilesAtPosition(positionX, positionY, dimensions);
-            for (Tile tile : tiles) {
-                if (tile instanceof Dirt) {
-                    TinyInventory tempInventory = new TinyInventory(5, 100, 100);
-                    ((Dirt) tile).till();
-                    ((Dirt) tile).plant(tempInventory);
-                }
-            }
-        }
+    // Pre-plant cabbages specified in details
+    preplantCabbages(detailsContent, dimensions);
 
-        int inventorySize = 5;
-        this.inventory =
-                new TinyInventory(
-                        inventorySize,
-                        playerDetails.getStartingCoins(),
-                        playerDetails.getStartingFood());
+    this.inventory =
+        new TinyInventory(
+            DEFAULT_INVENTORY_SIZE,
+            playerDetails.getStartingCoins(),
+            playerDetails.getStartingFood());
 
         inventory.setItem(0, new Bucket());
         inventory.setItem(1, new Hoe());
@@ -151,7 +116,7 @@ public class JavaBeanFarm implements Game {
         inventory.setItem(3, new HiveHammer());
         inventory.setItem(4, new Pole());
 
-        this.overlays.add(new InventoryOverlay(dimensions, inventorySize));
+    this.overlays.add(new InventoryOverlay(dimensions, DEFAULT_INVENTORY_SIZE));
         this.overlays.add(new ResourceOverlay(dimensions));
     }
 
@@ -219,5 +184,54 @@ public class JavaBeanFarm implements Game {
         }
 
         return renderables;
+    }
+
+    /** Build and register spawners for each bird type from details content. */
+    private void setupSpawners(String detailsContent) throws IOException {
+        final List<SpawnerDetails> magpieSpawnPoints =
+                OverlayBuilder.getMagpieSpawnDetailsFromString(detailsContent);
+        for (SpawnerDetails spawnerDetails : magpieSpawnPoints) {
+            this.enemies.add(
+                    new MagpieSpawner(
+                            spawnerDetails.getX(),
+                            spawnerDetails.getY(),
+                            spawnerDetails.getDuration()));
+        }
+        final List<SpawnerDetails> eagleSpawnPoints =
+                OverlayBuilder.getEagleSpawnDetailsFromString(detailsContent);
+        for (SpawnerDetails spawnerDetails : eagleSpawnPoints) {
+            this.enemies.add(
+                    new EagleSpawner(
+                            spawnerDetails.getX(),
+                            spawnerDetails.getY(),
+                            spawnerDetails.getDuration()));
+        }
+        final List<SpawnerDetails> pigeonSpawnPoints =
+                OverlayBuilder.getPigeonSpawnDetailsFromString(detailsContent);
+        for (SpawnerDetails spawnerDetails : pigeonSpawnPoints) {
+            this.enemies.add(
+                    new PigeonSpawner(
+                            spawnerDetails.getX(),
+                            spawnerDetails.getY(),
+                            spawnerDetails.getDuration()));
+        }
+    }
+
+    /** Pre-plant cabbages on any Dirt tile located at given cabbage detail positions. */
+    private void preplantCabbages(String detailsContent, Dimensions dimensions) throws IOException {
+        final List<CabbageDetails> cabbageSpawnPoints =
+                OverlayBuilder.getCabbageSpawnDetailsFromString(detailsContent);
+        for (CabbageDetails cabbageDetails : cabbageSpawnPoints) {
+            final int positionX = cabbageDetails.getX();
+            final int positionY = cabbageDetails.getY();
+            final List<Tile> tiles = this.world.tilesAtPosition(positionX, positionY, dimensions);
+            for (Tile tile : tiles) {
+                if (tile instanceof Dirt) {
+                    TinyInventory tempInventory = new TinyInventory(5, 100, 100);
+                    ((Dirt) tile).till();
+                    ((Dirt) tile).plant(tempInventory);
+                }
+            }
+        }
     }
 }

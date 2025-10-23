@@ -48,6 +48,12 @@ public class BeeHive extends Npc {
         }
     }
 
+    /**
+     * Inspect targets and spawn a single guard bee if one is within detection distance.
+     *
+     * @param targets nearby enemies to consider
+     * @return a new GuardBee instance or null if none spawned
+     */
     public Npc checkAndSpawnBee(ArrayList<Enemy> targets) {
         for (Enemy enemy : targets) {
             if (this.distanceFrom(enemy) < DETECTION_DISTANCE && this.loaded) {
