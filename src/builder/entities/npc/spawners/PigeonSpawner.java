@@ -25,7 +25,7 @@ public class PigeonSpawner implements Spawner {
      * Constructs a PigeonSpawner at the given coordinates with a specified timer interval.
      *
      * @param xcoord  X coordinate of the spawner
-     * @param ycoord  Y coordinate of the spawner
+     * @param ycoord  Y Coordinate of the spawner
      * @param duration Timer interval for spawning
      */
     public PigeonSpawner(int xcoord, int ycoord, int duration) {
@@ -67,9 +67,9 @@ public class PigeonSpawner implements Spawner {
     private void trySpawnPigeon(GameState game) {
         Tile closest = findClosestCabbageTile(game);
         if (closest != null && timer.isFinished()) {
-            game.getEnemies().spawnX = getX();
-            game.getEnemies().spawnY = getY();
-            game.getEnemies().Birds.add(game.getEnemies().mkP(closest));
+            game.getEnemies().setSpawnX(this.xcoord);
+            game.getEnemies().setSpawnY(this.ycoord);
+            game.getEnemies().getBirds().add(game.getEnemies().mkP(closest));
         }
     }
 

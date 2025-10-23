@@ -35,9 +35,9 @@ public class MagpieSpawner implements Spawner {
      * Attempts to spawn a Magpie if timer is finished.
      */
     private void trySpawnMagpie(GameState game) {
-        game.getEnemies().spawnX = getX();
-        game.getEnemies().spawnY = getY();
-        game.getEnemies().Birds.add(game.getEnemies().mkM(game.getPlayer()));
+        game.getEnemies().setSpawnX(this.xcoord);
+        game.getEnemies().setSpawnY(this.ycoord);
+        game.getEnemies().getBirds().add(game.getEnemies().mkM(game.getPlayer()));
     }
 
     @Override

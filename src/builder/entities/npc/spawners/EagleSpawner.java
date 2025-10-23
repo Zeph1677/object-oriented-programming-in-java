@@ -35,9 +35,9 @@ public class EagleSpawner implements Spawner {
      * Attempts to spawn an Eagle if timer is finished.
      */
     private void trySpawnEagle(GameState game) {
-        game.getEnemies().spawnX = getX();
-        game.getEnemies().spawnY = getY();
-        game.getEnemies().Birds.add(game.getEnemies().mkE(game.getPlayer()));
+        game.getEnemies().setSpawnX(this.xcoord);
+        game.getEnemies().setSpawnY(this.ycoord);
+        game.getEnemies().getBirds().add(game.getEnemies().mkE(game.getPlayer()));
     }
 
     @Override
