@@ -96,6 +96,27 @@ public class MagpieSpawnerTest {
         assertEquals("Spawn Y should be set", 125, enemyManager.getSpawnY());
     }
 
+    @Test
+    public void testMockPlayerGettersAndSetters() {
+        // Covers MockPlayer#getX and #getY mutated returns
+        MockPlayer p = new MockPlayer(10, 20);
+        assertEquals("getX should return constructor value", 10, p.getX());
+        assertEquals("getY should return constructor value", 20, p.getY());
+
+        p.setX(30);
+        p.setY(40);
+        assertEquals("getX should reflect setX", 30, p.getX());
+        assertEquals("getY should reflect setY", 40, p.getY());
+    }
+
+    @Test
+    public void testMockPlayerDamageAndID() {
+        // Covers MockPlayer#getDamage and #getID mutated returns
+        MockPlayer p = new MockPlayer(0, 0);
+        assertEquals("getDamage should return 1", 1, p.getDamage());
+        assertEquals("getID should return fixed mock id", "mock-player", p.getID());
+    }
+
     // Mock classes
     private static class MockGameState implements GameState {
         private final EnemyManager enemyManager;

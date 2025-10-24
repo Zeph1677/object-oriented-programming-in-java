@@ -88,3 +88,36 @@ This project was developed with continuous AI-assisted support, following assign
 ---
 
 Throughout the process, AI assistance was used to clarify requirements, troubleshoot errors, optimize the development workflow, and ensure compliance with assignment specifications. All technical decisions, troubleshooting steps, and solutions were explained in detail, with a focus on code quality, test coverage, maintainability, and proper documentation.
+
+## 10. AI-authored Tests (October 24, 2025)
+
+- Context: Mutation testing reported uncovered lines in `builder.entities.npc.enemies.EnemyManager` (equality/boolean branches, null returns, and removed calls in tick/interact/render).
+- Action: Used AI to design and implement targeted unit tests to kill the reported mutations and strengthen correctness.
+- Files added:
+	- `test/builder/entities/npc/enemies/EnemyManagerTest.java`
+- Key coverage and intent:
+	- Getters and fields
+		- `getSpawners`, `getBirds`, `getAllEnemies` return non-null live lists and correct references (kills “replace return with null”).
+		- `getSpawnX`, `getSpawnY` reflect values set via `setSpawnX`, `setSpawnY` (kills “replace int return with 0” and arithmetic/comparison mutations).
+	- Factory methods and filters
+		- `mkM` adds a new Magpie to birds; `mkP` adds a new Pigeon; `mkE` returns an Eagle without adding it to birds (kills “return null” mutations and verifies intended side effects).
+		- `getMagpies` filters only Magpie instances from mixed birds list (kills condition removal mutations at instanceof check).
+	- Cleanup and ticking
+		- `cleanup` removes marked enemies using reverse iteration (kills comparison/equality branch mutations and off-by-one risks).
+		- `tick` calls `cleanup`, then `Spawner.tick` for each spawner, then `Enemy.tick` for each remaining bird (kills “removed call” mutations for cleanup/spawner/enemy).
+	- Interaction routing
+		- `interact` calls `interactable.interact` only for spawners implementing Interactable and for birds (kills instanceof branch mutations and “removed call” mutations).
+	- Rendering
+		- `render` returns a copy containing current birds (kills “return emptyList” mutation and ensures defensive copy behaviour).
+- Test doubles added inline to avoid external deps:
+	- Minimal `RecordingSpawner`, `InteractableSpawner`, `RecordingEnemy`, and simple `MockPlayer`, `MockGameState` compatible with existing interfaces.
+- Build status:
+	- Source compile task: PASS (no regressions). Tests follow existing patterns and compile within the test tree (uses repository mocks where needed).
+- Expected mutation kills (EnemyManager):
+	- Lines 40–41: loop and conditional removals (covered via `cleanup` assertions).
+	- Lines 62, 71, 80, 98, 120, 134, 146, 157, 161, 170: getters/factories/filters returning null or wrong values (explicit assertions for non-null, sizes, and references).
+	- Lines 180, 182, 186: removed calls to `cleanup`, `Spawner.tick`, `Enemy.tick` (verified via call counters and list size checks).
+	- Lines 200–206: interaction `instanceof` branches and removed calls to `Interactable.interact` (verified with interact call counters on spawners and birds).
+	- Line 218: `render` returning empty list (assert size and contents; also checks returned list is a copy).
+
+Rationale: These tests combine behavioural assertions and direct call-count instrumentation to exercise both the “what” and “how” of EnemyManager’s responsibilities, directly addressing the mutation report items while remaining stable and readable.
