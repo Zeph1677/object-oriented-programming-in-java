@@ -240,5 +240,56 @@ public class OverlayBuilderTest {
         assertTrue(str.contains("555"));
         assertTrue(str.contains("666"));
     }
+
+    // ========== New tests to cover getSection and string-parsing helpers ==========
+
+    @Test
+    public void testGetSectionParsesSpawnerSection() throws Exception {
+        String contents = ":eagleSpawner:\n" +
+                "x:1 y:2 duration:3\n" +
+                "end;\n";
+        java.util.List<String> sec = OverlayBuilder.getSection("eagleSpawner", contents);
+        assertEquals(1, sec.size());
+        assertEquals("x:1 y:2 duration:3", sec.get(0));
+    }
+
+    @Test
+    public void testGetSectionThrowsWhenMissing() {
+        String contents = ":other:\nend;\n";
+        try {
+            OverlayBuilder.getSection("eagleSpawner", contents);
+            fail("Expected IOException for missing section");
+        } catch (java.io.IOException expected) {
+            // pass
+        }
+    }
+
+    @Test
+    public void testGetEagleSpawnDetailsFromString() throws Exception {
+        String contents = ":eagleSpawner:\n" +
+                "x:10 y:20 duration:30\n" +
+                "x:40 y:50 duration:60\n" +
+                "end;\n";
+        java.util.List<SpawnerDetails> list = OverlayBuilder.getEagleSpawnDetailsFromString(contents);
+        assertEquals(2, list.size());
+        assertEquals(10, list.get(0).getX());
+        assertEquals(20, list.get(0).getY());
+        assertEquals(30, list.get(0).getDuration());
+        assertEquals(40, list.get(1).getX());
+        assertEquals(50, list.get(1).getY());
+        assertEquals(60, list.get(1).getDuration());
+    }
+
+    @Test
+    public void testGetPlayerDetailsFromFile() throws Exception {
+        String contents = ":chickenFarmer:\n" +
+                "x:7 y:8 coins:9 food:10\n" +
+                "end;\n";
+        PlayerDetails pd = OverlayBuilder.getPlayerDetailsFromFile(contents);
+        assertEquals(7, pd.getX());
+        assertEquals(8, pd.getY());
+        assertEquals(9, pd.getStartingCoins());
+        assertEquals(10, pd.getStartingFood());
+    }
 }
 

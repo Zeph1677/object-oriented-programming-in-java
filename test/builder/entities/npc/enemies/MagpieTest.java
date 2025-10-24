@@ -43,6 +43,14 @@ public class MagpieTest {
     }
 
     @Test
+    public void testConstructorSetsSpriteCorrectly() {
+        HasPosition target = createTarget(50, 50);
+        magpie = new Magpie(10, 10, target);
+        // Ensure exact sprite from gallery to catch removed setSprite in constructor
+        assertSame("Constructor should set 'down' sprite", builder.ui.SpriteGallery.magpie.getSprite("down"), magpie.getSprite());
+    }
+
+    @Test
     public void testConstructorCalculatesDirection() {
         HasPosition target = createTarget(100, 50);
         magpie = new Magpie(10, 20, target);
