@@ -231,6 +231,7 @@ public class Eagle extends Enemy implements Expirable {
     // Package-visible getters for testing
     
     /**
+     * REF: ChatGPT generate this Javadoc
      * Returns whether the eagle is currently in attack phase.
      * Package-visible for testing purposes.
      * 

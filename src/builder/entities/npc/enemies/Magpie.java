@@ -28,6 +28,7 @@ public class Magpie extends Enemy implements Expirable {
     private final int spawnY;
 
     /**
+     * REF: ChatGPT generate this Javadoc
      * Constructs a Magpie at the specified coordinates, tracking a target.
      *
      * @param x the x coordinate
@@ -172,6 +173,7 @@ public class Magpie extends Enemy implements Expirable {
     }
 
     /**
+     * REF: ChatGPT help me write this comparing method
      * Handles removal when Magpie reaches spawn after stealing.
      */
     private void handleReturnToSpawn(EngineState engine) {

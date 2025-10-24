@@ -363,3 +363,13 @@ The refactorings applied to this codebase significantly improve its quality acro
 - ✓ Contract programming with documented invariants and pre/postconditions
 
 All refactorings maintain the system test specifications while making the code more maintainable, extensible, and understandable. The application of SOLID principles throughout creates a flexible architecture that can accommodate future enhancements with minimal modification to existing code.
+
+## REF: AI Assistance Statement
+
+This refactoring report and some analysis content were generated with the assistance of AI tools (such as GitHub Copilot). AI contributed in the following areas:
+- Generation of initial refactoring suggestions and documentation drafts
+- Optimization of code naming, comments, and documentation
+- Code standard checks and identification of potential issues
+
+All suggestions were reviewed and adjusted by developers to ensure they meet the actual project requirements and system test specifications. 
+AI assistance improved the systematic nature and quality of the documentation, but final decisions and modifications were made by the development team.

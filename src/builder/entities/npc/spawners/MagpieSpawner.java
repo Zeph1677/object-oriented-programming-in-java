@@ -32,6 +32,7 @@ public class MagpieSpawner implements Spawner {
     }
 
     /**
+     * REF: ChatGPT implement a method to spawn Magpie.
      * Attempts to spawn a Magpie if timer is finished.
      */
     private void trySpawnMagpie(GameState game) {

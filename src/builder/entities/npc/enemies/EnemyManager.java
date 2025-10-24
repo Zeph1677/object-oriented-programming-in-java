@@ -108,6 +108,7 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
     }
 
     /**
+     * REF: ChatGPT generate this Javadoc
      * Creates a new Magpie and adds it to the list of birds.
      *
      * @param player the player associated with the Magpie.
@@ -120,6 +121,8 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
     }
 
     /**
+     * REF: ChatGPT generate this Javadoc
+     * REF: Copilot help me write this method
      * Creates a new Pigeon and adds it to the list of birds.
      *
      * @param hasPosition the position associated with the Pigeon.
@@ -132,6 +135,8 @@ public class EnemyManager implements Tickable, Interactable, RenderableGroup {
     }
 
     /**
+     * REF: ChatGPT generate this Javadoc
+     * REF: Copilot help me write this method
      * Creates a new Eagle.
      *
      * @param player the player associated with the Eagle.

@@ -19,6 +19,8 @@ public class BeeHiveSpawner implements Spawner {
     private int ycoord;
 
     /**
+     * REF: ChatGPT generate this Javadoc
+     *
      * Constructs a BeeHiveSpawner at the given coordinates with a specified timer interval.
      * @param xcoord X coordinate of the spawner
      * @param ycoord Y coordinate of the spawner
@@ -36,6 +38,7 @@ public class BeeHiveSpawner implements Spawner {
     }
 
     /**
+     * REF: ChatGPT implement a method to check if a tile is grass.
      * Checks if the specified position is a grass tile.
      */
     private boolean isGrassTile(int x, int y, GameState game, EngineState state) {
@@ -45,6 +48,7 @@ public class BeeHiveSpawner implements Spawner {
     }
 
     /**
+     * REF: ChatGPT guide me to refactor spawning logic into its own method.
      * Attempts to spawn a BeeHive at the player's position if conditions are met.
      */
     private void trySpawnBeeHive(GameState game, EngineState state) {
@@ -61,6 +65,7 @@ public class BeeHiveSpawner implements Spawner {
         }
     }
 
+    // REF: ChatGPT guide me to implement Spawner interface methods.
     @Override
     public void tick(EngineState state, GameState game) {
         timer.tick();

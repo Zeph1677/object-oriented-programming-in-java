@@ -6,6 +6,7 @@ import engine.timing.RepeatingTimer;
 import engine.timing.TickTimer;
 
 /**
+ * REF: Copilot provide hints to create EagleSpawner similar to BeeHiveSpawner
  * Spawner for Eagle entities. Handles eagle spawning logic and timer management.
  */
 public class EagleSpawner implements Spawner {
@@ -15,6 +16,8 @@ public class EagleSpawner implements Spawner {
     private int ycoord;
 
     /**
+     * REF: ChatGPT generate this Javadoc
+     * REF: Copied structure from BeeHiveSpawner
      * Constructs an EagleSpawner at the given coordinates with a specified timer interval.
      * @param xcoord X coordinate of the spawner
      * @param ycoord Y coordinate of the spawner
