@@ -906,4 +906,236 @@ public class EagleTest {
         
         assertEquals("Food should not be returned again", foodBeforeSecond, mockInventory.getFood());
     }
+
+    // ==================== Additional Mutation Coverage Tests ====================
+
+    @Test
+    public void testConstructorSetDirectionRemovalDetection() {
+        // This test detects removal of setDirection in constructor (line 74)
+        mockPlayer.setPosition(100, 100);
+        Eagle eagle = new Eagle(50, 50, mockPlayer);
+        
+        // Verify direction is not default (0)
+        int expectedDirection = (int) Math.toDegrees(Math.atan2(50, 50));
+        assertEquals("Constructor must call setDirection to set proper initial direction", 
+            expectedDirection, eagle.getDirection());
+        
+        // Direction should be towards the target, not random or zero
+        assertNotEquals("Direction should not be zero if target is not at same position", 
+            0, eagle.getDirection());
+    }
+
+    @Test
+    public void testCheckLifespanExpiredReturnValue() {
+        // Tests the return value mutation on line 109
+        mockPlayer.setPosition(200, 200);
+        Eagle eagle = new Eagle(50, 50, mockPlayer);
+        eagle.setLifespan(new FixedTimer(1000));
+        
+        // Before expiration, eagle should continue normal behavior
+        int xBefore = eagle.getX();
+        eagle.tick(mockEngine, mockGame);
+        
+        // Eagle should have moved (not immediately return)
+        assertTrue("Eagle should move when lifespan not expired", 
+            eagle.getX() != xBefore || eagle.getY() != eagle.getSpawnY());
+    }
+
+    @Test
+    public void testHandlePrematureRemovalConditionalBranches() {
+        // Test the conditional at line 173: !isAtSpawn(engine) && !foodReturned
+        mockPlayer.setPosition(50, 50);
+        Eagle eagle = new Eagle(50, 50, mockPlayer);
+        
+        // Steal food
+        eagle.tick(mockEngine, mockGame);
+        
+        // Test branch: marked for removal, NOT at spawn, NOT food returned
+        eagle.setX(200);
+        eagle.setY(200);
+        eagle.markForRemoval();
+        
+        int foodBefore = mockInventory.getFood();
+        eagle.tick(mockEngine, mockGame);
+        
+        assertTrue("Food should be returned when: marked AND not at spawn AND not returned yet", 
+            mockInventory.getFood() > foodBefore);
+        assertTrue("foodReturned flag should be set", eagle.isFoodReturned());
+    }
+
+    @Test
+    public void testStealFoodConditionalWithZeroFoodHeld() {
+        // Test the conditional at line 200: this.foodHeld == 0
+        mockPlayer.setPosition(50, 50);
+        Eagle eagle = new Eagle(50, 50, mockPlayer);
+        
+        assertEquals("foodHeld should be 0 initially", 0, eagle.getFoodHeld());
+        
+        int foodBefore = mockInventory.getFood();
+        eagle.tick(mockEngine, mockGame);
+        
+        // Food should have been stolen
+        assertTrue("Food should be stolen when foodHeld == 0", 
+            mockInventory.getFood() < foodBefore);
+        assertTrue("foodHeld should now be > 0", eagle.getFoodHeld() > 0);
+    }
+
+    @Test
+    public void testPerformAttackPhaseCallsSetDirectionTo() {
+        // Detects removal of setDirectionTo call at line 137
+        mockPlayer.setPosition(200, 150);
+        Eagle eagle = new Eagle(50, 50, mockPlayer);
+        
+        // Set a different direction initially
+        eagle.setDirection(180);
+        
+        eagle.tick(mockEngine, mockGame);
+        
+        // Direction should have been updated towards player
+        int expectedDirection = (int) Math.toDegrees(Math.atan2(100, 150));
+        assertEquals("performAttackPhase must call setDirectionTo to update direction", 
+            expectedDirection, eagle.getDirection());
+    }
+
+    @Test
+    public void testPerformReturnPhaseCallsSetDirectionTo() {
+        // Detects removal of setDirectionTo call at line 148
+        mockPlayer.setPosition(50, 50);
+        Eagle eagle = new Eagle(100, 100, mockPlayer);
+        
+        // Steal food to enter return phase
+        eagle.tick(mockEngine, mockGame);
+        
+        // Move eagle away from spawn to test direction update
+        eagle.setX(200);
+        eagle.setY(200);
+        
+        // Tick again to update direction in return phase
+        eagle.tick(mockEngine, mockGame);
+        
+        // Now in return phase, direction should point towards spawn (100, 100)
+        // Direction from (200, 200) to (100, 100) = atan2(-100, -100) = -135 degrees
+        int expectedDirection = (int) Math.toDegrees(Math.atan2(-100, -100));
+        assertEquals("performReturnPhase must call setDirectionTo to update direction", 
+            expectedDirection, eagle.getDirection());
+    }
+
+    @Test
+    public void testUpdateMovementAndSpriteCallsMove() {
+        // Detects removal of move() call at line 129
+        mockPlayer.setPosition(200, 200);
+        Eagle eagle = new Eagle(50, 50, mockPlayer);
+        
+        int xBefore = eagle.getX();
+        int yBefore = eagle.getY();
+        
+        eagle.tick(mockEngine, mockGame);
+        
+        // Position should have changed due to move() call
+        assertTrue("updateMovementAndSprite must call move()", 
+            eagle.getX() != xBefore || eagle.getY() != yBefore);
+    }
+
+    @Test
+    public void testUpdateMovementAndSpriteCallsUpdateSpriteDirection() {
+        // Detects removal of updateSpriteDirection() call at line 130
+        mockPlayer.setPosition(50, 100);
+        Eagle eagle = new Eagle(50, 50, mockPlayer);
+        
+        // Set sprite to null to detect if it gets updated
+        eagle.setSprite(null);
+        
+        eagle.tick(mockEngine, mockGame);
+        
+        // Sprite should be set by updateSpriteDirection
+        assertNotNull("updateMovementAndSprite must call updateSpriteDirection", 
+            eagle.getSprite());
+    }
+
+    @Test
+    public void testUpdateSpriteDirectionInAttackPhase() {
+        // Tests sprite update logic at lines 158-163
+        mockPlayer.setPosition(50, 100);
+        Eagle eagle = new Eagle(50, 50, mockPlayer);
+        
+        assertTrue("Eagle should be in attack phase", eagle.isAttacking());
+        
+        eagle.tick(mockEngine, mockGame);
+        
+        // Should use down sprite (player.y > eagle.y)
+        Sprite expectedDown = SpriteGallery.eagle.getSprite("down");
+        assertSame("Should use down sprite when player below", 
+            expectedDown, eagle.getSprite());
+    }
+
+    @Test
+    public void testUpdateSpriteDirectionInReturnPhaseUpwards() {
+        // Tests sprite update in return phase, lines 158-163
+        mockPlayer.setPosition(50, 50);
+        Eagle eagle = new Eagle(50, 100, mockPlayer);
+        
+        // Steal and enter return phase
+        eagle.tick(mockEngine, mockGame);
+        
+        // Now eagle is at y=100, spawn is at y=100
+        // Move eagle down to y=50
+        eagle.setY(50);
+        
+        eagle.tick(mockEngine, mockGame);
+        
+        // spawn.y (100) > eagle.y (50), so should use down sprite
+        Sprite expectedDown = SpriteGallery.eagle.getSprite("down");
+        assertSame("Should use down sprite when moving down to spawn", 
+            expectedDown, eagle.getSprite());
+    }
+
+    @Test
+    public void testUpdateSpriteDirectionInReturnPhaseDownwards() {
+        // Tests sprite update in return phase for upward movement
+        mockPlayer.setPosition(50, 50);
+        Eagle eagle = new Eagle(50, 50, mockPlayer);
+        
+        // Steal and enter return phase
+        eagle.tick(mockEngine, mockGame);
+        
+        // Move eagle above spawn
+        eagle.setY(100);
+        
+        eagle.tick(mockEngine, mockGame);
+        
+        // spawn.y (50) < eagle.y (100), so should use up sprite
+        Sprite expectedUp = SpriteGallery.eagle.getSprite("up");
+        assertSame("Should use up sprite when moving up to spawn", 
+            expectedUp, eagle.getSprite());
+    }
+
+    @Test
+    public void testTickCallsEnemyTick() {
+        // Detects removal of super.tick() call at line 89
+        mockPlayer.setPosition(200, 200);
+        Eagle eagle = new Eagle(50, 50, mockPlayer);
+        
+        // Enemy.tick should process movement
+        int xBefore = eagle.getX();
+        int yBefore = eagle.getY();
+        
+        eagle.tick(mockEngine, mockGame);
+        
+        // Position should change (movement processed by Enemy.tick -> Npc.tick)
+        assertTrue("tick() must call super.tick() which processes movement", 
+            eagle.getX() != xBefore || eagle.getY() != yBefore);
+    }
+
+    @Test
+    public void testTickEarlyReturnWhenLifespanExpired() {
+        // Tests early return at line 91
+        mockPlayer.setPosition(200, 200);
+        Eagle eagle = new Eagle(50, 50, mockPlayer);
+        eagle.setLifespan(new FixedTimer(1));
+        
+        eagle.tick(mockEngine, mockGame);
+        
+        assertTrue("Should mark for removal when lifespan expired", 
+            eagle.isMarkedForRemoval());
+    }
 }
