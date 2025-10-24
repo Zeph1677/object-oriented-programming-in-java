@@ -906,4 +906,83 @@ public class EagleTest {
         
         assertEquals("Food should not be returned again", foodBeforeSecond, mockInventory.getFood());
     }
+
+    // ==================== New tests to kill surviving mutants ====================
+
+    @Test
+    public void testConstructorSetsDirectionNonZero() {
+        // Place player to force a non-zero direction (90 degrees)
+        mockPlayer.setPosition(50, 100);
+        Eagle eagle = new Eagle(50, 50, mockPlayer);
+        int expected = (int) Math.toDegrees(Math.atan2(100 - 50, 50 - 50));
+        assertEquals("Constructor should set non-zero direction toward target", expected, eagle.getDirection());
+    }
+
+    @Test
+    public void testPerformAttackPhaseSetsDirectionTowardPlayer() throws Exception {
+        mockPlayer.setPosition(120, 80);
+        Eagle eagle = new Eagle(50, 50, mockPlayer);
+        // invoke only the attack phase to avoid movement side-effects
+        java.lang.reflect.Method m = Eagle.class.getDeclaredMethod("performAttackPhase", EngineState.class, GameState.class);
+        m.setAccessible(true);
+        m.invoke(eagle, mockEngine, mockGame);
+        int rawDirection = (int) Math.toDegrees(Math.atan2(mockPlayer.getY() - eagle.getY(), mockPlayer.getX() - eagle.getX()));
+        // Normalize to 0-359 range (same as setDirection does)
+        int expected = ((rawDirection % 360) + 360) % 360;
+        assertEquals("Attack phase should set direction toward player", expected, eagle.getDirection());
+    }
+
+    @Test
+    public void testPerformReturnPhaseSetsDirectionTowardSpawn() throws Exception {
+        Eagle eagle = new Eagle(50, 50, mockPlayer);
+        // force return phase
+        java.lang.reflect.Field f = Eagle.class.getDeclaredField("attacking");
+        f.setAccessible(true);
+        f.setBoolean(eagle, false);
+        // move eagle away
+        eagle.setX(200);
+        eagle.setY(200);
+        java.lang.reflect.Method m = Eagle.class.getDeclaredMethod("performReturnPhase", EngineState.class);
+        m.setAccessible(true);
+        m.invoke(eagle, mockEngine);
+        int rawDirection = (int) Math.toDegrees(Math.atan2(eagle.getSpawnY() - eagle.getY(), eagle.getSpawnX() - eagle.getX()));
+        // Normalize to 0-359 range (same as setDirection does)
+        int expected = ((rawDirection % 360) + 360) % 360;
+        assertEquals("Return phase should set direction toward spawn", expected, eagle.getDirection());
+    }
+
+    @Test
+    public void testUpdateSpriteDirectionAttackDownAndUp() throws Exception {
+        // Attack: target below -> down sprite
+        mockPlayer.setPosition(50, 100);
+        Eagle eagle = new Eagle(50, 50, mockPlayer);
+        java.lang.reflect.Method m = Eagle.class.getDeclaredMethod("updateSpriteDirection");
+        m.setAccessible(true);
+        m.invoke(eagle);
+        assertSame("Attack down sprite expected", builder.ui.SpriteGallery.eagle.getSprite("down"), eagle.getSprite());
+        // Attack: target above -> up sprite
+        mockPlayer.setPosition(50, 0);
+        m.invoke(eagle);
+        assertSame("Attack up sprite expected", builder.ui.SpriteGallery.eagle.getSprite("up"), eagle.getSprite());
+    }
+
+    @Test
+    public void testUpdateSpriteDirectionReturnUpAndDown() throws Exception {
+        // Return phase
+        mockPlayer.setPosition(999, 999); // irrelevant
+        Eagle eagle = new Eagle(50, 50, mockPlayer);
+        java.lang.reflect.Field f = Eagle.class.getDeclaredField("attacking");
+        f.setAccessible(true);
+        f.setBoolean(eagle, false);
+        java.lang.reflect.Method m = Eagle.class.getDeclaredMethod("updateSpriteDirection");
+        m.setAccessible(true);
+        // current y below spawn -> up sprite
+        eagle.setY(100); // spawnY=50 < currentY -> up
+        m.invoke(eagle);
+        assertSame("Return up sprite expected", builder.ui.SpriteGallery.eagle.getSprite("up"), eagle.getSprite());
+        // current y above spawn -> down sprite
+        eagle.setY(10); // spawnY=50 >= currentY -> down
+        m.invoke(eagle);
+        assertSame("Return down sprite expected", builder.ui.SpriteGallery.eagle.getSprite("down"), eagle.getSprite());
+    }
 }
