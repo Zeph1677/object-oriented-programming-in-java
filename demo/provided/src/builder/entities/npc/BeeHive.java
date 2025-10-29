@@ -1,0 +1,73 @@
+package builder.entities.npc;
+
+import builder.GameState;
+import builder.entities.npc.enemies.Enemy;
+import builder.ui.SpriteGallery;
+
+import engine.EngineState;
+import engine.art.sprites.SpriteGroup;
+import engine.timing.RepeatingTimer;
+
+import java.util.ArrayList;
+
+/** Spawns bees it fires at enemy's within a set range */
+public class BeeHive extends Npc {
+
+    public static final int DETECTION_DISTANCE = 350;
+    public static final int TIMER = 240;
+    public static final int FOOD_COST = 2;
+    public static final int COIN_COST = 2;
+    private static final SpriteGroup art = SpriteGallery.hive;
+    private boolean loaded = true;
+
+    private final RepeatingTimer timer = new RepeatingTimer(TIMER);
+
+    /**
+     * Constructs a BeeHive at the specified coordinates.
+     *
+     * @param x the x coordinate
+     * @param y the y coordinate
+     */
+    public BeeHive(int x, int y) {
+        super(x, y);
+        this.setSprite(art.getSprite("default"));
+        this.setSpeed(0);
+    }
+
+    @Override
+    public void tick(EngineState state, GameState game) {
+        super.tick(state);
+        this.timer.tick();
+    }
+
+    @Override
+    public void interact(EngineState state, GameState game) {
+        super.interact(state, game);
+
+        timer.tick();
+        Npc npc = this.checkAndSpawnBee(game.getEnemies().getBirds());
+        if (npc != null) {
+            game.getNpcs().addNpc(npc);
+        }
+        if (timer.isFinished()) {
+            this.loaded = true;
+        }
+    }
+
+    /**
+     * Inspect targets and spawn a single guard bee if one is within detection distance.
+     *
+     * @param targets nearby enemies to consider
+     * @return a new GuardBee instance or null if none spawned
+     */
+    public Npc checkAndSpawnBee(ArrayList<Enemy> targets) {
+        for (Enemy enemy : targets) {
+            if (this.distanceFrom(enemy) < DETECTION_DISTANCE && this.loaded) {
+                this.loaded = false;
+                return new GuardBee(
+                        this.getX(), this.getY(), enemy); // can only spawn one bee in a frame
+            }
+        }
+        return null;
+    }
+}

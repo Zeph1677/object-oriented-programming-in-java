@@ -1,0 +1,45 @@
+cockatoo:default:
+|        |
+|   y    |
+| w w w  |
+|w.www.w |
+|. .w. . |
+|   w    |
+|  . .   |
+|        |
+cockatoo:up:
+|        |
+|   y    |
+| w w w  |
+|w.www.w |
+|. .w. . |
+|   w    |
+|  . .   |
+|        |
+cockatoo:down:
+|        |
+|  . .   |
+|   w    |
+|. .w. . |
+|w.www.w |
+| w w w  |
+|   y    |
+|        |
+cockatoo:left:
+|        |
+|   w.   |
+|  w.    |
+|   w. . |
+| ywwww  |
+|   w. . |
+|  w.    |
+|   w.   |
+cockatoo:right:
+|        |
+|   .w   |
+|    .w  |
+| . .w   |
+|  wwwwy |
+| . .w   |
+|    .w  |
+|   .w   |
