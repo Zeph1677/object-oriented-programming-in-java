@@ -1,0 +1,18 @@
+# Java build output
+out/
+*.class
+
+# IDE and editor files
+.idea/
+.vscode/
+*.iml
+
+# Generated submissions and archives
+submission.zip
+past_submissions/
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+
