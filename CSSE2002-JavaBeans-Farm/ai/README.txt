@@ -1,10 +1,10 @@
 ==============================
-AI Usage Report for CSSE2002-A1 Project
+AI Usage Report for CSSE2002-JavaBeans-Farm Project
 ==============================
 
 Purpose
 -------
-This report documents the use of GitHub Copilot AI in the CSSE2002-A1 Java project. The AI was used to:
+This report documents the use of GitHub Copilot AI in the CSSE2002-JavaBeans-Farm Java project. The AI was used to:
 - Standardize code style and structure
 - Resolve Checkstyle warnings
 - Add and improve Javadoc comments
@@ -67,7 +67,7 @@ This AI was used to assist with Java project code standardization, especially in
 - Consider integrating AI-driven code standardization and fixes into CI pipelines.
 - For complex business logic changes, manual review of AI suggestions is recommended to ensure correctness.
 
-— This report was generated automatically by GitHub Copilot AI for the CSSE2002-A1 project.
+— This report was generated automatically by GitHub Copilot AI for the CSSE2002-JavaBeans-Farm project.
 
 Checkstyle Findings and Code Change Log
 ---------------------------------------

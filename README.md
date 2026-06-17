@@ -1,14 +1,14 @@
 # Object-Oriented Programming in Java
 
-This repository contains CSSE2002 assignment work organised by assignment number.  
-Assignment folders follow the `CSSE2002-A<number>` naming format.  
-The recommended reading and exploration order is **A1 -> A2**.
+This repository contains CSSE2002 project work organised by project topic.  
+Project folders follow the `CSSE2002-<Project-Topic>` naming format, matching the neighbouring CSSE2010 repository style.  
+The recommended reading and exploration order is **JavaBeans Farm -> JavaBeans Farm Extension**.
 
 ## Assignment Roadmap (A1 to A2)
 
-### A1 - JavaBeans Farm
+### JavaBeans Farm
 
-Directory: [CSSE2002-A1/](CSSE2002-A1/)
+Directory: [CSSE2002-JavaBeans-Farm/](CSSE2002-JavaBeans-Farm/)
 
 Main program:
 - `src/Main.java` - entry point for the JavaBeans Farm game.
@@ -30,8 +30,8 @@ Start here for:
 - JUnit 4 tests around core game behaviour
 
 More details:
-- [CSSE2002-A1/README.md](CSSE2002-A1/README.md)
-- [CSSE2002-A1/0_AsmFile/ass1.txt](CSSE2002-A1/0_AsmFile/ass1.txt)
+- [CSSE2002-JavaBeans-Farm/README.md](CSSE2002-JavaBeans-Farm/README.md)
+- [CSSE2002-JavaBeans-Farm/0_AsmFile/ass1.txt](CSSE2002-JavaBeans-Farm/0_AsmFile/ass1.txt)
 
 Build inside the folder:
 
@@ -45,9 +45,9 @@ Run inside the folder:
 java -cp "out;lib/engine.jar" Main
 ```
 
-### A2 - JavaBeanFarm Extension and Refactoring
+### JavaBeanFarm Extension and Refactoring
 
-Directory: [CSSE2002-A2/](CSSE2002-A2/)
+Directory: [CSSE2002-JavaBeans-Farm-Extension/](CSSE2002-JavaBeans-Farm-Extension/)
 
 Main program:
 - `src/Main.java` - entry point for the extended JavaBeans Farm project.
@@ -69,8 +69,8 @@ Start here for:
 - refactoring and maintainability improvements
 
 More details:
-- [CSSE2002-A2/README.md](CSSE2002-A2/README.md)
-- [CSSE2002-A2/demo/task.pdf](CSSE2002-A2/demo/task.pdf)
+- [CSSE2002-JavaBeans-Farm-Extension/README.md](CSSE2002-JavaBeans-Farm-Extension/README.md)
+- [CSSE2002-JavaBeans-Farm-Extension/demo/task.pdf](CSSE2002-JavaBeans-Farm-Extension/demo/task.pdf)
 
 Build inside the folder:
 
